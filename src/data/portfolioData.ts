@@ -1,4 +1,4 @@
-import { Project, SkillCategory, EducationItem, HackathonItem, ExperienceItem, InterestItem } from '../types';
+import { Project, SkillCategory, SkillItem, EducationItem, HackathonItem, ExperienceItem, InterestItem } from '../types';
 
 export const PERSONAL_INFO = {
   name: 'Aradhy Singhal',
@@ -8,9 +8,11 @@ export const PERSONAL_INFO = {
   location: 'India',
   badge: 'PASSIONATE ABOUT BUILDING INTELLIGENT SOLUTIONS',
   bioParagraphs: [
-    "I’m a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning, passionate about building technology that solves real-world problems.",
+    "I'm a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning, passionate about building technology that solves real-world problems.",
     "I enjoy exploring AI/ML, software development, and emerging technologies, while continuously strengthening my programming, problem-solving, and product-building skills.",
-    "Hackathons have given me the opportunity to turn ideas into practical solutions, collaborate under pressure, and learn by building. I'm particularly interested in developing intelligent, scalable applications that create meaningful impact."
+    "Hackathons have given me the opportunity to turn ideas into practical solutions, collaborate under pressure, and learn by building.",
+    "I believe in learning by doing, experimenting with new ideas, and improving with every project.",
+    "My goal is to grow into a versatile software engineer who combines technical knowledge, creativity, and an entrepreneurial mindset to build impactful products."
   ],
   socials: {
     github: 'https://github.com/aru479',
@@ -69,68 +71,91 @@ export const AREAS_OF_INTEREST = [
   }
 ];
 
-export const SKILL_CATEGORIES: SkillCategory[] = [
+export const VERIFIED_SKILLS: SkillItem[] = [
+  // PROGRAMMING
   {
-    id: 'ai-ml',
-    title: 'Artificial Intelligence & ML',
-    iconName: 'BrainCircuit',
-    description: 'Foundational and applied machine learning, neural architectures, data modeling, and mathematical frameworks.',
-    skills: [
-      { name: 'Python (NumPy, Pandas, SciPy)', level: 92, badge: 'Proficient', featured: true },
-      { name: 'PyTorch & TensorFlow Basics', level: 85, badge: 'Applied', featured: true },
-      { name: 'Scikit-Learn & ML Pipelines', level: 90, badge: 'Proficient', featured: true },
-      { name: 'Computer Vision & OpenCV', level: 82, badge: 'Applied' },
-      { name: 'Deep Learning & Neural Networks', level: 84, badge: 'Specialization' },
-      { name: 'Data Preprocessing & EDA', level: 90, badge: 'Core' },
-      { name: 'Model Evaluation & Optimization', level: 86, badge: 'Applied' },
-      { name: 'Natural Language Processing (NLP)', level: 80, badge: 'Exploring' },
-    ]
+    id: 'python',
+    name: 'Python',
+    category: 'programming',
+    categoryLabel: 'Programming',
+    iconName: 'Python',
+    description: 'Core language for algorithmic problem solving, scripting, data manipulation, and building backend services.',
+    tag: 'Primary Language'
+  },
+  // FRONTEND DEVELOPMENT
+  {
+    id: 'html',
+    name: 'HTML',
+    category: 'frontend',
+    categoryLabel: 'Frontend Development',
+    iconName: 'HTML',
+    description: 'Structuring clean, semantic, and accessible web document architecture across modern browser environments.',
+    tag: 'Web Standards'
   },
   {
-    id: 'software-dev',
-    title: 'Programming & Software Eng',
-    iconName: 'Code',
-    description: 'Core languages, algorithmic problem solving, clean architecture patterns, and structured programming.',
-    skills: [
-      { name: 'Python (OOP, Concurrency, FastAPIs)', level: 94, badge: 'Primary', featured: true },
-      { name: 'C / C++ (Data Structures & Algos)', level: 86, badge: 'Core', featured: true },
-      { name: 'JavaScript & TypeScript', level: 85, badge: 'Proficient', featured: true },
-      { name: 'Object-Oriented Design (OOD)', level: 88, badge: 'Core' },
-      { name: 'Algorithm Analysis & Complexity', level: 85, badge: 'Core' },
-      { name: 'Modular Architecture & Clean Code', level: 88, badge: 'Applied' },
-      { name: 'SQL & Database Design', level: 84, badge: 'Applied' }
-    ]
+    id: 'css',
+    name: 'CSS',
+    category: 'frontend',
+    categoryLabel: 'Frontend Development',
+    iconName: 'CSS',
+    description: 'Crafting responsive layouts, modern design tokens, interactive UI styling, and fluid visual presentations.',
+    tag: 'Styling & Layout'
+  },
+  // DATABASE
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'database',
+    categoryLabel: 'Database',
+    iconName: 'MySQL',
+    description: 'Designing structured relational schemas, indexing tables, and executing structured data queries.',
+    tag: 'Relational DB'
+  },
+  // DEVELOPMENT TOOLS
+  {
+    id: 'git',
+    name: 'Git',
+    category: 'tools',
+    categoryLabel: 'Development Tools',
+    iconName: 'Git',
+    description: 'Distributed version control for change tracking, branch workflows, and commit history management.',
+    tag: 'Version Control'
   },
   {
-    id: 'full-stack',
-    title: 'Full-Stack & Web Systems',
-    iconName: 'Laptop',
-    description: 'Building responsive user interfaces, robust REST APIs, client-server communication, and state handling.',
-    skills: [
-      { name: 'React & Modern Frontend', level: 88, badge: 'Proficient', featured: true },
-      { name: 'Tailwind CSS & Responsive UI', level: 92, badge: 'Advanced', featured: true },
-      { name: 'FastAPI & Flask Backends', level: 88, badge: 'Proficient', featured: true },
-      { name: 'RESTful API Engineering', level: 90, badge: 'Core' },
-      { name: 'Node.js & Express Basics', level: 80, badge: 'Applied' },
-      { name: 'PostgreSQL & SQLite', level: 82, badge: 'Applied' },
-      { name: 'WebSockets & Realtime Feeds', level: 78, badge: 'Applied' }
-    ]
+    id: 'github',
+    name: 'GitHub',
+    category: 'tools',
+    categoryLabel: 'Development Tools',
+    iconName: 'GitHub',
+    description: 'Remote repository collaboration, code review workflows, project management, and open-source sharing.',
+    tag: 'Collaboration'
   },
   {
-    id: 'tools-devops',
-    title: 'Tools, Systems & Workflow',
-    iconName: 'Terminal',
-    description: 'Development environments, version control, deployment, containerization, and debugging tooling.',
-    skills: [
-      { name: 'Git & GitHub Collaboration', level: 92, badge: 'Everyday', featured: true },
-      { name: 'Linux / POSIX Terminal & Shell', level: 86, badge: 'Proficient', featured: true },
-      { name: 'Docker & Containerization Basics', level: 78, badge: 'Applied' },
-      { name: 'VS Code, Cursor & DevTools', level: 94, badge: 'Advanced' },
-      { name: 'Jupyter & Google Colab', level: 92, badge: 'Daily' },
-      { name: 'Postman & API Testing', level: 85, badge: 'Applied' },
-      { name: 'Vite & Modern Build Tools', level: 88, badge: 'Applied' }
-    ]
+    id: 'vscode',
+    name: 'Visual Studio Code',
+    category: 'tools',
+    categoryLabel: 'Development Tools',
+    iconName: 'VSCode',
+    description: 'Primary extensible development environment, integrated debugging, terminal workflows, and code editing.',
+    tag: 'IDE & Environment'
+  },
+  {
+    id: 'antigravity',
+    name: 'Antigravity',
+    category: 'tools',
+    categoryLabel: 'Development Tools',
+    iconName: 'Antigravity',
+    description: 'Agentic development platform and modern workspace for rapid prototyping and AI-assisted workflows.',
+    tag: 'Agentic Tooling'
   }
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  { id: 'all', title: 'All Technologies', count: 8 },
+  { id: 'programming', title: 'Programming', count: 1 },
+  { id: 'frontend', title: 'Frontend Development', count: 2 },
+  { id: 'database', title: 'Database', count: 1 },
+  { id: 'tools', title: 'Development Tools', count: 4 }
 ];
 
 export const FEATURED_PROJECTS: Project[] = [

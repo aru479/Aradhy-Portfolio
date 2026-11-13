@@ -18,18 +18,19 @@ export interface Project {
 }
 
 export interface SkillItem {
+  id: string;
   name: string;
-  level: number; // 1 to 100
-  badge?: string;
-  featured?: boolean;
+  category: 'programming' | 'frontend' | 'database' | 'tools';
+  categoryLabel: string;
+  iconName: 'Python' | 'HTML' | 'CSS' | 'MySQL' | 'Git' | 'GitHub' | 'VSCode' | 'Antigravity';
+  description: string;
+  tag: string;
 }
 
 export interface SkillCategory {
   id: string;
   title: string;
-  iconName: string;
-  description: string;
-  skills: SkillItem[];
+  count: number;
 }
 
 export interface EducationItem {
