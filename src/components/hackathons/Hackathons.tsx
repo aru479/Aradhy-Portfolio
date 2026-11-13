@@ -6,7 +6,7 @@ import { SectionHeading } from '../common/SectionHeading';
 
 export function Hackathons() {
   return (
-    <section id="hackathons" className="py-20 md:py-28 relative">
+    <section id="hackathons" className="py-20 md:py-28 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading

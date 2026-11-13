@@ -6,7 +6,7 @@ export const PERSONAL_INFO = {
   headline: 'B.Tech CSE (AI/ML) Student | Aspiring AI/ML Engineer | Python Developer | Hackathon Enthusiast | Building Real-World Solutions',
   subHeadline: 'Specializing in Artificial Intelligence & Machine Learning, building resilient software and data-driven systems that solve high-impact real-world problems.',
   location: 'India',
-  availability: 'Open for Summer 2025/2026 AI/ML & Software Internships',
+  badge: 'PASSIONATE ABOUT BUILDING INTELLIGENT SOLUTIONS',
   bioParagraphs: [
     "I’m a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning, passionate about building technology that solves real-world problems.",
     "I enjoy exploring AI/ML, software development, and emerging technologies, while continuously strengthening my programming, problem-solving, and product-building skills.",
@@ -17,11 +17,22 @@ export const PERSONAL_INFO = {
     linkedin: 'https://www.linkedin.com/in/aradhy-singhal-351b0a329',
     email: 'aradhy.singhal.dev@gmail.com',
   },
-  stats: [
-    { label: 'Hackathons & Sprints', value: '6+' },
-    { label: 'Core Projects Built', value: '12+' },
-    { label: 'Specialization Focus', value: 'AI / ML & Systems' },
-    { label: 'Continuous Commitment', value: '100% Real Code' },
+  highlights: [
+    {
+      title: 'AI & Machine Learning',
+      subtitle: 'Neural Architectures & Inference',
+      icon: 'Brain'
+    },
+    {
+      title: 'Python Development',
+      subtitle: 'Scalable Systems & Pipelines',
+      icon: 'Code2'
+    },
+    {
+      title: 'Building Real-World Solutions',
+      subtitle: 'Applied Engineering & Impact',
+      icon: 'Cpu'
+    }
   ]
 };
 

@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Terminal, Code2, Cpu, ChevronDown } from 'lucide-react';
+import { ArrowRight, Sparkles, Terminal, Code2, Cpu, Brain, ChevronDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { Scene3D } from './Scene3D';
@@ -21,19 +21,19 @@ export function Hero() {
           {/* Left Hero Content */}
           <div className="lg:col-span-7 flex flex-col items-start text-left z-10">
             
-            {/* Live Availability Status Pill */}
+            {/* Mission & Passion Badge */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs mb-6 text-stone-700 dark:text-stone-300"
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-stone-900 border border-cobalt-200/80 dark:border-stone-800 shadow-xs mb-7 text-stone-700 dark:text-stone-300"
             >
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cobalt-600 dark:bg-cobalt-400"></span>
               </span>
-              <span className="font-mono text-[11px] tracking-wide uppercase font-semibold text-emerald-700 dark:text-emerald-400">
-                {PERSONAL_INFO.availability}
+              <span className="font-mono text-[11px] tracking-wider uppercase font-bold text-cobalt-700 dark:text-cobalt-300">
+                {PERSONAL_INFO.badge}
               </span>
             </motion.div>
 
@@ -43,7 +43,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
             >
-              <span className="text-sm font-bold uppercase tracking-widest text-cobalt-600 dark:text-cobalt-400 font-mono mb-2 block">
+              <span className="text-sm font-bold uppercase tracking-widest text-cobalt-600 dark:text-cobalt-400 font-mono mb-2.5 block">
                 Engineering & Intelligence
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-stone-900 dark:text-white leading-[1.12]">
@@ -54,36 +54,36 @@ export function Hero() {
               </h1>
             </motion.div>
 
-            {/* Headline */}
+            {/* Headline with improved breathing room */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-4 text-lg sm:text-xl font-medium text-stone-700 dark:text-stone-200 leading-snug max-w-2xl"
+              className="mt-5 sm:mt-6 text-lg sm:text-xl font-medium text-stone-700 dark:text-stone-200 leading-snug max-w-2xl"
             >
               {PERSONAL_INFO.headline}
             </motion.p>
 
-            {/* Sub-headline description */}
+            {/* Sub-headline description with generous spacing */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-3 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl"
+              className="mt-4 sm:mt-5 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl"
             >
               {PERSONAL_INFO.subHeadline}
             </motion.p>
 
-            {/* Interactive Action CTAs */}
+            {/* Interactive Action CTAs with generous top margin */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-9 sm:mt-10 flex flex-wrap items-center gap-4"
             >
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold bg-cobalt-600 hover:bg-cobalt-700 text-white shadow-md hover:shadow-cobalt-glow transition-all duration-200 group"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-cobalt-600 hover:bg-cobalt-700 active:bg-cobalt-800 text-white shadow-md hover:shadow-cobalt-glow transition-all duration-200 group"
               >
                 <span>Explore Featured Projects</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -91,13 +91,13 @@ export function Hero() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-stone-300 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-600 bg-white/70 dark:bg-stone-900/70 text-stone-800 dark:text-stone-200 hover:bg-stone-50 dark:hover:bg-stone-800 transition-all duration-200 shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold border border-stone-300 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-600 bg-white/70 dark:bg-stone-900/70 text-stone-800 dark:text-stone-200 hover:bg-stone-50 dark:hover:bg-stone-800 transition-all duration-200 shadow-xs"
               >
                 <span>Get in Touch</span>
               </a>
 
               {/* Verified External Social Links */}
-              <div className="flex items-center gap-2 pl-2">
+              <div className="flex items-center gap-2 pl-1">
                 <a
                   href={PERSONAL_INFO.socials.github}
                   target="_blank"
@@ -122,21 +122,31 @@ export function Hero() {
               </div>
             </motion.div>
 
-            {/* Quick Metrics Bar */}
+            {/* Meaningful Professional Highlights */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="mt-10 pt-6 border-t border-stone-200/80 dark:border-stone-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-xl"
+              className="mt-11 sm:mt-12 pt-7 border-t border-stone-200/80 dark:border-stone-800/80 grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-2xl"
             >
-              {PERSONAL_INFO.stats.map((stat) => (
-                <div key={stat.label} className="flex flex-col">
-                  <span className="text-xl sm:text-2xl font-black text-cobalt-700 dark:text-cobalt-400 font-mono">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs text-stone-500 dark:text-stone-400 font-medium">
-                    {stat.label}
-                  </span>
+              {PERSONAL_INFO.highlights.map((highlight) => (
+                <div
+                  key={highlight.title}
+                  className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/80 dark:bg-stone-900/60 border border-stone-200/80 dark:border-stone-800/80 shadow-xs backdrop-blur-xs hover:border-cobalt-300 dark:hover:border-cobalt-700 transition-colors"
+                >
+                  <div className="p-2 rounded-xl bg-cobalt-50 dark:bg-cobalt-950/80 text-cobalt-600 dark:text-cobalt-400 shrink-0 mt-0.5">
+                    {highlight.icon === 'Brain' && <Brain className="w-4 h-4" />}
+                    {highlight.icon === 'Code2' && <Code2 className="w-4 h-4" />}
+                    {highlight.icon === 'Cpu' && <Cpu className="w-4 h-4" />}
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-xs sm:text-sm font-bold text-stone-900 dark:text-white leading-tight">
+                      {highlight.title}
+                    </span>
+                    <span className="text-[11px] text-stone-500 dark:text-stone-400 font-medium mt-1 truncate">
+                      {highlight.subtitle}
+                    </span>
+                  </div>
                 </div>
               ))}
             </motion.div>

@@ -70,7 +70,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 bg-stone-50/60 dark:bg-[#0E131F]/40 border-t border-stone-200/60 dark:border-stone-800/60 relative">
+    <section id="contact" className="py-20 md:py-28 bg-stone-50/60 dark:bg-[#0E131F]/40 border-t border-stone-200/60 dark:border-stone-800/60 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading

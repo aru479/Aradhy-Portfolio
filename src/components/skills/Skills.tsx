@@ -19,7 +19,7 @@ export function Skills() {
     : SKILL_CATEGORIES.filter(c => c.id === selectedCategory);
 
   return (
-    <section id="skills" className="py-20 md:py-28 bg-stone-50/60 dark:bg-[#0E131F]/40 border-y border-stone-200/60 dark:border-stone-800/60 relative">
+    <section id="skills" className="py-20 md:py-28 bg-stone-50/60 dark:bg-[#0E131F]/40 border-y border-stone-200/60 dark:border-stone-800/60 relative scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <SectionHeading
@@ -127,8 +127,8 @@ export function Skills() {
 
                 {/* Micro Category Footnote */}
                 <div className="mt-6 pt-4 border-t border-stone-100 dark:border-stone-800/80 flex items-center justify-between text-[11px] text-stone-400 font-mono">
-                  <span>Tested in production & hackathons</span>
-                  <span className="text-cobalt-600 dark:text-cobalt-400 font-bold">100% Practical</span>
+                  <span>Applied across projects & hackathons</span>
+                  <span className="text-cobalt-600 dark:text-cobalt-400 font-bold">Practical Focus</span>
                 </div>
               </motion.div>
             ))}
