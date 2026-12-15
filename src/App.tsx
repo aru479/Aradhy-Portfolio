@@ -92,6 +92,75 @@ function IntroOverlay() {
   );
 }
 
+function MotionEnhancements() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!fine || reduced) return;
+    setVisible(true);
+    const dot = document.querySelector<HTMLElement>('.cursor-dot');
+    const ring = document.querySelector<HTMLElement>('.cursor-ring');
+    if (!dot || !ring) return;
+    let x = -100, y = -100, rx = -100, ry = -100, frame = 0;
+    let scale = 1;
+    const move = (event: PointerEvent) => {
+      x = event.clientX; y = event.clientY;
+      dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+      document.body.classList.add('has-custom-cursor');
+    };
+    const animate = () => {
+      rx += (x - rx) * .16; ry += (y - ry) * .16;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%) scale(${scale})`;
+      frame = requestAnimationFrame(animate);
+    };
+    const hoverOn = (event: Event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('a,button,[role="button"],.mission-card,.toolkit-card')) {
+        scale = 1.7; document.body.classList.add('cursor-hover');
+      }
+    };
+    const hoverOff = () => { scale = 1; document.body.classList.remove('cursor-hover'); };
+    const leave = () => { document.body.classList.add('cursor-hidden'); };
+    const enter = () => { document.body.classList.remove('cursor-hidden'); };
+    window.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerover', hoverOn, true);
+    document.addEventListener('pointerout', hoverOff, true);
+    document.addEventListener('pointerleave', leave);
+    document.addEventListener('pointerenter', enter);
+    animate();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerover', hoverOn, true);
+      document.removeEventListener('pointerout', hoverOff, true);
+      document.removeEventListener('pointerleave', leave);
+      document.removeEventListener('pointerenter', enter);
+      document.body.classList.remove('has-custom-cursor','cursor-hover','cursor-hidden');
+    };
+  }, []);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(max > 0 ? window.scrollY / max : 0);
+        raf = 0;
+      });
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); cancelAnimationFrame(raf); };
+  }, []);
+  return <>
+    <div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div>
+    {visible && <><div className="cursor-dot" aria-hidden="true"/><div className="cursor-ring" aria-hidden="true"/></>}
+  </>;
+}
+
 function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('about');
@@ -485,6 +554,7 @@ export function App() {
   return (
     <div className="mission-control-site">
       <a href="#main-content" className="skip-link">Skip to content</a>
+      <MotionEnhancements />
       <IntroOverlay />
       <SiteNav />
       <main id="main-content">
