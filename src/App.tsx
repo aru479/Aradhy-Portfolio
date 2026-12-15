@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight,
-  Code2, Mail, Menu, X, Database, GraduationCap,
-  Radio, Sparkles, Workflow, Globe2, Command, Terminal, Layers3,
-} from 'lucide-react';
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Code2, Mail, Menu, X, Database, GraduationCap, Radio, Sparkles, Workflow, Globe2, Command, Terminal, Layers3 } from 'lucide-react';
 import { PERSONAL_INFO, VERIFIED_SKILLS } from './data/portfolioData';
 import { GithubIcon, LinkedinIcon, PythonIcon, HtmlIcon, CssIcon, MysqlIcon, GitIcon, VscodeIcon, AntigravityIcon } from './components/common/Icons';
 
@@ -207,6 +203,7 @@ function HeroVisual() {
 }
 
 function Hero() {
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [time, setTime] = useState(new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setTime(new Date()), 60000);
@@ -214,30 +211,37 @@ function Hero() {
   }, []);
   const clock = time.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
   return (
-    <section className="mission-hero" id="top">
+    <section className="mission-hero" id="top" onPointerMove={e => {
+      const r = e.currentTarget.getBoundingClientRect();
+      setPointer({ x: ((e.clientX - r.left) / r.width - .5) * 2, y: ((e.clientY - r.top) / r.height - .5) * 2 });
+    }}>
       <StarField />
-      <div className="hero-topline mono"><span><i className="live-dot" /> PERSONAL PORTFOLIO / 2026</span><span>SONIPAT, INDIA · {clock} IST</span></div>
+      <div className="hero-topline mono"><span><i className="live-dot" /> INDEPENDENT DEVELOPER PORTFOLIO</span><span>SONIPAT, INDIA · {clock} IST</span></div>
       <div className="hero-main">
         <div className="hero-copy">
-          <p className="hero-coordinate mono"><span>00 — SYSTEM OVERVIEW</span><span>28°59′ N / 77°01′ E</span></p>
-          <p className="hero-pretitle mono">B.TECH CSE (AI/ML) · STUDENT BUILDER</p>
-          <h1 className="hero-name"><span>Aradhy</span><em>Singhal.</em></h1>
+          <p className="hero-coordinate mono"><span>HELLO, WORLD — I’M</span><span>01 / 06</span></p>
+          <p className="hero-pretitle mono">B.TECH CSE (AI/ML) · NEWTON SCHOOL OF TECHNOLOGY</p>
+          <h1 className="hero-name"><span>Aradhy</span><em>Singhal<span className="hero-period">.</span></em></h1>
           <div className="hero-summary-rule"><span /></div>
-          <p className="hero-lede">I’m learning to build intelligent software — from predictive systems to practical tools that solve real problems.</p>
-          <div className="hero-details mono"><span>PYTHON / SOFTWARE / AI·ML</span><span>NEWTON SCHOOL OF TECHNOLOGY</span></div>
+          <p className="hero-lede">I turn curiosity into working software. Currently exploring the intersection of <em>code, data and intelligent systems.</em></p>
+          <div className="hero-details mono"><span>PYTHON / SOFTWARE / AI·ML</span><span>LEARNING BY BUILDING · 2026—</span></div>
           <div className="hero-ctas">
-            <a className="btn-primary" href="#missions">EXPLORE MISSIONS <ArrowUpRight size={15} /></a>
-            <a className="btn-text" href="#contact">GET IN TOUCH <ArrowDownRight size={15} /></a>
+            <a className="btn-primary" href="#missions">EXPLORE SELECTED WORK <ArrowUpRight size={15} /></a>
+            <a className="btn-text" href="#contact">LET’S CONNECT <ArrowDownRight size={15} /></a>
           </div>
           <div className="hero-social-row">
             <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer"><GithubIcon className="w-4 h-4" /> GITHUB <ArrowUpRight size={12} /></a>
             <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon className="w-4 h-4" /> LINKEDIN <ArrowUpRight size={12} /></a>
           </div>
         </div>
-        <HeroVisual />
+        <div className="hero-art" style={{ '--px': `${pointer.x * 10}px`, '--py': `${pointer.y * 10}px` } as React.CSSProperties}>
+          <div className="hero-art-index mono"><span>FIG. 001</span><span>IDEAS INTO SYSTEMS</span></div>
+          <div className="hero-art-core"><div className="hero-art-ring ring-outer"/><div className="hero-art-ring ring-middle"/><div className="hero-art-ring ring-inner"/><div className="hero-art-cross"/><div className="hero-art-core-label"><b>AS</b><span className="mono">BUILD / LEARN / REPEAT</span></div><i className="hero-art-satellite satellite-a"/><i className="hero-art-satellite satellite-b"/></div>
+          <div className="hero-art-caption mono"><span>COMPUTER SCIENCE</span><span>CREATIVITY × ENGINEERING</span></div>
+          <div className="hero-art-coordinate mono">29° N <i/> 77° E</div>
+        </div>
       </div>
-      <a href="#about" className="scroll-cue mono"><span className="scroll-cue-mark"><ArrowDown size={15} /></span><span>SCROLL TO EXPLORE</span><span className="scroll-cue-line" /></a>
-      <div className="hero-index mono">01 / 06</div>
+      <div className="hero-bottomline mono"><span>SCROLL TO EXPLORE <ArrowDown size={13}/></span><span>SELECTED WORK / NOTES / CONTACT</span></div>
     </section>
   );
 }
@@ -295,6 +299,10 @@ const missions = [
     image: `${import.meta.env.BASE_URL}assets/projects/microgrid/microgrid_diagram.svg`,
     github: 'https://github.com/aru479/MicroGrid-Command',
     highlights: ['Hourly demand forecasting pipeline', 'Rule-based grid and storage dispatch', 'Battery state-of-charge simulation'],
+    context: 'Built for HackSphere 3.0 around the challenge of balancing fluctuating demand with renewable generation and battery availability.',
+    problem: 'Microgrids need a way to anticipate demand and reason about when to draw from the grid or a battery. Static switching can miss changing load conditions and battery constraints.',
+    approach: ['Prepare chronological telemetry and engineered time features', 'Run a local Ridge regression fallback for hourly demand forecasts', 'Apply dispatch thresholds and critical-load alerts', 'Simulate battery state of charge across a 24-hour horizon'],
+    boundary: 'This is a software dashboard and simulation. The battery is modelled, and physical smart-meter / IoT hardware is not connected.',
     accent: 'blue'
   },
   {
@@ -308,6 +316,10 @@ const missions = [
     image: `${import.meta.env.BASE_URL}assets/projects/roamnet/roamnet_diagram.svg`,
     github: '',
     highlights: ['Offline message drafting concept', 'Local buffer and queue exploration', 'Peer-to-peer relay architecture concept'],
+    context: 'Created with Team Zero Day Cartel at Hackervilla in Nainital as a response to communication gaps during remote travel.',
+    problem: 'When cellular service disappears, travelers may be unable to send an update or emergency message through centralized services.',
+    approach: ['Draft messages locally without an active connection', 'Represent messages as structured packets with IDs and timestamps', 'Queue messages for later forwarding', 'Explore a store-and-forward relay model between nearby peers'],
+    boundary: 'ROAMNET remains a hackathon prototype. Radio hardware, real-world mesh coverage, encryption and field testing are not implemented.',
     accent: 'violet'
   }
 ];
@@ -332,7 +344,13 @@ function MissionCard({ mission, index }: { mission: typeof missions[number]; ind
         <div className="mission-stack">{mission.stack.map(item => <span key={item}>{item}</span>)}</div>
         <button className="mission-expand mono" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'CLOSE DETAILS' : 'VIEW SYSTEM DETAILS'} <span>{expanded ? '−' : '+'}</span></button>
         <AnimatePresence>
-          {expanded && <motion.div className="mission-details" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}><ul>{mission.highlights.map(item => <li key={item}>{item}</li>)}</ul></motion.div>}
+          {expanded && <motion.div className="mission-details case-study" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+            <p className="mono case-context">{mission.context}</p>
+            <div className="case-block"><span className="mono">THE PROBLEM</span><p>{mission.problem}</p></div>
+            <div className="case-block"><span className="mono">HOW I APPROACHED IT</span><ol>{mission.approach.map((item, i) => <li key={item}><b>0{i + 1}</b>{item}</li>)}</ol></div>
+            <div className="case-block case-boundary"><span className="mono">SCOPE / HONEST LIMITS</span><p>{mission.boundary}</p></div>
+            <div className="case-block"><span className="mono">IMPLEMENTED HIGHLIGHTS</span><ul>{mission.highlights.map(item => <li key={item}>{item}</li>)}</ul></div>
+          </motion.div>}
         </AnimatePresence>
         <div className="mission-actions">
           {mission.github ? <a href={mission.github} target="_blank" rel="noopener noreferrer" className="mission-link">VIEW REPOSITORY <ArrowUpRight size={14} /></a> : <span className="mission-note mono">REPOSITORY LINK NOT LISTED</span>}
@@ -371,24 +389,40 @@ const skillDescriptions: Record<string, string> = {
 };
 
 function Skills() {
+  const [filter, setFilter] = useState('All');
+  const categories = ['All', 'Programming', 'Frontend', 'Database', 'Tools'];
+  const skillMeta: Record<string, { category: string; note: string }> = {
+    Python: { category: 'Programming', note: 'Programming language' },
+    HTML: { category: 'Frontend', note: 'Semantic structure' },
+    CSS: { category: 'Frontend', note: 'Responsive styling' },
+    MySQL: { category: 'Database', note: 'Relational database' },
+    Git: { category: 'Tools', note: 'Version control' },
+    GitHub: { category: 'Tools', note: 'Repositories & collaboration' },
+    'Visual Studio Code': { category: 'Tools', note: 'Code editor' },
+    Antigravity: { category: 'Tools', note: 'AI-assisted development' },
+  };
+  const visible = VERIFIED_SKILLS.filter(skill => filter === 'All' || skillMeta[skill.name]?.category === filter);
   return (
     <section id="skills" className="dark-section skills-section">
       <div className="section-wrap">
-        <SectionIntro index="03" tag="TECHNICAL ARSENAL / CURRENT TOOLKIT" title={<>Tools of the <em>trade.</em></>} subtitle="A grounded snapshot of technologies I have actively used. No proficiency scores, no inflated claims." />
-        <div className="skills-constellation">
-          <svg className="constellation-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M110 100L360 210L610 80L870 180M110 100L130 390L360 210L430 420L610 80L870 180L860 410L430 420" />
-          </svg>
-          <div className="skills-center"><span className="mono">CURRENT TOOLKIT</span><b>08</b><span className="mono">VERIFIED SKILLS</span></div>
-          {VERIFIED_SKILLS.map((skill, index) => (
-            <motion.div className={`skill-node skill-node-${index + 1}`} key={skill.id} initial={{ opacity: 0, scale: .88 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ duration: .45, delay: index * .06 }}>
-              <span className="skill-icon">{skillIcons[skill.iconName]}</span>
-              <b>{skill.name}</b>
-              <small>{skillDescriptions[skill.name] || skill.tag}</small>
-            </motion.div>
-          ))}
+        <SectionIntro index="03" tag="TOOLS / CURRENT TOOLKIT" title={<>A growing <em>toolbox.</em></>} subtitle="A factual snapshot of the languages, web foundations and tools I have used in projects and learning." />
+        <div className="toolkit-head"><span className="mono">TECHNOLOGIES / {String(visible.length).padStart(2, '0')}</span><span className="mono">FILTER BY CATEGORY ↓</span></div>
+        <div className="toolkit-filters" role="group" aria-label="Filter skills">
+          {categories.map(category => <button key={category} className={filter === category ? 'selected' : ''} onClick={() => setFilter(category)}>{category}<span>{category === 'All' ? '08' : String(VERIFIED_SKILLS.filter(s => skillMeta[s.name]?.category === category).length).padStart(2, '0')}</span></button>)}
         </div>
-        <div className="skills-categories mono"><span>PROGRAMMING / 01</span><span>FRONTEND / 02</span><span>DATABASE / 01</span><span>DEVELOPMENT TOOLS / 04</span></div>
+        <motion.div layout className="toolkit-grid">
+          <AnimatePresence mode="popLayout">
+            {visible.map((skill, index) => (
+              <motion.article layout key={skill.id} className="toolkit-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: .24, delay: index * .025 }}>
+                <span className="toolkit-card-index mono">0{VERIFIED_SKILLS.findIndex(s => s.id === skill.id) + 1}</span>
+                <span className="toolkit-card-icon">{skillIcons[skill.iconName]}</span>
+                <div><h3>{skill.name}</h3><p>{skillMeta[skill.name]?.note}</p></div>
+                <span className="toolkit-card-category mono">{skillMeta[skill.name]?.category}</span>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+        <p className="toolkit-foot mono">TOOLS I HAVE USED — NOT A CLAIM OF EXPERTISE.</p>
       </div>
     </section>
   );
