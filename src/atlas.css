@@ -49,3 +49,59 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button,a{
 .log-editorial-layout{grid-template-columns:1fr;gap:25px}.log-editorial-layout aside{gap:12px}.log-editorial-layout aside span{margin-top:10px}.log-editorial-layout h3{font-size:19px}.log-editorial-layout li{grid-template-columns:34px 1fr;gap:10px;padding:21px 0}
 .editorial-contact{padding:82px 0 28px}.editorial-contact .eyebrow{margin-bottom:45px}.editorial-contact h2{font-size:clamp(76px,17vw,120px);margin-bottom:30px}.contact-lower{grid-template-columns:1fr;gap:15px;padding:16px 0}.contact-lower>p{font-size:12px;margin:0}.contact-address>a{font-size:16px}.contact-address button{font-size:6px}.contact-socials{gap:15px;flex-wrap:wrap}.contact-socials a{font-size:7px}.contact-end{margin-top:45px;font-size:6px}.editorial-footer>.editorial-wrap{gap:12px}.editorial-footer p{order:3;width:100%}.editorial-footer>a:nth-of-type(2){margin-left:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-orbit{transform:none!important}.editorial-progress{display:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Voxel spawn-page hero */
+.voxel-hero{min-height:100svh;padding-top:126px;padding-bottom:42px;background:radial-gradient(ellipse at 73% 51%,rgba(59,103,75,.2),transparent 38%),linear-gradient(120deg,#080d10 0%,#030609 66%,#080d10 100%)}
+.voxel-hero .hero-atmosphere{opacity:.12;background-size:64px 64px;background-image:linear-gradient(rgba(174,207,189,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(174,207,189,.12) 1px,transparent 1px)}
+.voxel-hero-grid{width:min(1280px,100%);margin:25px auto 0;display:grid;grid-template-columns:minmax(0,.92fr) minmax(460px,1.08fr);gap:48px;align-items:center}
+.voxel-hero-copy{position:relative;z-index:3}.voxel-hero-copy .hero-mainline{max-width:100%;font-size:7px;margin-bottom:40px}
+.voxel-kicker{display:flex;align-items:center;gap:9px;color:#c2ee82;font-size:8px;margin:0 0 21px;letter-spacing:.16em}.voxel-kicker svg{color:#c2ee82}
+.voxel-name{font-size:clamp(92px,10.5vw,156px);line-height:.78;letter-spacing:-.105em}.voxel-name em{-webkit-text-stroke:1px rgba(231,243,226,.76)}
+.voxel-role{margin-top:30px;color:#c2ee82;font-size:8px;letter-spacing:.16em}
+.voxel-lede{max-width:490px;color:#bdc8c3;font-size:clamp(17px,1.6vw,21px);line-height:1.6;letter-spacing:-.025em;margin:15px 0 0}
+.voxel-stats{display:flex;gap:30px;border-top:1px solid rgba(202,223,209,.15);padding-top:20px;margin-top:40px;max-width:500px}
+.voxel-stats div{display:flex;flex-direction:column;gap:7px}.voxel-stats b{font:20px var(--display);letter-spacing:-.06em;color:#e7f0e7}.voxel-stats span{font:6px var(--mono);letter-spacing:.13em;color:#7e9285}
+.voxel-hero-art{min-width:0;position:relative;padding:25px 0 0}
+.voxel-console{position:relative;border:1px solid rgba(178,212,181,.25);background:rgba(8,15,13,.84);box-shadow:0 28px 90px rgba(0,0,0,.46),inset 0 0 50px rgba(110,157,112,.05);padding:13px}
+.voxel-console-top,.voxel-console-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8fa392;font-size:7px;letter-spacing:.14em;padding:2px 4px 12px}
+.voxel-console-top span:first-child{display:flex;align-items:center;gap:8px}.voxel-console-top i{width:6px;height:6px;border-radius:50%;background:#b5e77c;box-shadow:0 0 12px #b5e77c}.voxel-console-top b{color:#b5e77c}
+.voxel-sky{position:relative;height:390px;overflow:hidden;background:linear-gradient(180deg,#9bc8c5 0%,#c4d8b5 58%,#7d9b70 100%);isolation:isolate}
+.voxel-sky:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(6,15,13,.08),transparent 40%,rgba(6,15,13,.14))}
+.voxel-sun{position:absolute;right:15%;top:12%;width:56px;height:56px;background:#edf0c4;box-shadow:0 0 45px rgba(239,240,196,.45);opacity:.9}
+.voxel-cloud{position:absolute;height:14px;background:rgba(239,245,222,.62);box-shadow:18px 0 rgba(239,245,222,.62),36px 0 rgba(239,245,222,.62),18px -14px rgba(239,245,222,.62),54px -14px rgba(239,245,222,.62)}
+.cloud-a{left:14%;top:22%;width:18px}.cloud-b{right:14%;top:34%;width:12px;transform:scale(.7)}
+.voxel-hill{position:absolute;bottom:93px;transform:skewY(-18deg) rotate(-2deg);width:120%;height:90px;left:-8%;background:#6a8a69;opacity:.72}
+.hill-back{bottom:116px;left:32%;background:#557a63;opacity:.58;transform:skewY(16deg) rotate(2deg)}
+.voxel-hill.hill-front{bottom:77px;background:#779666;opacity:.7;transform:skewY(-12deg)}
+.voxel-chunk{position:absolute;z-index:4;left:50%;bottom:54px;width:calc(var(--voxel-unit,42px)*6);height:calc(var(--voxel-unit,42px)*5);transform:translateX(-50%);display:grid;grid-template-columns:repeat(6,var(--voxel-unit,42px));grid-template-rows:repeat(5,var(--voxel-unit,42px));filter:drop-shadow(15px 20px 9px rgba(12,29,19,.24))}
+.voxel-block{position:relative;border:0;padding:0;background:transparent;cursor:crosshair;transition:opacity .3s,transform .2s;image-rendering:pixelated}
+.voxel-block span{position:absolute;display:block;inset:0}
+.voxel-block .block-face{background-color:#78604a;background-image:linear-gradient(90deg,rgba(255,255,255,.05) 50%,transparent 50%),linear-gradient(rgba(0,0,0,.07) 50%,transparent 50%);background-size:8px 8px;border:1px solid rgba(25,39,27,.27)}
+.voxel-block .block-top{z-index:1;bottom:auto;height:10px;transform:translateY(-8px) skewX(-35deg);transform-origin:bottom;background:#79a85c;border:1px solid rgba(28,63,35,.3)}
+.voxel-block .block-side{z-index:0;left:auto;width:10px;transform:translateX(8px) skewY(-35deg);transform-origin:left;background:#554638;border:1px solid rgba(25,39,27,.28)}
+.voxel-block.grass .block-face{background-color:#775b43;background-image:linear-gradient(#76a85a 0 20%,transparent 20%),repeating-linear-gradient(90deg,rgba(34,52,31,.12) 0 3px,transparent 3px 8px)}
+.voxel-block.grass .block-top{background:#8bbd65}.voxel-block.grass .block-side{background:#5f4938}
+.voxel-block.dirt .block-face{background-color:#795b42;background-image:repeating-linear-gradient(45deg,rgba(49,35,27,.16) 0 3px,transparent 3px 9px)}
+.voxel-block.dirt .block-top{background:#927052}
+.voxel-block.stone .block-face{background-color:#87908a;background-image:repeating-linear-gradient(0deg,rgba(38,48,43,.1) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 2px,transparent 2px 10px)}
+.voxel-block.stone .block-top{background:#a8b2a9}.voxel-block.stone .block-side{background:#68746d}
+.voxel-block.deep .block-face{background:#4f5b5a;background-image:repeating-linear-gradient(45deg,rgba(12,23,25,.22) 0 4px,transparent 4px 10px)}.voxel-block.deep .block-top{background:#687978}.voxel-block.deep .block-side{background:#344343}
+.voxel-block.ore .block-face{background:#697d77;background-image:radial-gradient(circle at 25% 25%,#a8e6d5 0 3px,transparent 4px),radial-gradient(circle at 70% 25%,#b2f2de 0 4px,transparent 5px),radial-gradient(circle at 28% 70%,#d4fff0 0 3px,transparent 4px),linear-gradient(135deg,#647d77,#81978a);background-size:20px 20px,100% 100%,100% 100%,100% 100%}
+.voxel-block.ore .block-top{background:#92c8b2}.voxel-block.ore .block-side{background:#526f68}
+.voxel-block:hover:not(.mined){transform:translateY(-3px);filter:brightness(1.14)}.voxel-block.mined{opacity:0;transform:scale(.55) rotate(8deg);pointer-events:none}
+.voxel-block:focus-visible{outline:2px solid #edffbf;outline-offset:-3px;z-index:8}
+.voxel-crosshair{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);font:22px var(--mono);color:rgba(246,255,225,.72);text-shadow:0 1px 5px #263a2e;pointer-events:none}
+.voxel-avatar{position:absolute;z-index:3;right:16%;bottom:72px;width:34px;height:70px;filter:drop-shadow(7px 8px 4px rgba(0,0,0,.22));pointer-events:none}
+.avatar-head{position:absolute;top:0;left:6px;width:23px;height:23px;background:#c99870;box-shadow:inset -5px 0 #9a6c55;border:2px solid #3f4b48}
+.avatar-body{position:absolute;top:24px;left:3px;width:29px;height:34px;background:#527f9a;box-shadow:inset -7px 0 #35556e;border:2px solid #3f4b48}
+.avatar-arm{position:absolute;top:28px;left:-5px;width:9px;height:29px;background:#c99870;transform:rotate(-20deg);transform-origin:top}
+.voxel-console-bottom{padding:12px 4px 8px;color:#a9bba8}.voxel-console-bottom span:first-child{color:#c3e49b}.voxel-console-bottom button{border:0;border-bottom:1px solid #748e70;background:none;color:#9bb593;font:7px var(--mono);cursor:pointer;padding:3px}
+.voxel-hotbar{display:flex;justify-content:center;gap:5px;padding-top:10px}.voxel-hotbar span{width:26px;height:26px;border:1px solid rgba(194,222,190,.35);display:grid;place-items:center;color:#c4d9bb;font-size:12px;background:rgba(178,210,177,.08)}.voxel-hotbar span:first-child{outline:1px solid #c2e98e}
+.voxel-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:#829486;font-size:6px;letter-spacing:.16em;margin:15px 0 0}
+.voxel-art-caption{display:flex;justify-content:space-between;color:#748779;font-size:6px;margin-top:12px;letter-spacing:.13em}
+.hero-edge{color:#718778}.hero-index span:first-child{color:#c1d2c4}
+@media(max-width:1000px){.voxel-hero-grid{grid-template-columns:1fr;gap:28px;max-width:720px}.voxel-hero-copy .hero-mainline{margin-bottom:27px}.voxel-name{font-size:clamp(90px,15vw,140px)}.voxel-hero-art{max-width:650px;width:100%;justify-self:center}.voxel-sky{height:350px}.voxel-chunk{--voxel-unit:38px}.voxel-stats{margin-top:27px}}
+@media(max-width:760px){.voxel-hero{padding:96px 21px 34px}.voxel-hero-grid{margin-top:32px;gap:27px}.voxel-hero-copy .hero-mainline{font-size:6px;margin-bottom:28px}.voxel-kicker{font-size:6px;margin-bottom:16px}.voxel-name{font-size:clamp(72px,17.5vw,118px)}.voxel-role{font-size:7px;margin-top:23px}.voxel-lede{font-size:16px}.voxel-stats{gap:18px;margin-top:28px}.voxel-stats b{font-size:17px}.voxel-stats span{font-size:5px}.voxel-hero-art{padding-top:0}.voxel-console{padding:8px}.voxel-sky{height:295px}.voxel-chunk{--voxel-unit:31px;bottom:43px}.voxel-avatar{transform:scale(.8);transform-origin:bottom right;right:12%;bottom:58px}.voxel-console-top,.voxel-console-bottom{font-size:6px}.voxel-hotbar span{width:22px;height:22px}.voxel-art-caption{font-size:5px}.voxel-hint{font-size:5px}.voxel-hero .hero-index{top:78px}.voxel-hero .hero-edge{bottom:12px}}
+@media(max-width:390px){.voxel-name{font-size:69px}.voxel-sky{height:260px}.voxel-chunk{--voxel-unit:27px}.voxel-stats{gap:12px}.voxel-stats span{letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){.voxel-block{transition:none}}
