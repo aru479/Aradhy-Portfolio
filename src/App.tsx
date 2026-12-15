@@ -5,7 +5,7 @@ import { PERSONAL_INFO, VERIFIED_SKILLS } from './data/portfolioData';
 import { GithubIcon, LinkedinIcon, PythonIcon, HtmlIcon, CssIcon, MysqlIcon, GitIcon, VscodeIcon, AntigravityIcon } from './components/common/Icons';
 
 const navItems = [
-  ['About', '#about'], ['Missions', '#missions'], ['Skills', '#skills'],
+  ['About', '#about'], ['Missions', '#project-instrument'], ['Skills', '#skills'],
   ['Flight log', '#log'], ['Contact', '#contact'],
 ] as const;
 
@@ -313,7 +313,7 @@ function Hero() {
           <div className="atlas-hero-rule"><span/></div>
           <p className="atlas-intro">I’m <strong>Aradhy Singhal</strong> — a B.Tech CSE (AI/ML) student exploring software, data and intelligent systems by building things that work.</p>
           <div className="atlas-hero-bottom">
-            <a className="atlas-cta" href="#missions">EXPLORE THE WORK <ArrowUpRight size={17}/></a>
+            <a className="atlas-cta" href="#project-instrument">EXPLORE THE WORK <ArrowUpRight size={17}/></a>
             <div className="atlas-socials">
               <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={12}/></a>
               <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN <ArrowUpRight size={12}/></a>
