@@ -17,7 +17,7 @@ export const PERSONAL_INFO = {
   socials: {
     github: 'https://github.com/aru479',
     linkedin: 'https://www.linkedin.com/in/aradhy-singhal-351b0a329',
-    email: 'aradhy.singhal.dev@gmail.com',
+    email: 'aradhysinghal@gmail.com',
   },
   highlights: [
     {
@@ -162,209 +162,207 @@ export const FEATURED_PROJECTS: Project[] = [
   {
     id: 'microgrid-command',
     title: 'MicroGrid Command',
-    tagline: 'Intelligent Autonomous Energy Distribution & Predictive Telemetry Platform',
+    tagline: 'Intelligent Energy Demand Forecasting & Renewable Storage Dispatch System',
     category: 'AI/ML',
     featured: true,
-    status: 'Active Development',
-    summary: 'An intelligent energy orchestration system that forecasts multi-node renewable power generation, simulates battery storage capacity, and executes real-time smart load dispatching using predictive ML algorithms.',
-    problem: 'Renewable energy microgrids suffer from intermittent power spikes and unpredictable load shifts, causing reliance on non-renewable backstops or premature battery cycle degradation when load balancing is performed reactively.',
-    solution: 'MicroGrid Command models dynamic generation from solar and wind nodes using time-series forecasting. It integrates a linear programming optimizer to autonomously throttle non-critical loads, distribute stored battery reserves, and alert operators prior to grid brownout thresholds.',
+    status: 'Working',
+    context: 'Built for the HackSphere 3.0 hackathon challenge to demonstrate intelligent microgrid demand forecasting and dual-mode dispatch on Zoho Catalyst (AppSail & QuickML).',
+    summary: 'An intelligent energy orchestration dashboard engineered for 24-hour hourly demand forecasting, automated dual-mode grid/renewable-storage dispatching, and battery state-of-charge management.',
+    problem: 'Renewable energy microgrids encounter volatile demand fluctuations and solar intermittency, making manual transition between main grid supply and battery storage inefficient and prone to peak overloads.',
+    solution: 'MicroGrid Command analyzes ambient temperature, humidity, and solar irradiance telemetry to forecast hourly demand (kW). It executes rule-based source switching (>160 kW or peak evening hours 18–22 → Renewable Storage Mode; otherwise Main Grid Mode) and triggers critical overload alerts at ≥200 kW.',
     architectureDetails: [
-      'Time-series forecasting pipeline built in Python with Scikit-learn and rolling window statistical indicators.',
-      'FastAPI telemetry ingestion service capturing mock and hardware node sensor telemetry via streaming webhooks.',
-      'Algorithmic load dispatch solver balancing battery degradation cost vs. grid export tariffs.',
-      'Interactive reactive telemetry dashboard with responsive time-series charts, state switches, and anomaly flags.'
+      'Data Ingestion & Cleaning: Evaluates hourly telemetry containing timestamp, ambient_temp_c, humidity_pct, and solar_irradiance_wm2 with automated NaN imputation and cleaning.',
+      'Feature Engineering: Generates 24-hour one-hot features and cooling degree terms (raw timestamps are stripped before model ingestion).',
+      'Dual-Inference Pipeline: Configured for Zoho Catalyst QuickML endpoint inference with an automated, self-contained local Ridge regression fallback.',
+      'Transition Controller: Evaluates hourly forecasts against grid dispatch rules to allocate loads between the main grid and battery storage.',
+      'Battery State-of-Charge Simulator: Models an 800 kWh battery pack with 150 kW max discharge, 100 kW max charge, and 10% safety reserve limit.',
+      'Interactive Web Interface: Flask backend serving Chart.js interactive load curves, dispatch tables, editable telemetry, and CSV download.'
     ],
-    techStack: ['Python', 'FastAPI', 'PyTorch / Scikit-learn', 'React', 'TypeScript', 'Tailwind CSS', 'Recharts'],
+    implementedFeatures: [
+      'Hourly demand forecasting contract (predict.py) passing automated self-evaluator test suites',
+      'Local regularized Ridge regression fallback achieving 8.43 kW hold-out RMSE on chronological telemetry',
+      'Dynamic grid mode transition logic (Renewable Storage Mode vs. Main Grid Mode)',
+      'Independent Critical Overload Alert system triggering at ≥200 kW demand',
+      'Battery state-of-charge tracking simulation across 24-hour operational horizons',
+      'Interactive control dashboard with Chart.js visualizations, CSV upload validation, and editable telemetry inputs',
+      'Comprehensive test suite with 34 passing tests across pytest and evaluation harnesses covering API endpoints, controller rules, and model contracts'
+    ],
+    plannedFeatures: [
+      'Live Zoho OAuth2 refresh token configuration against production Zoho API servers',
+      'Catalyst Data Store persistent database integration for long-term audit logging',
+      'Direct hardware telemetry ingestion from physical IoT smart meter nodes',
+      'Multi-day lookahead battery degradation cost optimization'
+    ],
+    challenges: [
+      'Data distribution shift: the final 20% of training data was significantly hotter (~29.1°C vs ~15.9°C), causing tree models to degrade and demonstrating the necessity of regularized linear models that extrapolate reliably.',
+      'Fault-tolerant inference: designing a transparent fallback mechanism that seamlessly switches between cloud QuickML and local Ridge regression without crashing or corrupting data contracts.',
+      'Battery constraint modeling: preventing battery over-discharge while ensuring critical loads remain energized during peak evening pricing hours.'
+    ],
+    techStack: ['Python', 'Flask', 'Scikit-learn', 'pandas', 'NumPy', 'JavaScript', 'HTML/CSS', 'Zoho Catalyst'],
     keyHighlights: [
-      'Predictive forecast horizon modeling up to 24 hours in advance with low inference latency',
-      'Dynamic threshold optimization saving estimated simulated peak energy losses by ~22%',
-      'Interactive control panel with live solar irradiance and battery SoC (State of Charge) monitoring',
-      'Fault tolerance mechanisms gracefully falling back to baseline heuristics during sensor disconnection'
+      'Dual-mode dispatch controller automatically balancing renewable battery storage and main grid power',
+      'Ridge regression fallback on engineered features with hold-out RMSE of 8.43 kW',
+      'Real-time overload alert mechanism triggering warnings at ≥200 kW threshold',
+      'Deployable to Zoho Catalyst AppSail with full offline local fallback support'
     ],
     metrics: [
-      { label: 'Forecast Accuracy', value: '91.4%' },
-      { label: 'Simulated Peak Savings', value: '~22%' },
-      { label: 'Telemetry Latency', value: '<45ms' }
+      { label: 'Hold-Out RMSE', value: '8.43 kW' },
+      { label: 'Storage Threshold', value: '160 kW' },
+      { label: 'Simulated Battery', value: '800 kWh' }
     ],
     githubUrl: 'https://github.com/aru479',
+    image: '/src/assets/projects/microgrid/microgrid_diagram.svg',
     caseStudyAvailable: true
   },
   {
     id: 'roamnet',
     title: 'ROAMNET',
-    tagline: 'Resilient Offline Autonomous Mesh Network for Emergency Response',
+    tagline: 'Resilient Offline Traveler Connectivity & Decentralized Mesh Prototype',
     category: 'Systems & IoT',
     featured: true,
-    status: 'Completed',
-    summary: 'A decentralized, zero-infrastructure peer-to-peer communication platform built for crisis response, search-and-rescue teams, and low-connectivity environments where cellular towers fail.',
-    problem: 'During natural disasters and remote field operations, standard telecommunications infrastructure collapses within hours, isolating emergency responders and leaving victims without critical SOS messaging capabilities.',
-    solution: 'ROAMNET establishes an ad-hoc local mesh topology over direct radio/peer-to-peer frequencies. Messages propagate via store-and-forward flooding routing with end-to-end packet verification, ensuring critical telemetry reaches base stations without internet connectivity.',
+    status: 'Prototype',
+    context: 'Conceived and prototyped by Team Zero Day Cartel at Hackervilla (Nainital), addressing communication blackouts during remote expeditions and natural disasters.',
+    summary: 'A hackathon innovation prototype developed by Team Zero Day Cartel at Hackervilla (Nainital), designed for resilient traveler connectivity in remote, zero-infrastructure environments without cellular or internet access.',
+    problem: 'Travelers, trekkers, and field personnel in mountainous or remote terrains frequently lose cellular connectivity, creating safety risks during emergencies when centralized telecommunications infrastructure fails.',
+    solution: 'ROAMNET proposes a decentralized ad-hoc mesh architecture operating over direct peer-to-peer radio and local frequency channels. Intermediate participant devices act as dynamic relays, propagating critical messages and emergency beacons through store-and-forward routing.',
     architectureDetails: [
-      'Epidemic & directed routing protocol designed for intermittent connectivity and dynamic node discovery.',
-      'Lightweight binary serialization layer minimizing packet payloads for ultra-narrowband transmissions.',
-      'Offline-first client interface with IndexedDB local caching, queued transmission buffers, and geographical coordinates.',
-      'Emergency broadcast beaconing system with automated priority queueing for medical & rescue signals.'
+      'Decentralized Mesh Topology: A zero-infrastructure, ad-hoc network structure where every participating traveler node functions as an autonomous communication relay. Devices dynamically discover neighboring nodes within radio transmission range, eliminating dependencies on fixed telecommunication towers, central servers, or external internet connectivity.',
+      'Store-and-Forward Routing: Designed on delay-tolerant networking (DTN) principles to handle intermittent connectivity and network partitions. When a direct path to an edge gateway is unavailable, nodes buffer messages in local persistent storage, opportunistically forwarding packets to adjacent peers as physical encounter events occur.',
+      'Offline-First Data Protocol: A lightweight data serialization schema containing unique packet IDs, origin timestamps, sender identifiers, payload type (emergency SOS vs. telemetry check-in), coordinates, and a decremental Time-To-Live (TTL) hop counter to prevent packet looping across broadcast storms.',
+      'Base Station Gateway Interface: An edge gateway integration layer positioned at field base camps or connected command posts. When any roving node arrives within gateway range, accumulated messages are offloaded, deduplicated via unique packet hashes, and rendered on an operator incident response monitoring panel.'
     ],
-    techStack: ['Python', 'C++', 'Node.js', 'React', 'IndexedDB', 'Tailwind CSS', 'WebSockets / Serial'],
+    workflow: [
+      {
+        step: 1,
+        title: 'Message Creation',
+        description: 'The traveler composes an emergency SOS alert, text message, or location check-in on the offline client device interface without requiring cellular or internet access.'
+      },
+      {
+        step: 2,
+        title: 'Packet Preparation',
+        description: 'The client serializes the payload into a compact structured packet, assigning a unique message identifier hash, origin device ID, timestamp, and setting an initial TTL hop count.'
+      },
+      {
+        step: 3,
+        title: 'Peer Discovery',
+        description: 'The device scans local communication channels via ad-hoc beacon pings, maintaining a proximity peer table of nearby traveler devices within physical transmission range.'
+      },
+      {
+        step: 4,
+        title: 'Relay & Forwarding',
+        description: 'Intermediate nodes receive the packet, execute deduplication checks to ignore already-processed hashes, buffer the message in a local queue, and forward it to subsequent peer nodes during encounters.'
+      },
+      {
+        step: 5,
+        title: 'Gateway Reception',
+        description: 'When any carrier node comes within range of an edge base station or connected gateway, buffered packets are offloaded, verified, and mapped onto the emergency response dashboard.'
+      }
+    ],
+    implementedFeatures: [
+      'Client-side offline interface for message drafting and simulated emergency beacon triggering',
+      'Local state management and buffer queuing without external network connectivity',
+      'Basic packet serialization schema featuring unique message IDs, timestamps, and payload attributes',
+      '36-hour hackathon MVP prototype demonstration and pitch at Hackervilla (Nainital)'
+    ],
+    prototypeFeatures: [
+      'Proof-of-concept ad-hoc peer-to-peer message relay simulation via local network sockets',
+      'Store-and-forward multi-hop queuing logic demonstrating message migration across simulated nodes',
+      'Conceptual packet deduplication and TTL hop-decrementing rules to prevent network flooding',
+      'Mock base-station gateway dashboard ingesting and displaying simulated relay packets'
+    ],
+    plannedFeatures: [
+      'Physical RF hardware integration using low-power sub-GHz / LoRa transceiver modules (e.g. Semtech SX1262)',
+      'End-to-end cryptographic packet signing and payload encryption (Ed25519 / ChaCha20-Poly1305)',
+      'Native mobile client applications (iOS/Android) leveraging background Wi-Fi Direct and BLE mesh layers',
+      'Real-world field trials in Himalayan high-altitude mountainous trekking corridors with terrain obstructions',
+      'Dynamic congestion-aware routing heuristics and automated SOS priority channel queuing'
+    ],
+    limitations: [
+      'Software Simulation Only: The current implementation operates as a software-level hackathon prototype; physical sub-GHz / LoRa radio frequency transceiver drivers and custom antenna hardware are not yet integrated.',
+      'Unencrypted Payloads: Messages in the prototype stage are transmitted in plaintext; production key exchange, cryptographic verification, and tamper resistance remain to be developed.',
+      'Flooding Scalability & Congestion: Basic store-and-forward flooding introduces message replication overhead in dense clusters; advanced epidemic backoff algorithms are unresolved.',
+      'Variable Opportunistic Latency: Packet delivery times depend entirely on physical carrier movement and peer encounter frequency, resulting in non-deterministic transit times in sparse terrain.',
+      'Untested Mobile Battery Profiling: Continuous background peer discovery beaconing has not been benchmarked or power-optimized on physical consumer mobile hardware.'
+    ],
+    challenges: [
+      'Extreme hackathon sprint bounds: designing a full peer-to-peer protocol abstraction and pitching a functional prototype within 36 hours.',
+      'Zero-infrastructure routing: conceptualizing reliable message delivery across highly dynamic, mobile nodes without a central directory or DNS server.',
+      'Power vs. range trade-offs: architecting low-duty-cycle transmission cycles to preserve battery life on portable, field-deployed nodes.'
+    ],
+    techStack: ['Python', 'React', 'WebSockets', 'Ad-hoc Protocols', 'Tailwind CSS'],
     keyHighlights: [
-      '100% serverless mesh operation capable of relaying multi-hop packets through intermediate field nodes',
-      'Zero cellular or satellite dependency for core emergency broadcast packets',
-      'Low battery consumption profiling designed to keep battery-powered field nodes running for 72+ hours',
-      'Built and refined during high-pressure hackathon prototyping and field simulation scenarios'
-    ],
-    metrics: [
-      { label: 'Mesh Hop Limit', value: '7 Nodes' },
-      { label: 'Packet Overhead', value: '<32 bytes' },
-      { label: 'Offline Uptime', value: '100%' }
+      'Conceptualized and prototyped at Hackervilla (Nainital) by Team Zero Day Cartel',
+      'Ad-hoc decentralized mesh vision ensuring communication resilience in remote zones',
+      'Store-and-forward architecture designed for high-latency, disconnected environments',
+      'Strictly maintained as an innovation prototype with clearly demarcated proposed capabilities'
     ],
     githubUrl: 'https://github.com/aru479',
-    caseStudyAvailable: true
-  },
-  {
-    id: 'neural-vision-qa',
-    title: 'NeuralVision QA',
-    tagline: 'Edge Computer Vision & Automated Surface Defect Classification Engine',
-    category: 'AI/ML',
-    featured: true,
-    status: 'Completed',
-    summary: 'A computer vision inspection pipeline using convolutional neural networks and spatial filters to identify anomalies, micro-cracks, and manufacturing deformities in real-time video frames.',
-    problem: 'Manual visual quality inspection in production lines is slow, prone to cognitive fatigue, and causes high rates of false negatives in high-speed manufacturing environments.',
-    solution: 'NeuralVision QA extracts region-of-interest frames, applies adaptive histogram equalization and edge spatial filters, and feeds candidate patches into a lightweight CNN trained to classify anomaly classes with high precision.',
-    architectureDetails: [
-      'Real-time frame ingestion with OpenCV utilizing hardware-accelerated video buffers.',
-      'PyTorch CNN model quantized for edge deployment with low parameter footprints.',
-      'Automated bounding-box generation and classification confidence scoring.',
-      'REST & WebSocket streaming export for remote supervisory control and historical defect logging.'
-    ],
-    techStack: ['Python', 'OpenCV', 'PyTorch', 'FastAPI', 'NumPy', 'Docker'],
-    keyHighlights: [
-      'Sub-30ms inference per frame on standard GPU hardware without dropping frames',
-      'High sensitivity detection of micro-fractures and surface irregularities',
-      'Configurable confidence thresholding to minimize false positives based on manufacturing tolerance',
-      'Comprehensive report generation exporting categorized defect statistics'
-    ],
-    metrics: [
-      { label: 'Inference Speed', value: '32 FPS' },
-      { label: 'Precision Score', value: '94.2%' },
-      { label: 'Model Footprint', value: '18 MB' }
-    ],
-    githubUrl: 'https://github.com/aru479',
-    caseStudyAvailable: true
-  },
-  {
-    id: 'algo-sentinel',
-    title: 'AlgoSentinel Analytics',
-    tagline: 'High-Throughput Quantitative Risk Modeling & Anomaly Detection',
-    category: 'Full-Stack',
-    featured: false,
-    status: 'Completed',
-    summary: 'A quantitative analytics platform engineered to model portfolio risk distributions, calculate Value-at-Risk (VaR) via Monte Carlo simulations, and detect outlier fluctuations across time-series data.',
-    problem: 'Retail developers and algorithmic traders frequently rely on rigid static spreadsheets that fail to capture non-normal fat-tailed risks, leading to unhedged exposure during market volatility.',
-    solution: 'AlgoSentinel provides a modern web interface backed by a vectorized Python math engine that executes 10,000+ stochastic trials in seconds, computing dynamic risk metrics, drawdown probabilities, and correlation matrices.',
-    architectureDetails: [
-      'Vectorized financial computation kernel built using NumPy and SciPy for lightning-fast matrix operations.',
-      'Monte Carlo stochastic simulation engine running geometric Brownian motion and jump-diffusion models.',
-      'Interactive React frontend with dynamic parameter sliders and real-time histogram renders.',
-      'FastAPI backend with asynchronous job endpoints for long-running parametric simulations.'
-    ],
-    techStack: ['Python', 'NumPy', 'SciPy', 'FastAPI', 'React', 'Tailwind CSS', 'Chart.js'],
-    keyHighlights: [
-      'Simulates 10k portfolio paths in <1.2 seconds utilizing multi-threaded NumPy routines',
-      'Provides intuitive visualization of Value-at-Risk (VaR) and Expected Shortfall (CVaR)',
-      'Exportable audit reports with complete mathematical formulas and assumption logs',
-      'Clean modular codebase adhering to strict type hints and unit test coverage'
-    ],
-    metrics: [
-      { label: 'Simulations / Sec', value: '10,000+' },
-      { label: 'Response Time', value: '<200ms' },
-      { label: 'Test Coverage', value: '92%' }
-    ],
-    githubUrl: 'https://github.com/aru479',
+    image: '/src/assets/projects/roamnet/roamnet_diagram.svg',
     caseStudyAvailable: true
   }
 ];
 
 export const EDUCATION_DATA: EducationItem = {
-  degree: 'Bachelor of Technology (B.Tech)',
-  field: 'Computer Science and Engineering (Artificial Intelligence & Machine Learning)',
-  institution: 'Undergraduate Engineering Program',
-  duration: 'Expected Graduation: 2026 / 2027',
-  location: 'India',
-  status: 'In Progress (Active Undergraduate)',
+  degree: 'B.Tech — Computer Science and Engineering',
+  field: 'Specialization in Artificial Intelligence & Machine Learning',
+  institution: 'Newton School of Technology, Rishihood University',
+  duration: '2026–2030',
+  location: 'Sonipat, Haryana, India',
+  status: 'Undergraduate Engineering',
   focusAreas: [
-    'Artificial Intelligence & Machine Learning Architecture',
+    'Artificial Intelligence & Machine Learning Foundations',
     'Design and Analysis of Algorithms & Data Structures',
-    'Probability, Statistics & Linear Algebra for Data Science',
-    'Database Management Systems & Relational Modeling',
-    'Operating Systems, Computer Networks & System Design'
+    'Applied Mathematics, Linear Algebra & Probability',
+    'Relational Databases & Schema Modeling',
+    'Computer Organization & System Architecture'
   ],
   coursework: [
-    'Deep Learning & Neural Networks',
     'Machine Learning Techniques',
-    'Object-Oriented Programming (C++ & Python)',
-    'Data Structures & Algorithm Design',
-    'Software Engineering Principles',
-    'Computer Organization & Architecture'
+    'Algorithms & Complexity',
+    'Data Structures',
+    'Python Programming',
+    'Database Management Systems (MySQL)',
+    'Software Engineering Principles'
   ],
   highlights: [
-    'Specialized curriculum focused on modern applied AI/ML architectures and mathematical foundations',
-    'Consistently engaged in departmental technical symposiums and coding competitions',
-    'Actively bridging theoretical algorithmic concepts with tangible, real-world prototype development'
+    'Specialized engineering program focused on applied AI/ML architectures and core computational foundations',
+    'Hands-on product development emphasis bridging algorithmic theory with functional software implementations',
+    'Active participation in collaborative engineering sprints, hackathons, and technical innovation'
   ]
 };
 
 export const HACKATHONS_DATA: HackathonItem[] = [
   {
     id: 'hack-1',
-    name: 'National Level 36-Hour Hackathon',
-    organizer: 'Engineering Innovation Hub',
-    date: '2024',
-    role: 'Lead ML Developer & Team Co-Lead',
-    achievement: 'Top Finalist & Innovation Recognition',
-    projectBuilt: 'ROAMNET Emergency Mesh Communication',
-    summary: 'Spearheaded the design and implementation of a decentralized emergency mesh protocol under tight 36-hour sprint constraints, demonstrating live node transmission without internet connection.',
-    techStack: ['Python', 'C++', 'WebSockets', 'React', 'Ad-hoc Protocols'],
+    name: 'Hackervilla',
+    location: 'Nainital, Uttarakhand',
+    team: 'Zero Day Cartel',
+    projectBuilt: 'ROAMNET',
+    projectId: 'roamnet',
+    description: 'Resilient Offline Traveler Connectivity & Decentralized Mesh Prototype.',
+    summary: 'Prototyped an ad-hoc decentralized mesh communication architecture designed to provide peer-to-peer message relaying for travelers in zero-infrastructure, low-connectivity mountainous regions.',
+    techStack: ['Python', 'React', 'WebSockets', 'Ad-hoc Protocols', 'Tailwind CSS'],
     learnings: [
-      'Rapid prototype validation under strict time bounds',
-      'Interfacing software routing logic with hardware constraints',
-      'High-impact pitch presentation to a panel of senior engineering judges'
-    ],
-    badgeColor: 'blue'
-  },
-  {
-    id: 'hack-2',
-    name: 'Smart Energy & AI Sprint',
-    organizer: 'Sustainability Tech Consortium',
-    date: '2024',
-    role: 'Lead AI Engineer & System Architect',
-    achievement: 'Special Track Award for Practical Impact',
-    projectBuilt: 'MicroGrid Command Optimization Engine',
-    summary: 'Engineered an end-to-end solar load balancing and battery management engine using predictive machine learning algorithms to reduce grid strain during peak demand.',
-    techStack: ['Python', 'FastAPI', 'Scikit-learn', 'React', 'Tailwind'],
-    learnings: [
-      'Transforming mathematical optimization theory into functional REST endpoints',
-      'Effective division of labor across UI, backend, and predictive modeling',
-      'Stress testing telemetry pipelines with simulated noisy sensor data'
+      'Rapid prototype validation under strict 36-hour sprint constraints',
+      'Architecting store-and-forward message queuing for intermittent node availability',
+      'Teamwork velocity and cross-functional prototype pitch to technical evaluators'
     ],
     badgeColor: 'violet'
   },
   {
-    id: 'hack-3',
-    name: 'Campus 24-Hour Codefest',
-    organizer: 'CSE Department & Developer Circle',
-    date: '2023',
-    role: 'Full-Stack Developer & Problem Solver',
-    achievement: '2nd Place (Overall Technical Track)',
-    projectBuilt: 'Real-Time Campus Incident & Safety Portal',
-    summary: 'Built an interactive emergency triage system featuring geospatial reporting, incident clustering, and automated notification routing for campus emergency responders.',
-    techStack: ['React', 'Node.js', 'Leaflet', 'Tailwind CSS', 'MongoDB'],
+    id: 'hack-2',
+    name: 'HackSphere 3.0',
+    projectBuilt: 'MicroGrid Command',
+    projectId: 'microgrid-command',
+    description: 'Intelligent Energy Demand Forecasting & Renewable Storage Dispatch System.',
+    summary: 'Engineered an end-to-end solar load balancing and battery management engine using predictive machine learning algorithms to forecast hourly demand and automate grid dispatching on Zoho Catalyst.',
+    techStack: ['Python', 'Flask', 'Scikit-learn', 'JavaScript', 'HTML/CSS', 'Zoho Catalyst'],
     learnings: [
-      'Geospatial data indexing and clustering in real-time',
-      'Rapid agile sprint iterations with 2-hour milestone checkpoints',
-      'UI/UX design under pressure for stressful emergency triage use cases'
+      'Translating mathematical energy dispatch rules into robust backend transition logic',
+      'Designing regularized fallback models resilient to environmental temperature shifts',
+      'Rigorous automated test design covering API contracts and edge boundaries'
     ],
-    badgeColor: 'emerald'
+    badgeColor: 'blue'
   }
 ];
 

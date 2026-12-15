@@ -11,7 +11,7 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
-  const categories = ['all', 'AI/ML', 'Systems & IoT', 'Full-Stack'];
+  const categories = ['all', 'AI/ML', 'Systems & IoT'];
 
   const filteredProjects = activeCategory === 'all'
     ? FEATURED_PROJECTS
@@ -76,7 +76,10 @@ export function Projects() {
                   </span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
+                <div className="relative w-full h-48 mb-4 overflow-hidden rounded-t-3xl">
+                    <img src={project.image} alt={`${project.title} illustration`} className="w-full h-full object-cover" />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
                   {project.title}
                 </h3>
 
@@ -89,7 +92,7 @@ export function Projects() {
                 </p>
 
                 {/* Key Metrics Pill Row */}
-                {project.metrics && (
+                {project.metrics && project.metrics.length > 0 && (
                   <div className="mt-5 grid grid-cols-3 gap-2 py-3 px-4 rounded-2xl bg-stone-50 dark:bg-stone-800/50 border border-stone-200/60 dark:border-stone-800">
                     {project.metrics.map(m => (
                       <div key={m.label} className="text-center">

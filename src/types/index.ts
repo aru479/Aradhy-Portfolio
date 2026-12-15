@@ -1,14 +1,28 @@
+export interface ProjectWorkflowStep {
+  step: number;
+  title: string;
+  description: string;
+}
+
 export interface Project {
+  image?: string;
   id: string;
   title: string;
   tagline: string;
   category: 'AI/ML' | 'Full-Stack' | 'Systems & IoT' | 'Hackathon';
   featured: boolean;
-  status: 'Production' | 'Prototype' | 'Active Development' | 'Completed';
+  status: 'Production' | 'Prototype' | 'Active Development' | 'Completed' | 'Working';
   summary: string;
   problem: string;
   solution: string;
+  context?: string;
   architectureDetails: string[];
+  workflow?: ProjectWorkflowStep[];
+  implementedFeatures?: string[];
+  prototypeFeatures?: string[];
+  plannedFeatures?: string[];
+  challenges?: string[];
+  limitations?: string[];
   techStack: string[];
   keyHighlights: string[];
   metrics?: { label: string; value: string }[];
@@ -48,11 +62,11 @@ export interface EducationItem {
 export interface HackathonItem {
   id: string;
   name: string;
-  organizer: string;
-  date: string;
-  role: string;
-  achievement: string;
+  location?: string;
+  team?: string;
   projectBuilt: string;
+  projectId?: string;
+  description: string;
   summary: string;
   techStack: string[];
   learnings: string[];

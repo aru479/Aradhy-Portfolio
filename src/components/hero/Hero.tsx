@@ -1,11 +1,15 @@
-import React, { Suspense } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Terminal, Code2, Cpu, Brain, ChevronDown } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { Scene3D } from './Scene3D';
+import engineeringSvg from '../../assets/engineering_schematic.svg';
 
 export function Hero() {
+  // Pre-calculate headline length for animation delays
+  const headlineLength = useMemo(() => PERSONAL_INFO.headline.length, []);
+
   return (
     <section
       id="hero"
@@ -29,8 +33,8 @@ export function Hero() {
               className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-stone-900 border border-cobalt-200/80 dark:border-stone-800 shadow-xs mb-7 text-stone-700 dark:text-stone-300"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cobalt-600 dark:bg-cobalt-400"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cobalt-600 dark:bg-cobalt-400" />
               </span>
               <span className="font-mono text-[11px] tracking-wider uppercase font-bold text-cobalt-700 dark:text-cobalt-300">
                 {PERSONAL_INFO.badge}
@@ -54,32 +58,31 @@ export function Hero() {
               </h1>
             </motion.div>
 
-            {/* Headline with improved breathing room */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-5 sm:mt-6 text-lg sm:text-xl font-medium text-stone-700 dark:text-stone-200 leading-snug max-w-2xl"
-            >
-              {PERSONAL_INFO.headline}
-            </motion.p>
+            {/* Headline with per‑letter reveal */}
+            <p className="mt-5 sm:mt-6 text-lg sm:text-xl font-medium text-stone-700 dark:text-stone-200 leading-snug max-w-2xl">
+              {PERSONAL_INFO.headline.split('').map((char, i) => (
+                <span
+                  key={i}
+                  className="letter"
+                  style={{ '--i': i } as React.CSSProperties}
+                >
+                  {char}
+                </span>
+              ))}
+            </p>
 
-            {/* Sub-headline description with generous spacing */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-4 sm:mt-5 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl"
+            {/* Sub‑headline appears after headline */}
+            <p
+              className="mt-4 sm:mt-5 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl animate-fade-up is-visible"
+              style={{ transitionDelay: `${headlineLength * 0.05 + 0.2}s` }}
             >
               {PERSONAL_INFO.subHeadline}
-            </motion.p>
+            </p>
 
-            {/* Interactive Action CTAs with generous top margin */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="mt-9 sm:mt-10 flex flex-wrap items-center gap-4"
+            {/* CTA buttons appear last */}
+            <div
+              className="mt-9 sm:mt-10 flex flex-wrap items-center gap-4 animate-fade-up is-visible"
+              style={{ transitionDelay: `${headlineLength * 0.05 + 0.4}s` }}
             >
               <a
                 href="#projects"
@@ -120,7 +123,7 @@ export function Hero() {
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
               </div>
-            </motion.div>
+            </div>
 
             {/* Meaningful Professional Highlights */}
             <motion.div
@@ -152,8 +155,14 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Hero: Interactive 3D Scene */}
+          {/* Right Hero: 3D Scene + Engineering SVG */}
           <div className="lg:col-span-5 relative w-full flex items-center justify-center">
+            {/* Engineering schematic as a subtle background */}
+            <img
+              src={engineeringSvg}
+              alt="Engineering schematic"
+              className="absolute inset-0 w-full h-full object-contain pointer-events-none opacity-20"
+            />
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -172,7 +181,7 @@ export function Hero() {
                 <Scene3D />
               </Suspense>
 
-              {/* Floating Engineering Micro-Badge */}
+              {/* Floating Engineering Micro‑Badge */}
               <div className="absolute top-4 left-4 pointer-events-none">
                 <div className="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-stone-950/80 backdrop-blur-md border border-stone-200 dark:border-stone-800 text-stone-800 dark:text-stone-200 text-xs font-mono flex items-center gap-2 shadow-xs">
                   <Terminal className="w-3.5 h-3.5 text-cobalt-600 dark:text-cobalt-400" />

@@ -40,27 +40,26 @@ export function Contact() {
 
     setIsSubmitting(true);
 
-    // Simulate reliable dispatch
+    // Build mailto link with prefilled subject and body
+    const subject = encodeURIComponent(formData.subject || 'Portfolio Inquiry');
+    const bodyLines = [];
+    if (formData.name) bodyLines.push(`Name: ${formData.name}`);
+    if (formData.email) bodyLines.push(`Email: ${formData.email}`);
+    if (formData.message) bodyLines.push('', formData.message);
+    const body = encodeURIComponent(bodyLines.join('\n'));
+    const mailto = `mailto:${PERSONAL_INFO.socials.email}?subject=${subject}&body=${body}`;
+
+    // Open default email client
+    window.location.href = mailto;
+
+    // Show UI feedback indicating the action
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+
+    // Reset form after a short delay (in case user returns)
     setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-
-      // Trigger Confetti Celebration
-      try {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
-      } catch (err) {
-        // Safe fallback
-      }
-
-      // Reset form after delay
-      setTimeout(() => {
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      }, 3000);
-    }, 900);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    }, 3000);
   };
 
   const handleCopyEmail = () => {
@@ -103,9 +102,12 @@ export function Contact() {
                   Primary Email
                 </span>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs sm:text-sm font-mono font-bold text-stone-800 dark:text-stone-200 truncate">
+                  <a
+                    href={`mailto:${PERSONAL_INFO.socials.email}`}
+                    className="text-xs sm:text-sm font-mono font-bold text-stone-800 dark:text-stone-200 hover:text-cobalt-600 dark:hover:text-cobalt-400 transition-colors truncate"
+                  >
                     {PERSONAL_INFO.socials.email}
-                  </span>
+                  </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
@@ -206,7 +208,7 @@ export function Contact() {
                     <Check className="w-6 h-6" />
                   </div>
                   <h4 className="text-lg font-bold text-emerald-900 dark:text-emerald-200">
-                    Message Dispatched Successfully!
+                    Your email client has been opened. Send the email to complete your message.
                   </h4>
                   <p className="text-xs text-emerald-700 dark:text-emerald-300 max-w-md mx-auto">
                     Thank you for reaching out, {formData.name || 'there'}! I have received your message and will get back to you shortly.
