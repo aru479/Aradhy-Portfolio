@@ -2,6 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
+.journey-rail {
+  position: fixed;
+  top: 50%;
+  right: 18px;
+  z-index: 40;
+  width: 2px;
+  height: min(38vh, 260px);
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(148, 163, 184, .22);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.journey-rail span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #38bdf8, #6366f1 55%, #c084fc);
+  transform: scaleY(0);
+  transform-origin: top;
+  box-shadow: 0 0 12px rgba(99,102,241,.55);
+}
+@media (max-width: 900px) { .journey-rail { right: 6px; height: 25vh; } }
+@media (prefers-reduced-motion: reduce) { .journey-rail { display: none; } }
+
 .custom-cursor {
   position: fixed;
   inset: 0 auto auto 0;
