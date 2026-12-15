@@ -1,8 +1,14 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
 const Scene3D = lazy(() => import('./Scene3D'));
+
+const signalNotes = [
+  { label: 'SIGNAL 01', text: 'Curiosity becomes a question.' },
+  { label: 'SIGNAL 02', text: 'Questions become prototypes.' },
+  { label: 'SIGNAL 03', text: 'Prototypes become useful tools.' },
+];
 
 function RevealLine({ text, start = 0 }: { text: string; start?: number }) {
   return <span className="hero-title-line" aria-hidden="true">{Array.from(text).map((character, index) => <span key={index} className="hero-letter" style={{ animationDelay: `${start + index * 22}ms` }}>{character === ' ' ? '\u00a0' : character}</span>)}</span>;
@@ -10,10 +16,16 @@ function RevealLine({ text, start = 0 }: { text: string; start?: number }) {
 
 export function Hero() {
   const [sceneReady, setSceneReady] = useState(false);
+  const [signalIndex, setSignalIndex] = useState(0);
   useEffect(() => {
     if (!window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) return;
     const timer = window.setTimeout(() => setSceneReady(true), 650);
     return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setSignalIndex((index) => (index + 1) % signalNotes.length), 4200);
+    return () => window.clearInterval(timer);
   }, []);
 
   return (
@@ -66,6 +78,14 @@ export function Hero() {
                 <g fill="#64748B" fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="1.5"><text x="72" y="150">INPUT</text><text x="512" y="132">SIGNAL</text><text x="90" y="370">MODEL</text><text x="500" y="390">OUTPUT</text><text x="340" y="58">01 / CORE</text><text x="340" y="500">02 / FLOW</text></g>
               </svg>
               <div className="hero-visual-topline"><span>ENGINEERING / SYSTEMS MAP</span><span className="hero-visual-index">01—03</span></div>
+              <div className="signal-note" aria-live="polite" aria-atomic="true">
+                <span className="signal-note-dot" />
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div key={signalIndex} initial={{ opacity: 0, y: 8, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -7, filter: 'blur(4px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+                    <span>{signalNotes[signalIndex].label}</span><strong>{signalNotes[signalIndex].text}</strong>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
               <div className="hero-core-layer">
                 {sceneReady ? <Suspense fallback={<div className="hero-core-fallback" aria-hidden="true" /> }><Scene3D /></Suspense> : <div className="hero-core-fallback" aria-hidden="true" />}
               </div>

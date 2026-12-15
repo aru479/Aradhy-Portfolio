@@ -335,6 +335,28 @@
 }
 .dark .hero-visual-topline { color: #94A3B8; }
 .hero-visual-index { color: #2563EB; }
+.signal-note {
+  position: absolute;
+  z-index: 4;
+  top: 3.1rem;
+  left: 1.1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  max-width: 190px;
+  padding: .6rem .75rem;
+  border: 1px solid rgba(148,163,184,.24);
+  border-radius: 12px;
+  background: rgba(255,255,255,.68);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 28px rgba(15,23,42,.08);
+}
+.dark .signal-note { background: rgba(15,23,42,.72); }
+.signal-note-dot { width: 7px; height: 7px; flex: 0 0 auto; margin-top: 4px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 0 4px rgba(56,189,248,.13), 0 0 14px rgba(56,189,248,.7); }
+.signal-note div { display: grid; gap: .25rem; }
+.signal-note span:not(.signal-note-dot) { color: #3b82f6; font: 700 8px/1 ui-monospace, monospace; letter-spacing: .16em; }
+.signal-note strong { color: #334155; font-size: 10px; line-height: 1.4; }
+.dark .signal-note strong { color: #e2e8f0; }
 .hero-core-layer {
   position: absolute;
   inset: 2.4rem 0 2.1rem;
