@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Code2, Mail, Menu, X, Database, GraduationCap, Radio, Sparkles, Workflow, Globe2, Command, Terminal, Layers3 } from 'lucide-react';
 import { PERSONAL_INFO, VERIFIED_SKILLS } from './data/portfolioData';
+const VideoScene = React.lazy(() => import('./VideoScene'));
 import { GithubIcon, LinkedinIcon, PythonIcon, HtmlIcon, CssIcon, MysqlIcon, GitIcon, VscodeIcon, AntigravityIcon } from './components/common/Icons';
 
 const navItems = [
@@ -320,27 +321,14 @@ function Hero() {
             </div>
           </div>
         </div>
-        <div className="atlas-hero-art" style={{ '--px': `${pointer.x * 12}px`, '--py': `${pointer.y * 12}px` } as React.CSSProperties}>
-          <div className="atlas-art-frame">
-            <div className="atlas-art-top mono"><span>FIELD NOTE / 001</span><span>AS — CSE·AI/ML</span></div>
-            <svg viewBox="0 0 560 620" className="atlas-portrait" aria-label="Abstract orbital technical illustration" role="img">
-              <defs>
-                <linearGradient id="atlasLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c8d5ff"/><stop offset=".5" stopColor="#829fff"/><stop offset="1" stopColor="#d0a8ff"/></linearGradient>
-                <radialGradient id="atlasCore"><stop stopColor="#d4dfff" stopOpacity=".34"/><stop offset="1" stopColor="#829fff" stopOpacity="0"/></radialGradient>
-              </defs>
-              <g className="atlas-constellation">
-                <circle cx="280" cy="300" r="225"/><circle cx="280" cy="300" r="178"/><circle cx="280" cy="300" r="132"/>
-                <ellipse cx="280" cy="300" rx="236" ry="88" transform="rotate(-32 280 300)"/>
-                <ellipse cx="280" cy="300" rx="236" ry="88" transform="rotate(58 280 300)"/>
-                <path d="M280 42V558M22 300H538M98 118L462 482M462 118L98 482"/>
-              </g>
-              <circle cx="280" cy="300" r="125" fill="url(#atlasCore)"/>
-              <g className="atlas-orbit-path"><path d="M45 190L155 190L212 247L280 247L348 315L455 315"/><path d="M88 440L180 440L226 394L280 394L330 344L486 344"/></g>
-              <g className="atlas-node"><circle cx="45" cy="190" r="6"/><circle cx="455" cy="315" r="7"/><circle cx="88" cy="440" r="5"/><circle cx="486" cy="344" r="6"/><circle cx="280" cy="42" r="5"/><circle cx="280" cy="558" r="5"/></g>
-              <g className="atlas-monogram"><circle cx="280" cy="300" r="76"/><circle cx="280" cy="300" r="62"/><text x="280" y="318" textAnchor="middle">AS</text></g>
-              <g className="atlas-coordinate mono"><text x="24" y="70">29° N</text><text x="445" y="540">77° E</text><text x="24" y="575">BUILD / 001</text></g>
-            </svg>
-            <div className="atlas-art-bottom mono"><span>LEARN → BUILD → REFINE</span><span>SONIPAT / IN</span></div>
+        <div className="atlas-hero-art cinematic-art" style={{ '--px': `${pointer.x * 12}px`, '--py': `${pointer.y * 12}px` } as React.CSSProperties}>
+          <div className="cinema-window">
+            <React.Suspense fallback={<div className="scene-fallback"><span className="mono">RENDERING OBJECT / 001</span></div>}><VideoScene /></React.Suspense>
+            <div className="cinema-blueprint" aria-hidden="true">
+              <span className="bp-line bp-line-one"/><span className="bp-line bp-line-two"/>
+              <span className="bp-circle"/><span className="bp-cross">AS / 01</span>
+            </div>
+            <div className="cinema-caption mono"><span>OBJECT / 001</span><span>FORM IN MOTION</span></div>
           </div>
           <div className="atlas-side-note mono">A PERSONAL INDEX OF EXPERIMENTS, SYSTEMS & QUESTIONS.</div>
           <div className="atlas-stamp">AS<span>2026</span></div>
