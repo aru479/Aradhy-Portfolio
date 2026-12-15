@@ -167,8 +167,8 @@ export function Scene3D() {
     >
       <Canvas
         camera={{ position: [0, 0, 7], fov: 45 }}
-        dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
+        dpr={[1, 1.5]}
+        gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
       >
         <ambientLight intensity={0.8} />
         <directionalLight position={[10, 10, 5]} intensity={1.5} color="#FFFFFF" />
@@ -177,7 +177,7 @@ export function Scene3D() {
         <pointLight position={[0, 8, 2]} intensity={1.8} color="#60A5FA" />
 
         <NeuralCore mouse={mouse} />
-        <ParticleField count={200} />
+        <ParticleField count={140} />
       </Canvas>
 
       {/* Floating 3D Badge / Hint */}

@@ -6,8 +6,6 @@ import { Skills } from './components/skills/Skills';
 import { Projects } from './components/projects/Projects';
 import { Education } from './components/education/Education';
 import { Hackathons } from './components/hackathons/Hackathons';
-import { Experience } from './components/experience/Experience';
-import { BeyondCoding } from './components/beyond/BeyondCoding';
 import { Contact } from './components/contact/Contact';
 import { Footer } from './components/common/Footer';
 import { CustomCursor } from './components/common/CustomCursor';
@@ -39,12 +37,6 @@ export function App() {
 
         {/* 7. Hackathons & Achievements Section */}
         <Hackathons />
-
-        {/* 8. Experience & Activities Section */}
-        <Experience />
-
-        {/* 9. Beyond Coding Section */}
-        <BeyondCoding />
 
         {/* 10. Contact Section */}
         <Contact />

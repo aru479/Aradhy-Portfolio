@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ExternalLink, Sparkles, Send } from 'lucide-react';
+import { Menu, X, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { ThemeToggle } from './ThemeToggle';
@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { name: 'Projects', href: '#projects' },
   { name: 'Education', href: '#education' },
   { name: 'Hackathons', href: '#hackathons' },
-  { name: 'Experience', href: '#experience' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -21,71 +20,73 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
+    let frame = 0;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-
-      // Track active section
-      const sections = ['about', 'skills', 'projects', 'education', 'hackathons', 'experience', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        setIsScrolled(window.scrollY > 20);
+        const position = window.scrollY + window.innerHeight * 0.32;
+        const sections = ['hero', 'about', 'skills', 'projects', 'education', 'hackathons', 'contact'];
+        let active = 'hero';
+        for (const id of sections) {
+          const element = document.getElementById(id);
+          if (element && element.offsetTop <= position) active = id;
         }
-      }
+        setActiveSection(active);
+        frame = 0;
+      });
     };
-
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [mobileMenuOpen]);
+
+  const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-warm-50/85 dark:bg-[#0B0F19]/85 backdrop-blur-md shadow-sm border-b border-stone-200/80 dark:border-stone-800/80 py-3'
-          : 'bg-transparent py-5'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${isScrolled
+        ? 'bg-warm-50/90 dark:bg-[#0B0F19]/90 backdrop-blur-xl shadow-sm border-b border-stone-200/80 dark:border-stone-800/80 py-3'
+        : 'bg-transparent py-5'}`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo / Brand */}
-          <a
-            href="#hero"
-            className="group flex items-center gap-2.5 text-stone-900 dark:text-white font-bold text-lg md:text-xl tracking-tight transition-transform focus:outline-none"
-          >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cobalt-600 to-violetAccent-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-sm group-hover:shadow-cobalt-glow transition-all">
-              AS
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold tracking-tight group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
-                {PERSONAL_INFO.name}
-              </span>
-              <span className="text-[10px] font-mono tracking-wider text-stone-500 dark:text-stone-400 uppercase -mt-0.5">
-                AI/ML Engineer
-              </span>
-            </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4">
+          <a href="#hero" onClick={closeMenu} className="group flex items-center gap-2.5 text-stone-900 dark:text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cobalt-600 to-violetAccent-600 font-mono text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">AS</span>
+            <span className="flex flex-col">
+              <span className="font-extrabold tracking-tight group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400">{PERSONAL_INFO.name}</span>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">CSE · AI/ML</span>
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 bg-stone-100/70 dark:bg-stone-900/60 p-1.5 rounded-full border border-stone-200/60 dark:border-stone-800/60 backdrop-blur-md">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 rounded-full border border-stone-200/70 bg-white/65 p-1.5 backdrop-blur-md dark:border-stone-800/70 dark:bg-stone-900/55">
             {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
+              const active = activeSection === link.href.slice(1);
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 ${
-                    isActive
-                      ? 'bg-white dark:bg-stone-800 text-cobalt-600 dark:text-cobalt-400 shadow-xs'
-                      : 'text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-stone-800/50'
-                  }`}
+                  aria-current={active ? 'location' : undefined}
+                  className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 ${active
+                    ? 'bg-cobalt-600 text-white shadow-sm'
+                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white'}`}
                 >
                   {link.name}
                 </a>
@@ -93,104 +94,62 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Socials & Actions */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            <a
-              href={PERSONAL_INFO.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub Profile"
-              className="p-2 rounded-full text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-
-            <a
-              href={PERSONAL_INFO.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              className="p-2 rounded-full text-stone-600 dark:text-stone-300 hover:text-cobalt-600 dark:hover:text-cobalt-400 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-
+          <div className="hidden xl:flex items-center gap-2">
+            <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="rounded-full p-2 text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white"><GithubIcon className="h-4 w-4" /></a>
+            <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-full p-2 text-stone-600 transition-colors hover:bg-stone-100 hover:text-cobalt-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-cobalt-300"><LinkedinIcon className="h-4 w-4" /></a>
             <ThemeToggle />
-
-            <a
-              href="#contact"
-              className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-cobalt-600 hover:bg-cobalt-700 active:bg-cobalt-800 text-white shadow-sm hover:shadow-cobalt-glow transition-all"
-            >
-              <Send className="w-3.5 h-3.5" />
-              <span>Let's Connect</span>
-            </a>
+            <a href="#contact" className="ml-1 inline-flex items-center gap-2 rounded-full bg-cobalt-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-cobalt-700"><Send className="h-3.5 w-3.5" /> Let’s Connect</a>
           </div>
 
-          {/* Mobile Right Controls */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex items-center gap-2 xl:hidden">
             <ThemeToggle />
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-stone-700 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
-              aria-label="Toggle navigation menu"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className="rounded-xl border border-stone-200 bg-white/80 p-2.5 text-stone-700 shadow-sm transition-colors hover:border-cobalt-300 hover:text-cobalt-700 dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-200"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="sm:hidden border-b border-stone-200 dark:border-stone-800 bg-warm-50/98 dark:bg-[#0B0F19]/98 backdrop-blur-xl px-4 py-5"
+            id="mobile-navigation"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="absolute inset-x-0 top-full border-b border-stone-200 bg-warm-50/98 px-4 py-5 shadow-lg backdrop-blur-xl dark:border-stone-800 dark:bg-[#0B0F19]/98 xl:hidden"
           >
-            <nav className="flex flex-col gap-2">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2.5 text-sm font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 rounded-lg transition-colors flex items-center justify-between"
-                >
-                  <span>{link.name}</span>
-                  <span className="text-xs text-stone-400 font-mono">→</span>
-                </a>
-              ))}
-
-              <div className="pt-3 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between">
+            <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-1">
+              {NAV_LINKS.map((link) => {
+                const active = activeSection === link.href.slice(1);
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={closeMenu}
+                    aria-current={active ? 'location' : undefined}
+                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${active
+                      ? 'bg-cobalt-50 text-cobalt-700 dark:bg-cobalt-950/50 dark:text-cobalt-300'
+                      : 'text-stone-700 hover:bg-stone-100 dark:text-stone-200 dark:hover:bg-stone-800'}`}
+                  >
+                    {link.name}<span className="font-mono text-xs text-stone-400">↗</span>
+                  </a>
+                );
+              })}
+              <div className="mt-3 flex items-center justify-between border-t border-stone-200 pt-4 dark:border-stone-800">
                 <div className="flex items-center gap-2">
-                  <a
-                    href={PERSONAL_INFO.socials.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300"
-                  >
-                    <GithubIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={PERSONAL_INFO.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-lg border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300"
-                  >
-                    <LinkedinIcon className="w-4 h-4" />
-                  </a>
+                  <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="rounded-lg border border-stone-200 p-2.5 text-stone-700 dark:border-stone-700 dark:text-stone-200"><GithubIcon className="h-4 w-4" /></a>
+                  <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-lg border border-stone-200 p-2.5 text-stone-700 dark:border-stone-700 dark:text-stone-200"><LinkedinIcon className="h-4 w-4" /></a>
                 </div>
-
-                <a
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2 rounded-full text-xs font-bold bg-cobalt-600 text-white"
-                >
-                  Get in Touch
-                </a>
+                <a href="#contact" onClick={closeMenu} className="rounded-full bg-cobalt-600 px-4 py-2.5 text-xs font-bold text-white">Get in touch</a>
               </div>
             </nav>
           </motion.div>

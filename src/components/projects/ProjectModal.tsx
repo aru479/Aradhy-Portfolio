@@ -128,7 +128,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Visual Architecture Diagram Showcase */}
             {project.image && (
-              <div className="rounded-2xl overflow-hidden border border-stone-200/90 dark:border-stone-800 bg-warm-50 dark:bg-stone-900/80 shadow-xs">
+              <div className="rounded-2xl overflow-hidden border border-stone-200/90 bg-warm-50 shadow-xs dark:border-stone-800 dark:bg-stone-900/80">
                 <div className="px-4 py-2.5 border-b border-stone-200/70 dark:border-stone-800/80 flex items-center justify-between text-xs font-mono text-stone-500 dark:text-stone-400 bg-stone-100/60 dark:bg-stone-800/50">
                   <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[11px] text-stone-700 dark:text-stone-300">
                     <Layers className="w-3.5 h-3.5 text-cobalt-600 dark:text-cobalt-400" />
@@ -152,7 +152,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.metrics && project.metrics.length > 0 && (
               <div>
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-400 font-mono mb-2.5">
-                  Verified Operational Benchmarks
+                  Model Evaluation & System Reference Values
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-warm-100/60 dark:bg-stone-800/40 border border-stone-200/60 dark:border-stone-800">
                   {project.metrics.map((m) => (
@@ -422,7 +422,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div className="p-5 sm:p-6 border-t border-stone-100 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-900/80 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono text-stone-500 dark:text-stone-400">
-                Classification:
+                Project status:
               </span>
               <span
                 className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold ${
@@ -431,21 +431,23 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     : 'bg-emerald-100/70 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                 }`}
               >
-                {isPrototype ? 'Hackathon Innovation Prototype' : 'Verified Working Implementation'}
+                {isPrototype ? 'Hackathon prototype' : 'Working implementation'}
               </span>
             </div>
 
             <div className="flex items-center gap-3">
+{project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 hover:bg-stone-800 dark:hover:bg-white/90 transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl bg-stone-900 px-4 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-stone-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-white"
               >
-                <GithubIcon className="w-4 h-4" />
-                <span>GitHub Profile</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <GithubIcon className="h-4 w-4" />
+                <span>View repository</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
+            )}
             </div>
           </div>
         </motion.div>

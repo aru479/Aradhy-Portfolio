@@ -12,7 +12,7 @@ export function Hackathons() {
         <SectionHeading
           badge="Hackathons & Rapid Innovation"
           title="Building Under Pressure & Sprint Execution"
-          subtitle="Turning problem statements into validated, functional engineering prototypes within intensive 24 to 36-hour sprint constraints."
+          subtitle="Exploring practical problem statements through collaborative prototypes and focused engineering experiments."
         />
 
         {/* Balanced Two-Column Hackathon Grid */}

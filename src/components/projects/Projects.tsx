@@ -24,7 +24,7 @@ export function Projects() {
         <SectionHeading
           badge="Featured Work"
           title="Engineered Case Studies & Systems"
-          subtitle="A curated selection of real-world software, AI pipelines, and hardware-software systems. No filler repos."
+          subtitle="Two project case studies exploring energy-demand forecasting and resilient offline connectivity."
         />
 
         {/* Filter Chips */}
@@ -77,7 +77,7 @@ export function Projects() {
                 </div>
 
                 <div className="relative w-full h-48 mb-4 overflow-hidden rounded-t-3xl">
-                    <img src={project.image} alt={`${project.title} illustration`} className="w-full h-full object-cover" />
+                    <img src={project.image?.startsWith("/") ? `${import.meta.env.BASE_URL}${project.image.slice(1)}` : project.image} alt={`${project.title} architecture illustration`} loading="lazy" decoding="async" width="600" height="400" className="h-full w-full object-contain bg-stone-50 dark:bg-stone-900" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-extrabold text-stone-900 dark:text-white group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400 transition-colors">
                   {project.title}
@@ -136,18 +136,18 @@ export function Projects() {
                   <span>Read Case Study</span>
                 </button>
 
-                <div className="flex items-center gap-2">
+                {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`View ${project.title} on GitHub`}
-                    className="p-2.5 rounded-xl border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white hover:border-stone-400 dark:hover:border-stone-600 transition-colors"
-                    title="View GitHub Repository"
+                    aria-label={`View ${project.title} repository`}
+                    className="rounded-xl border border-stone-200 p-2.5 text-stone-600 transition-colors hover:border-stone-400 hover:text-stone-950 dark:border-stone-800 dark:text-stone-300 dark:hover:text-white"
+                    title="View project repository"
                   >
-                    <GithubIcon className="w-4 h-4" />
+                    <GithubIcon className="h-4 w-4" />
                   </a>
-                </div>
+                )}
               </div>
             </motion.div>
           ))}

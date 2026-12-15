@@ -36,3 +36,7 @@ lerna-debug.log*
 *.sln
 *.sw?
 
+
+# Local browser smoke-test screenshots and artifacts
+playwright-report
+test-results

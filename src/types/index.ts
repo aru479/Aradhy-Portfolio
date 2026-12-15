@@ -26,7 +26,7 @@ export interface Project {
   techStack: string[];
   keyHighlights: string[];
   metrics?: { label: string; value: string }[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
   caseStudyAvailable: boolean;
 }

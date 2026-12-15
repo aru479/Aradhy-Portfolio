@@ -57,15 +57,17 @@ export function Contact() {
     setIsSubmitted(true);
 
     // Reset form after a short delay (in case user returns)
-    setTimeout(() => {
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 3000);
+    // Keep the values visible until the user chooses to start another message.
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PERSONAL_INFO.socials.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.socials.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -75,7 +77,7 @@ export function Contact() {
         <SectionHeading
           badge="Initiate Contact"
           title="Let's Build Something Exceptional"
-          subtitle="Open for Summer 2025/2026 AI/ML & Software Engineering internships, hackathon collaborations, and technical discussions."
+          subtitle="Open to conversations about internships, hackathon collaborations, and software or AI/ML projects."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-start">
@@ -195,7 +197,7 @@ export function Contact() {
                 Send a Message
               </h3>
               <p className="text-xs text-stone-500 dark:text-stone-400 mb-6">
-                Fill out the form below. I typically respond within 24 hours.
+                Submitting opens your default email app with a prefilled draft. You’ll send it from there.
               </p>
 
               {isSubmitted ? (
@@ -211,7 +213,7 @@ export function Contact() {
                     Your email client has been opened. Send the email to complete your message.
                   </h4>
                   <p className="text-xs text-emerald-700 dark:text-emerald-300 max-w-md mx-auto">
-                    Thank you for reaching out, {formData.name || 'there'}! I have received your message and will get back to you shortly.
+                    Your draft is ready in your email app. Review it and press Send to complete the message. This website does not send or store contact submissions.
                   </p>
                   <button
                     type="button"

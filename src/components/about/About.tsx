@@ -34,7 +34,7 @@ export function About() {
           <SectionHeading
             badge="Editorial // Profile"
             title="Building With Purpose, Learning By Doing"
-            subtitle="An undergraduate engineer specializing in Artificial Intelligence and Machine Learning, driven to build pragmatic software solutions."
+            subtitle="Studying computer science with an interest in artificial intelligence, machine learning, and practical software development."
             align="center"
           />
         </div>
@@ -185,7 +185,7 @@ export function About() {
                         Real-World Problem Solving
                       </h4>
                       <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-                        Moving past purely academic exercises to design technology that directly addresses tangible operational bottlenecks.
+                        Learning to understand a problem clearly before choosing a practical technical approach.
                       </p>
                     </div>
                   </div>
@@ -202,7 +202,7 @@ export function About() {
                         Hackathon Collaboration & Velocity
                       </h4>
                       <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-                        Thriving under strict sprint clocks to convert ideas into functional prototypes through rapid experimentation and teamwork.
+                        Using hackathon projects to practise collaboration, rapid experimentation, and turning ideas into prototypes.
                       </p>
                     </div>
                   </div>
@@ -219,7 +219,7 @@ export function About() {
                         The "Learning By Doing" Loop
                       </h4>
                       <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-                        Constantly sharpening programming fundamentals and exploring new stacks through hands-on project creation and revision.
+                        Building a habit of learning fundamentals, testing ideas, and improving projects through iteration.
                       </p>
                     </div>
                   </div>

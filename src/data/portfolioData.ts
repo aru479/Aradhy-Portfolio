@@ -1,8 +1,8 @@
-import { Project, SkillCategory, SkillItem, EducationItem, HackathonItem, ExperienceItem, InterestItem } from '../types';
+import { Project, SkillCategory, SkillItem, EducationItem, HackathonItem } from '../types';
 
 export const PERSONAL_INFO = {
   name: 'Aradhy Singhal',
-  role: 'AI/ML Engineer & Full-Stack Developer',
+  role: 'B.Tech CSE (AI/ML) Student',
   headline: 'B.Tech CSE (AI/ML) Student | Aspiring AI/ML Engineer | Python Developer | Hackathon Enthusiast | Building Real-World Solutions',
   subHeadline: 'Specializing in Artificial Intelligence & Machine Learning, building resilient software and data-driven systems that solve high-impact real-world problems.',
   location: 'India',
@@ -22,12 +22,12 @@ export const PERSONAL_INFO = {
   highlights: [
     {
       title: 'AI & Machine Learning',
-      subtitle: 'Neural Architectures & Inference',
+      subtitle: 'Learning AI/ML foundations',
       icon: 'Brain'
     },
     {
       title: 'Python Development',
-      subtitle: 'Scalable Systems & Pipelines',
+      subtitle: 'Python programming & problem solving',
       icon: 'Code2'
     },
     {
@@ -41,32 +41,32 @@ export const PERSONAL_INFO = {
 export const AREAS_OF_INTEREST = [
   {
     title: 'Artificial Intelligence & Machine Learning',
-    description: 'Deep neural networks, computer vision, natural language processing, predictive modeling, and edge inference.',
-    badge: 'Core Focus',
+    description: 'Learning core AI/ML concepts and exploring how predictive models can support practical applications.',
+    badge: 'Learning focus',
     icon: 'Brain'
   },
   {
     title: 'Python & Software Development',
-    description: 'Architecting scalable modular backends, asynchronous data processing, mathematical modeling, and production pipelines.',
-    badge: 'Primary Stack',
+    description: 'Using Python for programming practice, problem solving, and project development.',
+    badge: 'Current tool',
     icon: 'Code2'
   },
   {
-    title: 'Full-Stack Development',
-    description: 'Modern reactive interfaces, clean API architectures, state management, and real-time websocket integrations.',
-    badge: 'Engineering',
+    title: 'Web Fundamentals',
+    description: 'Building and styling web interfaces with HTML and CSS while learning modern frontend workflows.',
+    badge: 'Hands-on',
     icon: 'Layers'
   },
   {
-    title: 'Problem Solving & Data-Driven Solutions',
-    description: 'Algorithmic optimization, quantitative analysis, data manipulation, and resilient distributed logic.',
-    badge: 'Methodology',
+    title: 'Problem Solving',
+    description: 'Developing a structured approach to breaking down problems and testing practical solutions.',
+    badge: 'Practice',
     icon: 'Cpu'
   },
   {
-    title: 'Hackathons, Innovation & Product Building',
-    description: 'Rapid prototyping from zero to functional MVP under intense 24-48h hackathon constraints with high teamwork velocity.',
-    badge: 'Execution',
+    title: 'Hackathons & Product Building',
+    description: 'Learning through collaborative prototype work and experimenting with ideas under time constraints.',
+    badge: 'Experience',
     icon: 'Trophy'
   }
 ];
@@ -166,8 +166,8 @@ export const FEATURED_PROJECTS: Project[] = [
     category: 'AI/ML',
     featured: true,
     status: 'Working',
-    context: 'Built for the HackSphere 3.0 hackathon challenge to demonstrate intelligent microgrid demand forecasting and dual-mode dispatch on Zoho Catalyst (AppSail & QuickML).',
-    summary: 'An intelligent energy orchestration dashboard engineered for 24-hour hourly demand forecasting, automated dual-mode grid/renewable-storage dispatching, and battery state-of-charge management.',
+    context: 'Developed for the HackSphere 3.0 challenge to explore microgrid demand forecasting and grid-versus-storage dispatch, with Zoho Catalyst AppSail and QuickML integration points.',
+    summary: 'A working energy-orchestration dashboard for hourly demand forecasting, grid-versus-storage dispatch decisions, and battery state-of-charge simulation.',
     problem: 'Renewable energy microgrids encounter volatile demand fluctuations and solar intermittency, making manual transition between main grid supply and battery storage inefficient and prone to peak overloads.',
     solution: 'MicroGrid Command analyzes ambient temperature, humidity, and solar irradiance telemetry to forecast hourly demand (kW). It executes rule-based source switching (>160 kW or peak evening hours 18–22 → Renewable Storage Mode; otherwise Main Grid Mode) and triggers critical overload alerts at ≥200 kW.',
     architectureDetails: [
@@ -185,7 +185,7 @@ export const FEATURED_PROJECTS: Project[] = [
       'Independent Critical Overload Alert system triggering at ≥200 kW demand',
       'Battery state-of-charge tracking simulation across 24-hour operational horizons',
       'Interactive control dashboard with Chart.js visualizations, CSV upload validation, and editable telemetry inputs',
-      'Comprehensive test suite with 34 passing tests across pytest and evaluation harnesses covering API endpoints, controller rules, and model contracts'
+      'Automated checks cover API endpoints, controller rules, and model contracts.'
     ],
     plannedFeatures: [
       'Live Zoho OAuth2 refresh token configuration against production Zoho API servers',
@@ -203,15 +203,15 @@ export const FEATURED_PROJECTS: Project[] = [
       'Dual-mode dispatch controller automatically balancing renewable battery storage and main grid power',
       'Ridge regression fallback on engineered features with hold-out RMSE of 8.43 kW',
       'Real-time overload alert mechanism triggering warnings at ≥200 kW threshold',
-      'Deployable to Zoho Catalyst AppSail with full offline local fallback support'
+      'Designed for Zoho Catalyst AppSail, with a local fallback for development without cloud credentials.'
     ],
     metrics: [
-      { label: 'Hold-Out RMSE', value: '8.43 kW' },
-      { label: 'Storage Threshold', value: '160 kW' },
-      { label: 'Simulated Battery', value: '800 kWh' }
+      { label: 'Local fallback RMSE', value: '8.43 kW' },
+      { label: 'Dispatch rule threshold', value: '160 kW' },
+      { label: 'Battery model assumption', value: '800 kWh' }
     ],
-    githubUrl: 'https://github.com/aru479',
-    image: '/src/assets/projects/microgrid/microgrid_diagram.svg',
+    githubUrl: 'https://github.com/aru479/MicroGrid-Command',
+    image: '/assets/projects/microgrid/microgrid_diagram.svg',
     caseStudyAvailable: true
   },
   {
@@ -262,7 +262,7 @@ export const FEATURED_PROJECTS: Project[] = [
       'Client-side offline interface for message drafting and simulated emergency beacon triggering',
       'Local state management and buffer queuing without external network connectivity',
       'Basic packet serialization schema featuring unique message IDs, timestamps, and payload attributes',
-      '36-hour hackathon MVP prototype demonstration and pitch at Hackervilla (Nainital)'
+      'Hackathon MVP prototype demonstration and pitch at Hackervilla (Nainital)'
     ],
     prototypeFeatures: [
       'Proof-of-concept ad-hoc peer-to-peer message relay simulation via local network sockets',
@@ -285,7 +285,7 @@ export const FEATURED_PROJECTS: Project[] = [
       'Untested Mobile Battery Profiling: Continuous background peer discovery beaconing has not been benchmarked or power-optimized on physical consumer mobile hardware.'
     ],
     challenges: [
-      'Extreme hackathon sprint bounds: designing a full peer-to-peer protocol abstraction and pitching a functional prototype within 36 hours.',
+      'Working within a short hackathon sprint to shape a peer-to-peer protocol concept into a demonstrable prototype.',
       'Zero-infrastructure routing: conceptualizing reliable message delivery across highly dynamic, mobile nodes without a central directory or DNS server.',
       'Power vs. range trade-offs: architecting low-duty-cycle transmission cycles to preserve battery life on portable, field-deployed nodes.'
     ],
@@ -296,8 +296,7 @@ export const FEATURED_PROJECTS: Project[] = [
       'Store-and-forward architecture designed for high-latency, disconnected environments',
       'Strictly maintained as an innovation prototype with clearly demarcated proposed capabilities'
     ],
-    githubUrl: 'https://github.com/aru479',
-    image: '/src/assets/projects/roamnet/roamnet_diagram.svg',
+    image: '/assets/projects/roamnet/roamnet_diagram.svg',
     caseStudyAvailable: true
   }
 ];
@@ -310,25 +309,14 @@ export const EDUCATION_DATA: EducationItem = {
   location: 'Sonipat, Haryana, India',
   status: 'Undergraduate Engineering',
   focusAreas: [
-    'Artificial Intelligence & Machine Learning Foundations',
-    'Design and Analysis of Algorithms & Data Structures',
-    'Applied Mathematics, Linear Algebra & Probability',
-    'Relational Databases & Schema Modeling',
-    'Computer Organization & System Architecture'
+    'Artificial Intelligence & Machine Learning',
+    'Programming and Software Development',
+    'Algorithms and Data Structures',
+    'Mathematics for Computing',
+    'Database Systems'
   ],
-  coursework: [
-    'Machine Learning Techniques',
-    'Algorithms & Complexity',
-    'Data Structures',
-    'Python Programming',
-    'Database Management Systems (MySQL)',
-    'Software Engineering Principles'
-  ],
-  highlights: [
-    'Specialized engineering program focused on applied AI/ML architectures and core computational foundations',
-    'Hands-on product development emphasis bridging algorithmic theory with functional software implementations',
-    'Active participation in collaborative engineering sprints, hackathons, and technical innovation'
-  ]
+  coursework: [],
+  highlights: []
 };
 
 export const HACKATHONS_DATA: HackathonItem[] = [
@@ -339,13 +327,13 @@ export const HACKATHONS_DATA: HackathonItem[] = [
     team: 'Zero Day Cartel',
     projectBuilt: 'ROAMNET',
     projectId: 'roamnet',
-    description: 'Resilient Offline Traveler Connectivity & Decentralized Mesh Prototype.',
-    summary: 'Prototyped an ad-hoc decentralized mesh communication architecture designed to provide peer-to-peer message relaying for travelers in zero-infrastructure, low-connectivity mountainous regions.',
+    description: 'Resilient Offline Traveler Connectivity — prototype.',
+    summary: 'Worked on ROAMNET, a hackathon prototype exploring offline-first communication and store-and-forward message relaying for travelers in low-connectivity environments.',
     techStack: ['Python', 'React', 'WebSockets', 'Ad-hoc Protocols', 'Tailwind CSS'],
     learnings: [
-      'Rapid prototype validation under strict 36-hour sprint constraints',
-      'Architecting store-and-forward message queuing for intermittent node availability',
-      'Teamwork velocity and cross-functional prototype pitch to technical evaluators'
+      'Translating a connectivity problem into a demonstrable software prototype',
+      'Exploring offline message queues and peer-to-peer relay concepts',
+      'Working collaboratively on a time-constrained hackathon build'
     ],
     badgeColor: 'violet'
   },
@@ -354,86 +342,14 @@ export const HACKATHONS_DATA: HackathonItem[] = [
     name: 'HackSphere 3.0',
     projectBuilt: 'MicroGrid Command',
     projectId: 'microgrid-command',
-    description: 'Intelligent Energy Demand Forecasting & Renewable Storage Dispatch System.',
-    summary: 'Engineered an end-to-end solar load balancing and battery management engine using predictive machine learning algorithms to forecast hourly demand and automate grid dispatching on Zoho Catalyst.',
+    description: 'Energy-demand forecasting and renewable-storage dispatch.',
+    summary: 'Developed MicroGrid Command to explore hourly demand forecasting, grid-versus-storage dispatch decisions, and battery state-of-charge simulation.',
     techStack: ['Python', 'Flask', 'Scikit-learn', 'JavaScript', 'HTML/CSS', 'Zoho Catalyst'],
     learnings: [
-      'Translating mathematical energy dispatch rules into robust backend transition logic',
-      'Designing regularized fallback models resilient to environmental temperature shifts',
-      'Rigorous automated test design covering API contracts and edge boundaries'
+      'Turning dispatch rules into testable application logic',
+      'Evaluating a local regression fallback on chronological hold-out data',
+      'Building a dashboard around forecasting, dispatch and battery simulation'
     ],
     badgeColor: 'blue'
-  }
-];
-
-export const EXPERIENCE_ACTIVITIES: ExperienceItem[] = [
-  {
-    id: 'exp-1',
-    role: 'Core Technical Member & AI Enthusiast',
-    organization: 'University AI/ML & Developer Student Chapter',
-    duration: '2023 – Present',
-    type: 'Technical Community',
-    location: 'Campus',
-    description: [
-      'Collaborate with fellow student engineers to explore emerging machine learning papers, computer vision architectures, and practical Python implementations.',
-      'Assist junior students with foundational programming concepts in C++ and Python, debugging algorithmic issues and data structure implementations.',
-      'Organize internal coding sprints, project showcases, and hands-on developer workshops on modern version control (Git) and web development.'
-    ],
-    technologies: ['Python', 'C++', 'Git/GitHub', 'Machine Learning', 'Data Structures']
-  },
-  {
-    id: 'exp-2',
-    role: 'Hackathon Competitor & Project Lead',
-    organization: 'Independent Innovation Squads',
-    duration: '2023 – Present',
-    type: 'Leadership',
-    location: 'Hybrid / Remote / On-Site',
-    description: [
-      'Formed and led cross-functional 3-4 person teams across regional and collegiate hackathons, driving projects from conceptual ideation to working prototypes.',
-      'Coordinated technical architecture, repository workflows, branch management, and rapid deployment under strict 24-48 hour hackathon clocks.',
-      'Drafted technical documentation, system architecture schematics, and delivered live functional demos to diverse judging panels.'
-    ],
-    technologies: ['FastAPI', 'React', 'System Design', 'Git Workflows', 'REST APIs']
-  },
-  {
-    id: 'exp-3',
-    role: 'Self-Directed Applied Engineering & Research',
-    organization: 'Independent Development & Open Source',
-    duration: '2022 – Present',
-    type: 'Open Source',
-    location: 'Remote',
-    description: [
-      'Conduct self-directed experiments in statistical machine learning, computer vision, and distributed edge computing paradigms.',
-      'Regularly contribute to personal public repositories on GitHub (@aru479), maintaining structured documentation and clean commit histories.',
-      'Explore real-world challenges through code: energy distribution, offline emergency mesh communication, and algorithmic financial simulations.'
-    ],
-    technologies: ['Python', 'PyTorch', 'TypeScript', 'Docker', 'Open Source']
-  }
-];
-
-export const BEYOND_CODING: InterestItem[] = [
-  {
-    title: 'Hackathon Culture & Rapid Prototyping',
-    description: 'Thriving in time-constrained pressure cookers where abstract ideas transform into working products overnight. The camaraderie, late-night debugging, and creative hustle are unmatched.',
-    iconName: 'Zap',
-    tag: 'Passion & Mindset'
-  },
-  {
-    title: 'Algorithmic Problem Solving & Puzzles',
-    description: 'Deconstructing complex challenges into first principles, evaluating Big-O space and time tradeoffs, and discovering elegant algorithmic shortcuts for real-world bottlenecks.',
-    iconName: 'Network',
-    tag: 'Intellectual Curiosity'
-  },
-  {
-    title: 'Hardware & IoT Curiosity',
-    description: 'Fascinated by the intersection of physical sensors, edge compute microcontrollers, and cloud telemetry. Exploring how software breathes life into physical devices.',
-    iconName: 'Radio',
-    tag: 'Exploration'
-  },
-  {
-    title: 'Continuous Learning & Tech Writing',
-    description: 'Reading machine learning literature, following AI engineering breakthroughs, and documenting technical workflows to deepen conceptual understanding and share insights with peers.',
-    iconName: 'BookOpen',
-    tag: 'Personal Growth'
   }
 ];

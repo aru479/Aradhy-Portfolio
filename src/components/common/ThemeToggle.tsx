@@ -5,8 +5,7 @@ export function ThemeToggle() {
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('aradhy-theme');
-      if (stored) return stored === 'dark';
-      // Default to light as requested: "Premium light interface. Warm white backgrounds."
+      if (stored === 'dark' || stored === 'light') return stored === 'dark';
       return false;
     }
     return false;

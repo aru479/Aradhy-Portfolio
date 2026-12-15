@@ -1,214 +1,80 @@
-import React, { Suspense, useMemo } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Terminal, Code2, Cpu, Brain, ChevronDown } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { Scene3D } from './Scene3D';
-import engineeringSvg from '../../assets/engineering_schematic.svg';
+
+const Scene3D = lazy(() => import('./Scene3D'));
+
+function RevealLine({ text, start = 0 }: { text: string; start?: number }) {
+  return <span className="hero-title-line" aria-hidden="true">{Array.from(text).map((character, index) => <span key={index} className="hero-letter" style={{ animationDelay: `${start + index * 22}ms` }}>{character === ' ' ? '\u00a0' : character}</span>)}</span>;
+}
 
 export function Hero() {
-  // Pre-calculate headline length for animation delays
-  const headlineLength = useMemo(() => PERSONAL_INFO.headline.length, []);
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches) return;
+    const timer = window.setTimeout(() => setSceneReady(true), 650);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen pt-28 pb-16 md:pt-36 md:pb-24 flex items-center justify-center overflow-hidden bg-grid-pattern"
-    >
-      {/* Soft gradient ambient glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-cobalt-500/15 via-violetAccent-500/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-10 left-10 w-72 h-72 bg-cobalt-400/10 rounded-full blur-2xl pointer-events-none -z-10" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Hero Content */}
-          <div className="lg:col-span-7 flex flex-col items-start text-left z-10">
-            
-            {/* Mission & Passion Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-stone-900 border border-cobalt-200/80 dark:border-stone-800 shadow-xs mb-7 text-stone-700 dark:text-stone-300"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cobalt-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cobalt-600 dark:bg-cobalt-400" />
-              </span>
-              <span className="font-mono text-[11px] tracking-wider uppercase font-bold text-cobalt-700 dark:text-cobalt-300">
-                {PERSONAL_INFO.badge}
-              </span>
-            </motion.div>
-
-            {/* Main Name & Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <span className="text-sm font-bold uppercase tracking-widest text-cobalt-600 dark:text-cobalt-400 font-mono mb-2.5 block">
-                Engineering & Intelligence
-              </span>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-stone-900 dark:text-white leading-[1.12]">
-                Hi, I'm{' '}
-                <span className="bg-gradient-to-r from-cobalt-600 via-cobalt-700 to-violetAccent-600 dark:from-cobalt-400 dark:via-cobalt-300 dark:to-violetAccent-400 bg-clip-text text-transparent">
-                  {PERSONAL_INFO.name}
-                </span>
-              </h1>
-            </motion.div>
-
-            {/* Headline with per‑letter reveal */}
-            <p className="mt-5 sm:mt-6 text-lg sm:text-xl font-medium text-stone-700 dark:text-stone-200 leading-snug max-w-2xl">
-              {PERSONAL_INFO.headline.split('').map((char, i) => (
-                <span
-                  key={i}
-                  className="letter"
-                  style={{ '--i': i } as React.CSSProperties}
-                >
-                  {char}
-                </span>
-              ))}
-            </p>
-
-            {/* Sub‑headline appears after headline */}
-            <p
-              className="mt-4 sm:mt-5 text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-xl animate-fade-up is-visible"
-              style={{ transitionDelay: `${headlineLength * 0.05 + 0.2}s` }}
-            >
-              {PERSONAL_INFO.subHeadline}
-            </p>
-
-            {/* CTA buttons appear last */}
-            <div
-              className="mt-9 sm:mt-10 flex flex-wrap items-center gap-4 animate-fade-up is-visible"
-              style={{ transitionDelay: `${headlineLength * 0.05 + 0.4}s` }}
-            >
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold bg-cobalt-600 hover:bg-cobalt-700 active:bg-cobalt-800 text-white shadow-md hover:shadow-cobalt-glow transition-all duration-200 group"
-              >
-                <span>Explore Featured Projects</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold border border-stone-300 dark:border-stone-700 hover:border-stone-400 dark:hover:border-stone-600 bg-white/70 dark:bg-stone-900/70 text-stone-800 dark:text-stone-200 hover:bg-stone-50 dark:hover:bg-stone-800 transition-all duration-200 shadow-xs"
-              >
-                <span>Get in Touch</span>
-              </a>
-
-              {/* Verified External Social Links */}
-              <div className="flex items-center gap-2 pl-1">
-                <a
-                  href={PERSONAL_INFO.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Aradhy Singhal GitHub"
-                  className="p-3 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-black dark:hover:text-white hover:border-stone-400 dark:hover:border-stone-600 hover:scale-105 transition-all shadow-xs"
-                  title="View GitHub (@aru479)"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                </a>
-
-                <a
-                  href={PERSONAL_INFO.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Aradhy Singhal LinkedIn"
-                  className="p-3 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-700 dark:text-stone-300 hover:text-cobalt-600 dark:hover:text-cobalt-400 hover:border-cobalt-300 dark:hover:border-cobalt-700 hover:scale-105 transition-all shadow-xs"
-                  title="Connect on LinkedIn"
-                >
-                  <LinkedinIcon className="w-4 h-4" />
-                </a>
-              </div>
+    <section id="hero" className="relative isolate min-h-[min(900px,100svh)] overflow-hidden bg-grid-pattern pt-28 pb-16 md:pt-32 md:pb-20">
+      <div className="hero-ambient hero-ambient-one" aria-hidden="true" />
+      <div className="hero-ambient hero-ambient-two" aria-hidden="true" />
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="hero-copy lg:col-span-7">
+            <div className="hero-eyebrow"><span className="hero-eyebrow-dot" /><span>ARADHY SINGHAL <span className="text-stone-300">/</span> DEVELOPER PORTFOLIO</span></div>
+            <p className="mt-7 font-mono text-xs font-bold uppercase tracking-[.22em] text-cobalt-700 dark:text-cobalt-300">B.Tech CSE (AI/ML) · Student Builder</p>
+            <h1 className="hero-title mt-4 text-[clamp(2.7rem,5.8vw,5.4rem)] font-extrabold tracking-[-.055em] text-stone-950 dark:text-white">
+              <span className="hero-title-dark"><RevealLine text="Engineering ideas," /></span>
+              <span className="hero-title-accent"><RevealLine text="building real-world solutions." start={430} /></span>
+            </h1>
+            <p className="hero-role mt-6 max-w-2xl text-lg font-semibold leading-snug text-stone-700 dark:text-stone-200 sm:text-xl">{PERSONAL_INFO.headline}</p>
+            <p className="hero-subtitle mt-4 max-w-xl text-sm leading-7 text-stone-600 dark:text-stone-400">I’m Aradhy, a computer science student exploring AI/ML and building practical software through hands-on projects and hackathons.</p>
+            <div className="hero-actions mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-cobalt-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cobalt-600/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-cobalt-700 hover:shadow-xl">Explore my work <span aria-hidden="true">↗</span></a>
+              <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/80 px-5 py-3.5 text-sm font-semibold text-stone-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-cobalt-300 hover:text-cobalt-700 dark:border-stone-700 dark:bg-stone-900/70 dark:text-stone-100 dark:hover:border-cobalt-700">Let’s connect <span aria-hidden="true">↘</span></a>
             </div>
-
-            {/* Meaningful Professional Highlights */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="mt-11 sm:mt-12 pt-7 border-t border-stone-200/80 dark:border-stone-800/80 grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-2xl"
-            >
-              {PERSONAL_INFO.highlights.map((highlight) => (
-                <div
-                  key={highlight.title}
-                  className="flex items-start gap-3 p-3.5 rounded-2xl bg-white/80 dark:bg-stone-900/60 border border-stone-200/80 dark:border-stone-800/80 shadow-xs backdrop-blur-xs hover:border-cobalt-300 dark:hover:border-cobalt-700 transition-colors"
-                >
-                  <div className="p-2 rounded-xl bg-cobalt-50 dark:bg-cobalt-950/80 text-cobalt-600 dark:text-cobalt-400 shrink-0 mt-0.5">
-                    {highlight.icon === 'Brain' && <Brain className="w-4 h-4" />}
-                    {highlight.icon === 'Code2' && <Code2 className="w-4 h-4" />}
-                    {highlight.icon === 'Cpu' && <Cpu className="w-4 h-4" />}
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <span className="text-xs sm:text-sm font-bold text-stone-900 dark:text-white leading-tight">
-                      {highlight.title}
-                    </span>
-                    <span className="text-[11px] text-stone-500 dark:text-stone-400 font-medium mt-1 truncate">
-                      {highlight.subtitle}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
+            <div className="hero-socials mt-7 flex items-center gap-3">
+              <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" aria-label="Open GitHub profile" className="hero-social-link">GitHub ↗</a>
+              <span className="h-1 w-1 rounded-full bg-stone-300 dark:bg-stone-700" />
+              <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile" className="hero-social-link">LinkedIn ↗</a>
+            </div>
+            <div className="mt-11 grid max-w-xl grid-cols-1 gap-3 border-t border-stone-200/80 pt-6 dark:border-stone-800 sm:grid-cols-3">
+              <div className="hero-proof-item"><span className="text-cobalt-600">◎</span><span>AI / ML exploration</span></div>
+              <div className="hero-proof-item"><span className="text-cobalt-600">⌘</span><span>Software projects</span></div>
+              <div className="hero-proof-item"><span className="text-cobalt-600">✳</span><span>Hackathon builds</span></div>
+            </div>
           </div>
-
-          {/* Right Hero: 3D Scene + Engineering SVG */}
-          <div className="lg:col-span-5 relative w-full flex items-center justify-center">
-            {/* Engineering schematic as a subtle background */}
-            <img
-              src={engineeringSvg}
-              alt="Engineering schematic"
-              className="absolute inset-0 w-full h-full object-contain pointer-events-none opacity-20"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="w-full h-[400px] sm:h-[460px] lg:h-[520px] rounded-3xl bg-gradient-to-b from-white/90 to-stone-50/70 dark:from-stone-900/90 dark:to-[#0E131F]/90 border border-stone-200/90 dark:border-stone-800/90 shadow-xl overflow-hidden relative backdrop-blur-sm"
-            >
-              {/* Interactive Three.js 3D Canvas with Fallback */}
-              <Suspense
-                fallback={
-                  <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-stone-400">
-                    <Cpu className="w-10 h-10 animate-spin text-cobalt-500" />
-                    <span className="text-xs font-mono">Initializing 3D Neural Scene...</span>
-                  </div>
-                }
-              >
-                <Scene3D />
-              </Suspense>
-
-              {/* Floating Engineering Micro‑Badge */}
-              <div className="absolute top-4 left-4 pointer-events-none">
-                <div className="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-stone-950/80 backdrop-blur-md border border-stone-200 dark:border-stone-800 text-stone-800 dark:text-stone-200 text-xs font-mono flex items-center gap-2 shadow-xs">
-                  <Terminal className="w-3.5 h-3.5 text-cobalt-600 dark:text-cobalt-400" />
-                  <span>python -m ai_inference</span>
-                </div>
+          <div className="lg:col-span-5">
+            <div className="hero-visual-panel">
+              <svg className="hero-schematic" viewBox="0 0 640 560" fill="none" role="img" aria-label="Engineering schematic with connected signal paths and system nodes">
+                <defs>
+                  <pattern id="hero-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#94A3B8" strokeOpacity=".18" /></pattern>
+                  <radialGradient id="hero-core-glow"><stop stopColor="#60A5FA" stopOpacity=".32" /><stop offset=".55" stopColor="#8B5CF6" stopOpacity=".11" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
+                  <linearGradient id="hero-line-gradient" x1="90" y1="90" x2="550" y2="470"><stop stopColor="#60A5FA" /><stop offset=".55" stopColor="#2563EB" /><stop offset="1" stopColor="#8B5CF6" /></linearGradient>
+                </defs>
+                <rect width="640" height="560" rx="32" fill="url(#hero-grid)" />
+                <circle cx="322" cy="278" r="220" fill="url(#hero-core-glow)" />
+                <g stroke="#64748B" strokeOpacity=".34"><circle cx="322" cy="278" r="178" strokeDasharray="3 9" /><circle cx="322" cy="278" r="132" strokeDasharray="2 8" /><path d="M322 38V518M82 278H562M152 108L492 448M492 108L152 448" /></g>
+                <g className="hero-signal-paths" stroke="url(#hero-line-gradient)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M72 170H174L224 220H282" /><path d="M566 152H478L428 202H374" /><path d="M90 390H180L230 340H282" /><path d="M550 410H468L418 360H374" /><path d="M322 62V132L292 162" /><path d="M322 498V424L352 394" /><path d="M110 278H188L226 278" /><path d="M534 278H456L418 278" /></g>
+                <g fill="#F8FAFC" stroke="#2563EB" strokeWidth="2"><circle cx="72" cy="170" r="7" /><circle cx="566" cy="152" r="7" /><circle cx="90" cy="390" r="7" /><circle cx="550" cy="410" r="7" /><circle cx="322" cy="62" r="7" /><circle cx="322" cy="498" r="7" /></g>
+                <g fill="#2563EB"><circle cx="282" cy="220" r="4" /><circle cx="374" cy="202" r="4" /><circle cx="282" cy="340" r="4" /><circle cx="374" cy="360" r="4" /></g>
+                <g className="hero-orbit-mark" stroke="#8B5CF6" strokeWidth="1.6" strokeOpacity=".72"><ellipse cx="322" cy="278" rx="92" ry="36" transform="rotate(-28 322 278)" /><ellipse cx="322" cy="278" rx="92" ry="36" transform="rotate(48 322 278)" /></g>
+                <g fill="#FFFFFF" stroke="#2563EB" strokeWidth="2.5"><circle cx="322" cy="278" r="54" /><circle cx="322" cy="278" r="40" fill="#EFF6FF" strokeOpacity=".6" /></g>
+                <circle cx="322" cy="278" r="8" fill="#2563EB" />
+                <g fill="#64748B" fontFamily="ui-monospace,monospace" fontSize="10" letterSpacing="1.5"><text x="72" y="150">INPUT</text><text x="512" y="132">SIGNAL</text><text x="90" y="370">MODEL</text><text x="500" y="390">OUTPUT</text><text x="340" y="58">01 / CORE</text><text x="340" y="500">02 / FLOW</text></g>
+              </svg>
+              <div className="hero-visual-topline"><span>ENGINEERING / SYSTEMS MAP</span><span className="hero-visual-index">01—03</span></div>
+              <div className="hero-core-layer">
+                {sceneReady ? <Suspense fallback={<div className="hero-core-fallback" aria-hidden="true" /> }><Scene3D /></Suspense> : <div className="hero-core-fallback" aria-hidden="true" />}
               </div>
-            </motion.div>
+              <div className="hero-visual-caption"><div><span className="hero-caption-kicker">EXPLORING</span><strong>Intelligence through engineering</strong></div><span className="hero-caption-mark">AS / 26</span></div>
+            </div>
+            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[.18em] text-stone-400 dark:text-stone-500">Ideas → Systems → Practical outcomes</p>
           </div>
-
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.8 }}
-          className="mt-12 flex justify-center"
-        >
-          <a
-            href="#about"
-            className="flex flex-col items-center gap-1.5 text-xs text-stone-400 hover:text-cobalt-600 dark:hover:text-cobalt-400 transition-colors"
-          >
-            <span className="font-mono text-[11px] tracking-wider uppercase">Scroll to Explore</span>
-            <ChevronDown className="w-4 h-4 animate-bounce" />
-          </a>
-        </motion.div>
-
+        <div className="mt-12 flex items-center justify-center"><a href="#about" className="hero-scroll-link"><span className="hero-scroll-line" />Scroll to explore</a></div>
       </div>
     </section>
   );
