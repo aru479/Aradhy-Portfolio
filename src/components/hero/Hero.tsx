@@ -5,9 +5,9 @@ import { PERSONAL_INFO } from '../../data/portfolioData';
 const Scene3D = lazy(() => import('./Scene3D'));
 
 const signalNotes = [
-  { label: 'SIGNAL 01', text: 'Curiosity becomes a question.' },
-  { label: 'SIGNAL 02', text: 'Questions become prototypes.' },
-  { label: 'SIGNAL 03', text: 'Prototypes become useful tools.' },
+  { label: '01 · NOTICE', text: 'Start with a real-world friction point.', link: '#about' },
+  { label: '02 · MAKE', text: 'Turn the question into a working system.', link: '#projects' },
+  { label: '03 · REFINE', text: 'Test the idea. Improve what matters.', link: '#hackathons' },
 ];
 
 function RevealLine({ text, start = 0 }: { text: string; start?: number }) {
@@ -81,10 +81,13 @@ export function Hero() {
               <div className="signal-note" aria-live="polite" aria-atomic="true">
                 <span className="signal-note-dot" />
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div key={signalIndex} initial={{ opacity: 0, y: 8, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -7, filter: 'blur(4px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
-                    <span>{signalNotes[signalIndex].label}</span><strong>{signalNotes[signalIndex].text}</strong>
-                  </motion.div>
+                  <motion.a href={signalNotes[signalIndex].link} key={signalIndex} initial={{ opacity: 0, y: 8, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -7, filter: 'blur(4px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+                    <span>{signalNotes[signalIndex].label}</span><strong>{signalNotes[signalIndex].text}</strong><em>FOLLOW THE SIGNAL ↗</em>
+                  </motion.a>
                 </AnimatePresence>
+              </div>
+              <div className="signal-steps" role="group" aria-label="Explore the build process">
+                {signalNotes.map((note, index) => <button key={note.label} type="button" onClick={() => setSignalIndex(index)} aria-label={`Show step ${index + 1}: ${note.label}`} aria-pressed={signalIndex === index}><span /></button>)}
               </div>
               <div className="hero-core-layer">
                 {sceneReady ? <Suspense fallback={<div className="hero-core-fallback" aria-hidden="true" /> }><Scene3D /></Suspense> : <div className="hero-core-fallback" aria-hidden="true" />}
