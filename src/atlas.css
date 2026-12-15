@@ -117,3 +117,48 @@ body:has(.opening-screen){overflow:hidden}
 .mission-entry-title h3,.log-editorial-layout h3{animation:type-rise .8s both}
 .hero-primary,.hero-secondary{transition:transform .25s ease,background .25s ease,color .25s ease}
 @media(prefers-reduced-motion:reduce){.studio-pretitle,.studio-role,.studio-lede,.studio-copy .hero-actions,.studio-name>span,.studio-name>em,.editorial-section-head .eyebrow,.section-title-row h2,.section-title-row h2 em,.mission-entry-title h3,.log-editorial-layout h3{animation:none!important}}
+/* Portrait-led opening layout */
+.opening-screen{padding-inline:max(30px,calc((100vw - 1320px)/2))}
+.opening-layout{width:min(1120px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,370px);gap:clamp(48px,8vw,118px);align-items:center;text-align:left;margin:0 auto}
+.opening-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.opening-copy .opening-symbol{margin-left:7px;margin-bottom:32px}
+.opening-copy .opening-eyebrow{align-self:flex-start}
+.opening-copy .opening-title{align-items:flex-start;font-size:clamp(76px,10.5vw,146px)}
+.opening-copy .opening-subtitle{text-align:left;margin-top:24px;max-width:390px;line-height:1.55}
+.opening-copy .opening-enter{margin-top:29px}
+.opening-portrait{position:relative;justify-self:end;width:min(100%,350px);margin:0;padding:0 0 0 13px}
+.opening-portrait-glow{position:absolute;inset:8% -7% 9% 7%;background:radial-gradient(ellipse,rgba(165,192,124,.2),rgba(131,151,104,.05) 48%,transparent 72%);filter:blur(22px);z-index:0}
+.opening-portrait-frame{position:relative;z-index:1;width:100%;height:min(62vh,540px);min-height:390px;overflow:hidden;border:1px solid rgba(214,232,188,.5);background:#181b17;box-shadow:0 28px 85px rgba(0,0,0,.5),0 0 0 8px rgba(213,255,79,.025)}
+.opening-portrait-frame:before{content:'';position:absolute;z-index:2;inset:10px;border:1px solid rgba(237,240,218,.16);pointer-events:none}
+.opening-portrait-frame:after{content:'';position:absolute;z-index:1;inset:50% 0 0;background:linear-gradient(180deg,transparent,rgba(4,8,6,.38));pointer-events:none}
+.opening-portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%;filter:saturate(.82) contrast(1.02);transform:scale(1.015);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter 1s}
+.opening-portrait:hover .opening-portrait-frame img{transform:scale(1.055);filter:saturate(1) contrast(1.03)}
+.opening-portrait figcaption{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;padding:14px 0 0;color:#9ba792;font-size:6px;letter-spacing:.15em}
+.opening-portrait figcaption span:first-child{color:#e6eadc}
+.opening-bottom{width:100%}
+@media(max-width:900px){.opening-layout{grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:35px}.opening-copy .opening-title{font-size:clamp(68px,9vw,110px)}.opening-portrait-frame{height:min(56vh,460px);min-height:350px}}
+@media(max-width:680px){.opening-screen{padding:22px 20px}.opening-layout{grid-template-columns:1fr;gap:18px;width:min(100%,480px);align-content:center}.opening-center{margin:0 auto;max-height:calc(100svh - 120px);overflow-y:auto;scrollbar-width:none}.opening-center::-webkit-scrollbar{display:none}.opening-copy .opening-symbol{width:58px;height:58px;margin:0 0 19px 5px}.opening-copy .opening-symbol span{font-size:21px}.opening-copy .opening-eyebrow{font-size:5px;margin-bottom:14px}.opening-copy .opening-title{font-size:clamp(58px,13.8vw,82px);line-height:.8}.opening-copy .opening-subtitle{font-size:12px;margin-top:14px}.opening-copy .opening-enter{margin-top:15px;padding:11px 13px;font-size:7px}.opening-portrait{justify-self:center;width:140px;padding:0;margin-top:2px}.opening-portrait-frame{height:180px;min-height:0}.opening-portrait figcaption{padding-top:8px;font-size:5px;letter-spacing:.08em}.opening-portrait figcaption span:last-child{display:none}.opening-top,.opening-bottom{font-size:5px;letter-spacing:.08em}.opening-bottom span:nth-child(2){display:none}}
+@media(max-height:730px) and (min-width:681px){.opening-layout{gap:48px}.opening-portrait-frame{height:390px;min-height:0}.opening-symbol{width:64px;height:64px;margin-bottom:20px}.opening-copy .opening-title{font-size:clamp(66px,8.5vw,112px)}.opening-copy .opening-subtitle{margin-top:16px}.opening-copy .opening-enter{margin-top:17px}}
+/* Consistent type transitions for all site sections */
+.type-reveal{will-change:transform,opacity,filter}
+.editorial-section-head .section-title-row h2{animation:global-type-rise .95s cubic-bezier(.18,.75,.22,1) both}
+.editorial-section-head .section-title-row>p{animation:global-type-rise .85s .12s cubic-bezier(.18,.75,.22,1) both}
+.about-statement,.about-body,.about-signature{animation:global-type-rise .9s cubic-bezier(.18,.75,.22,1) both}
+.about-body{animation-delay:.1s}.about-signature{animation-delay:.18s}
+.mission-entry-title h3{animation:global-type-rise .85s .1s cubic-bezier(.18,.75,.22,1) both}
+.skill-entry h3{animation:global-type-rise .7s .08s cubic-bezier(.18,.75,.22,1) both}
+.log-editorial-layout h3{animation:global-type-rise .8s cubic-bezier(.18,.75,.22,1) both}
+.editorial-contact h2{animation:global-type-rise 1s cubic-bezier(.18,.75,.22,1) both}
+.contact-lower>p,.contact-address>a{animation:global-type-rise .8s .12s cubic-bezier(.18,.75,.22,1) both}
+@keyframes global-type-rise{0%{opacity:0;transform:translate3d(0,24px,0);filter:blur(9px);letter-spacing:-.045em}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0);letter-spacing:inherit}}
+@media(prefers-reduced-motion:reduce){
+ .opening-screen *, .studio-hero *, .editorial-section *, .editorial-contact *{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+ .opening-portrait-frame img{transform:none!important}
+}
+/* Let the scroll-triggered motion own section typography (avoid double animation). */
+.editorial-section-head .section-title-row h2,
+.editorial-section-head .section-title-row>p,
+.about-statement,.about-body,.about-signature,
+.mission-entry-title h3,.skill-entry h3,.log-editorial-layout h3,
+.editorial-contact h2,.contact-lower>p,.contact-address>a{animation:none!important}
+@media(min-width:681px){.opening-copy .opening-title{font-size:clamp(76px,9.2vw,130px)}.opening-copy .opening-title>span{white-space:nowrap}}
