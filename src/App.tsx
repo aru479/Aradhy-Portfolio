@@ -292,7 +292,7 @@ const missions = [
     outcome: 'Forecast → Dispatch → Simulate',
     metric: '8.43 kW', metricLabel: 'LOCAL FALLBACK / HOLD-OUT RMSE',
     stack: ['Python', 'Flask', 'Scikit-learn', 'Zoho Catalyst'],
-    image: '/assets/projects/microgrid/microgrid_diagram.svg',
+    image: `${import.meta.env.BASE_URL}assets/projects/microgrid/microgrid_diagram.svg`,
     github: 'https://github.com/aru479/MicroGrid-Command',
     highlights: ['Hourly demand forecasting pipeline', 'Rule-based grid and storage dispatch', 'Battery state-of-charge simulation'],
     accent: 'blue'
@@ -305,7 +305,7 @@ const missions = [
     outcome: 'Compose → Queue → Relay',
     metric: 'OFFLINE', metricLabel: 'FIRST / PROTOTYPE FOCUS',
     stack: ['Python', 'React', 'WebSockets', 'Ad-hoc concepts'],
-    image: '/assets/projects/roamnet/roamnet_diagram.svg',
+    image: `${import.meta.env.BASE_URL}assets/projects/roamnet/roamnet_diagram.svg`,
     github: '',
     highlights: ['Offline message drafting concept', 'Local buffer and queue exploration', 'Peer-to-peer relay architecture concept'],
     accent: 'violet'
