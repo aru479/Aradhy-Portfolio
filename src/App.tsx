@@ -34,6 +34,23 @@ function SiteNav(){
   </header>;
 }
 
+function OpeningScreen({onEnter}:{onEnter:()=>void}){
+ const lines=['ARADHY','SINGHAL'];
+ const letters=(s:string,delay:number)=>s.split('').map((ch,i)=><motion.span key={i} className="opening-letter" initial={{y:'115%',opacity:0,rotateX:-65}} animate={{y:0,opacity:1,rotateX:0}} transition={{duration:.72,delay:delay+i*.045,ease}}>{ch}</motion.span>);
+ return <motion.div className="opening-screen" initial={{opacity:1}} exit={{opacity:0,filter:'blur(10px)'}} transition={{duration:.75,ease}} aria-label="Portfolio opening">
+  <div className="opening-grain"/><div className="opening-grid"/>
+  <div className="opening-top mono"><span>AS<span className="opening-dot">.</span> / PERSONAL PORTFOLIO</span><span>INDEPENDENTLY BUILT · 2026</span></div>
+  <div className="opening-center">
+   <motion.div className="opening-symbol" initial={{scale:.72,opacity:0,rotate:-28}} animate={{scale:1,opacity:1,rotate:0}} transition={{duration:1.1,ease,delay:.1}}><span>AS</span><i/><b/><em/></motion.div>
+   <p className="opening-eyebrow mono"><span/> A STUDENT OF CODE. A BUILDER OF IDEAS.</p>
+   <h1 className="opening-title"><span>{letters(lines[0],.25)}</span><span className="opening-outline">{letters(lines[1],.52)}</span></h1>
+   <motion.p className="opening-subtitle" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:1.35,duration:.7}}>Curiosity, translated into things that work.</motion.p>
+   <motion.button className="opening-enter mono" onClick={onEnter} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1.6,duration:.6}}>ENTER PORTFOLIO <ArrowUpRight size={15}/></motion.button>
+  </div>
+  <div className="opening-bottom mono"><span>COMPUTER SCIENCE / AI·ML</span><span>SCROLL LESS. EXPLORE MORE. <i/></span><button onClick={onEnter}>SKIP INTRO ↗</button></div>
+ </motion.div>;
+}
+
 function Hero(){
  const [pointer,setPointer]=useState({x:0,y:0});
  return <section className="editorial-hero studio-hero" id="top" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();setPointer({x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5});}}>
@@ -120,6 +137,8 @@ function Footer(){return <footer className="editorial-footer"><div className="ed
 
 export function App(){
  const progress=useProgress();
- return <div className="editorial-site"><div className="editorial-progress"><span style={{transform:`scaleX(${progress})`}}/></div><a className="skip-link" href="#main">Skip to content</a><SiteNav/><main id="main"><Hero/><About/><Missions/><Skills/><FlightLog/><Contact/></main><Footer/></div>;
+ const [showIntro,setShowIntro]=useState(true);
+ const enter=()=>setShowIntro(false);
+ return <div className="editorial-site"><div className="editorial-progress"><span style={{transform:`scaleX(${progress})`}}/></div><a className="skip-link" href="#main">Skip to content</a><SiteNav/><main id="main"><Hero/><About/><Missions/><Skills/><FlightLog/><Contact/></main><Footer/><AnimatePresence>{showIntro&&<OpeningScreen key="opening" onEnter={enter}/>}</AnimatePresence></div>;
 }
 export default App;
