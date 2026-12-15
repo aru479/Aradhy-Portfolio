@@ -93,36 +93,58 @@ function IntroOverlay() {
 }
 
 function MotionEnhancements() {
-  const [visible, setVisible] = useState(false);
+  const [cursorEnabled, setCursorEnabled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
   useEffect(() => {
-    const fine = window.matchMedia('(pointer: fine)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || reduced) return;
-    setVisible(true);
+    const fine = window.matchMedia('(pointer: fine)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setCursorEnabled(fine.matches && !reduced.matches);
+    sync();
+    fine.addEventListener?.('change', sync);
+    reduced.addEventListener?.('change', sync);
+    return () => {
+      fine.removeEventListener?.('change', sync);
+      reduced.removeEventListener?.('change', sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!cursorEnabled) return;
     const dot = document.querySelector<HTMLElement>('.cursor-dot');
     const ring = document.querySelector<HTMLElement>('.cursor-ring');
     if (!dot || !ring) return;
+
     let x = -100, y = -100, rx = -100, ry = -100, frame = 0;
     let scale = 1;
     const move = (event: PointerEvent) => {
       x = event.clientX; y = event.clientY;
       dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
       document.body.classList.add('has-custom-cursor');
+      document.body.classList.remove('cursor-hidden');
     };
     const animate = () => {
-      rx += (x - rx) * .16; ry += (y - ry) * .16;
+      rx += (x - rx) * .18;
+      ry += (y - ry) * .18;
       ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%) scale(${scale})`;
       frame = requestAnimationFrame(animate);
     };
     const hoverOn = (event: Event) => {
       const target = event.target as HTMLElement | null;
       if (target?.closest('a,button,[role="button"],.mission-card,.toolkit-card')) {
-        scale = 1.7; document.body.classList.add('cursor-hover');
+        scale = 1.55;
+        document.body.classList.add('cursor-hover');
       }
     };
-    const hoverOff = () => { scale = 1; document.body.classList.remove('cursor-hover'); };
-    const leave = () => { document.body.classList.add('cursor-hidden'); };
-    const enter = () => { document.body.classList.remove('cursor-hidden'); };
+    const hoverOff = (event: Event) => {
+      const next = (event as PointerEvent).relatedTarget as HTMLElement | null;
+      if (next?.closest('a,button,[role="button"],.mission-card,.toolkit-card')) return;
+      scale = 1;
+      document.body.classList.remove('cursor-hover');
+    };
+    const leave = () => document.body.classList.add('cursor-hidden');
+    const enter = () => document.body.classList.remove('cursor-hidden');
+
     window.addEventListener('pointermove', move, { passive: true });
     document.addEventListener('pointerover', hoverOn, true);
     document.addEventListener('pointerout', hoverOff, true);
@@ -138,8 +160,8 @@ function MotionEnhancements() {
       document.removeEventListener('pointerenter', enter);
       document.body.classList.remove('has-custom-cursor','cursor-hover','cursor-hidden');
     };
-  }, []);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  }, [cursorEnabled]);
+
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -153,14 +175,18 @@ function MotionEnhancements() {
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => { window.removeEventListener('scroll', update); window.removeEventListener('resize', update); cancelAnimationFrame(raf); };
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      cancelAnimationFrame(raf);
+    };
   }, []);
+
   return <>
     <div className="scroll-progress" aria-hidden="true"><span style={{ transform: `scaleX(${scrollProgress})` }} /></div>
-    {visible && <><div className="cursor-dot" aria-hidden="true"/><div className="cursor-ring" aria-hidden="true"/></>}
+    {cursorEnabled && <><div className="cursor-dot" aria-hidden="true"/><div className="cursor-ring" aria-hidden="true"/></>}
   </>;
 }
-
 function SiteNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState('about');
@@ -315,12 +341,34 @@ function Hero() {
   );
 }
 
+function FocusStrip() {
+  const items = [
+    { index: '01', title: 'Software foundations', note: 'Programming · problem solving' },
+    { index: '02', title: 'AI / ML exploration', note: 'Data · predictive systems' },
+    { index: '03', title: 'Product experiments', note: 'Prototypes · iteration' },
+  ];
+  return (
+    <section className="focus-strip" aria-label="Current areas of focus">
+      <div className="focus-strip-inner">
+        <p className="mono focus-strip-label">CURRENTLY EXPLORING</p>
+        {items.map((item) => (
+          <div className="focus-item" key={item.index}>
+            <span className="mono">{item.index}</span>
+            <div><b>{item.title}</b><small>{item.note}</small></div>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function SectionIntro({ index, tag, title, subtitle }: { index: string; tag: string; title: React.ReactNode; subtitle: string }) {
   return (
-    <header className="section-intro">
+    <motion.header className="section-intro" initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: .72, ease: easing }}>
       <p className="mono section-eyebrow"><span>{index}</span><i />{tag}</p>
       <div className="section-heading-row"><h2>{title}</h2><p>{subtitle}</p></div>
-    </header>
+    </motion.header>
   );
 }
 
@@ -409,6 +457,7 @@ function MissionCard({ mission, index }: { mission: typeof missions[number]; ind
         <h3>{mission.name}</h3>
         <p className="mission-summary">{mission.summary}</p>
         <p className="mission-flow mono">{mission.outcome}</p>
+        <p className="mission-context-line">{mission.context}</p>
         <div className="mission-metric"><b>{mission.metric}</b><span className="mono">{mission.metricLabel}</span></div>
         <div className="mission-stack">{mission.stack.map(item => <span key={item}>{item}</span>)}</div>
         <button className="mission-expand mono" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>{expanded ? 'CLOSE DETAILS' : 'VIEW SYSTEM DETAILS'} <span>{expanded ? '−' : '+'}</span></button>
@@ -559,6 +608,7 @@ export function App() {
       <SiteNav />
       <main id="main-content">
         <Hero />
+        <FocusStrip />
         <About />
         <Missions />
         <Skills />
