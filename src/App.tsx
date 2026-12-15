@@ -299,69 +299,128 @@ function HeroVisual() {
 
 function Hero() {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const [time, setTime] = useState(new Date());
-  useEffect(() => {
-    const timer = window.setInterval(() => setTime(new Date()), 60000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const clock = time.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
   return (
-    <section className="mission-hero" id="top" onPointerMove={e => {
+    <section className="mission-hero atlas-hero" id="top" onPointerMove={e => {
       const r = e.currentTarget.getBoundingClientRect();
       setPointer({ x: ((e.clientX - r.left) / r.width - .5) * 2, y: ((e.clientY - r.top) / r.height - .5) * 2 });
     }}>
       <StarField />
-      <div className="hero-topline mono"><span><i className="live-dot" /> INDEPENDENT DEVELOPER PORTFOLIO</span><span>SONIPAT, INDIA · {clock} IST</span></div>
-      <div className="hero-main">
-        <div className="hero-copy">
-          <p className="hero-coordinate mono"><span>HELLO, WORLD — I’M</span><span>01 / 06</span></p>
-          <p className="hero-pretitle mono">B.TECH CSE (AI/ML) · NEWTON SCHOOL OF TECHNOLOGY</p>
-          <h1 className="hero-name"><span>Aradhy</span><em>Singhal<span className="hero-period">.</span></em></h1>
-          <div className="hero-summary-rule"><span /></div>
-          <p className="hero-lede">I turn curiosity into working software. Currently exploring the intersection of <em>code, data and intelligent systems.</em></p>
-          <div className="hero-details mono"><span>PYTHON / SOFTWARE / AI·ML</span><span>LEARNING BY BUILDING · 2026—</span></div>
-          <div className="hero-ctas">
-            <a className="btn-primary" href="#missions">EXPLORE SELECTED WORK <ArrowUpRight size={15} /></a>
-            <a className="btn-text" href="#contact">LET’S CONNECT <ArrowDownRight size={15} /></a>
-          </div>
-          <div className="hero-social-row">
-            <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer"><GithubIcon className="w-4 h-4" /> GITHUB <ArrowUpRight size={12} /></a>
-            <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinIcon className="w-4 h-4" /> LINKEDIN <ArrowUpRight size={12} /></a>
+      <div className="atlas-hero-top mono"><span><i className="live-dot" /> INDEPENDENT BUILDER / INDIA</span><span>PORTFOLIO INDEX — 2026</span></div>
+      <div className="atlas-hero-grid">
+        <div className="atlas-hero-copy">
+          <p className="atlas-hero-kicker mono"><span>COMPUTER SCIENCE</span><span>01 — 05</span></p>
+          <h1 className="atlas-title">Ideas<br/><em>into</em><br/>systems<span>.</span></h1>
+          <div className="atlas-hero-rule"><span/></div>
+          <p className="atlas-intro">I’m <strong>Aradhy Singhal</strong> — a B.Tech CSE (AI/ML) student exploring software, data and intelligent systems by building things that work.</p>
+          <div className="atlas-hero-bottom">
+            <a className="atlas-cta" href="#missions">EXPLORE THE WORK <ArrowUpRight size={17}/></a>
+            <div className="atlas-socials">
+              <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={12}/></a>
+              <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer">LINKEDIN <ArrowUpRight size={12}/></a>
+            </div>
           </div>
         </div>
-        <div className="hero-art" style={{ '--px': `${pointer.x * 10}px`, '--py': `${pointer.y * 10}px` } as React.CSSProperties}>
-          <div className="hero-art-index mono"><span>FIG. 001</span><span>IDEAS INTO SYSTEMS</span></div>
-          <div className="hero-art-core"><div className="hero-art-ring ring-outer"/><div className="hero-art-ring ring-middle"/><div className="hero-art-ring ring-inner"/><div className="hero-art-cross"/><div className="hero-art-core-label"><b>AS</b><span className="mono">BUILD / LEARN / REPEAT</span></div><i className="hero-art-satellite satellite-a"/><i className="hero-art-satellite satellite-b"/></div>
-          <div className="hero-art-caption mono"><span>COMPUTER SCIENCE</span><span>CREATIVITY × ENGINEERING</span></div>
-          <div className="hero-art-coordinate mono">29° N <i/> 77° E</div>
+        <div className="atlas-hero-art" style={{ '--px': `${pointer.x * 12}px`, '--py': `${pointer.y * 12}px` } as React.CSSProperties}>
+          <div className="atlas-art-frame">
+            <div className="atlas-art-top mono"><span>FIELD NOTE / 001</span><span>AS — CSE·AI/ML</span></div>
+            <svg viewBox="0 0 560 620" className="atlas-portrait" aria-label="Abstract orbital technical illustration" role="img">
+              <defs>
+                <linearGradient id="atlasLine" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c8d5ff"/><stop offset=".5" stopColor="#829fff"/><stop offset="1" stopColor="#d0a8ff"/></linearGradient>
+                <radialGradient id="atlasCore"><stop stopColor="#d4dfff" stopOpacity=".34"/><stop offset="1" stopColor="#829fff" stopOpacity="0"/></radialGradient>
+              </defs>
+              <g className="atlas-constellation">
+                <circle cx="280" cy="300" r="225"/><circle cx="280" cy="300" r="178"/><circle cx="280" cy="300" r="132"/>
+                <ellipse cx="280" cy="300" rx="236" ry="88" transform="rotate(-32 280 300)"/>
+                <ellipse cx="280" cy="300" rx="236" ry="88" transform="rotate(58 280 300)"/>
+                <path d="M280 42V558M22 300H538M98 118L462 482M462 118L98 482"/>
+              </g>
+              <circle cx="280" cy="300" r="125" fill="url(#atlasCore)"/>
+              <g className="atlas-orbit-path"><path d="M45 190L155 190L212 247L280 247L348 315L455 315"/><path d="M88 440L180 440L226 394L280 394L330 344L486 344"/></g>
+              <g className="atlas-node"><circle cx="45" cy="190" r="6"/><circle cx="455" cy="315" r="7"/><circle cx="88" cy="440" r="5"/><circle cx="486" cy="344" r="6"/><circle cx="280" cy="42" r="5"/><circle cx="280" cy="558" r="5"/></g>
+              <g className="atlas-monogram"><circle cx="280" cy="300" r="76"/><circle cx="280" cy="300" r="62"/><text x="280" y="318" textAnchor="middle">AS</text></g>
+              <g className="atlas-coordinate mono"><text x="24" y="70">29° N</text><text x="445" y="540">77° E</text><text x="24" y="575">BUILD / 001</text></g>
+            </svg>
+            <div className="atlas-art-bottom mono"><span>LEARN → BUILD → REFINE</span><span>SONIPAT / IN</span></div>
+          </div>
+          <div className="atlas-side-note mono">A PERSONAL INDEX OF EXPERIMENTS, SYSTEMS & QUESTIONS.</div>
+          <div className="atlas-stamp">AS<span>2026</span></div>
         </div>
       </div>
-      <div className="hero-bottomline mono"><span>SCROLL TO EXPLORE <ArrowDown size={13}/></span><span>SELECTED WORK / NOTES / CONTACT</span></div>
+      <div className="atlas-hero-foot mono"><span>SCROLL TO EXPLORE</span><span>SCROLL / DISCOVER / CONNECT ↓</span></div>
     </section>
   );
 }
 
 function FocusStrip() {
   const items = [
-    { index: '01', title: 'Software foundations', note: 'Programming · problem solving' },
-    { index: '02', title: 'AI / ML exploration', note: 'Data · predictive systems' },
-    { index: '03', title: 'Product experiments', note: 'Prototypes · iteration' },
+    { index: '01', title: 'Software', note: 'Foundations & problem solving' },
+    { index: '02', title: 'AI / ML', note: 'Data & predictive systems' },
+    { index: '03', title: 'Product', note: 'Experiments & iteration' },
   ];
   return (
     <section className="focus-strip" aria-label="Current areas of focus">
       <div className="focus-strip-inner">
         <p className="mono focus-strip-label">CURRENTLY EXPLORING</p>
-        {items.map((item) => (
-          <div className="focus-item" key={item.index}>
-            <span className="mono">{item.index}</span>
-            <div><b>{item.title}</b><small>{item.note}</small></div>
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </div>
-        ))}
+        {items.map(item => <div className="focus-item" key={item.index}><span className="mono">{item.index}</span><div><b>{item.title}</b><small>{item.note}</small></div><ArrowUpRight size={14}/></div>)}
       </div>
     </section>
   );
 }
+
+function ProjectInstrument() {
+  const [active, setActive] = useState(0);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const mission = missions[active];
+  const projectHref = mission.github || '#contact';
+  return (
+    <section className="project-instrument" id="project-instrument">
+      <div className="instrument-wrap">
+        <div className="instrument-heading">
+          <p className="mono"><span>02 / PROJECT INDEX</span><i/> INTERACTIVE FIELD NOTES</p>
+          <h2>Work in<br/><em>progress.</em></h2>
+          <p>Two problems I’ve explored by turning ideas into working software and prototypes. Select a project to inspect the thinking behind it.</p>
+        </div>
+        <div className={`instrument-console instrument-${mission.accent}`}>
+          <div className="instrument-tabs" role="tablist" aria-label="Select project">
+            {missions.map((item, index) => <button key={item.number} role="tab" aria-selected={active === index} className={active === index ? 'active' : ''} onClick={() => { setActive(index); setDetailOpen(false); }}><span className="mono">0{index + 1}</span>{item.name}<ArrowUpRight size={14}/></button>)}
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.div key={mission.number} className="instrument-display" initial={{ opacity: 0, y: 18, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }} transition={{ duration: .42, ease: easing }}>
+              <div className="instrument-visual">
+                <div className="instrument-visual-meta mono"><span>FIG / {mission.number}</span><span>{mission.code}</span></div>
+                <div className="instrument-art-glow"/>
+                <img src={mission.image} alt={`${mission.name} architecture diagram`} loading="lazy"/>
+                <div className="instrument-visual-foot mono"><span>{mission.outcome}</span><span>FIELD STUDY</span></div>
+                <div className="instrument-vertical mono">SYSTEMS / EXPERIMENTS</div>
+              </div>
+              <div className="instrument-copy">
+                <div className="instrument-status mono"><span className={`status-pill ${mission.statusClass}`}><i/>{mission.status}</span><span>0{active + 1} / 02</span></div>
+                <p className="instrument-domain mono">{mission.descriptor}</p>
+                <h3>{mission.name}</h3>
+                <p className="instrument-summary">{mission.summary}</p>
+                <div className="instrument-metric"><b>{mission.metric}</b><span className="mono">{mission.metricLabel}</span></div>
+                <div className="instrument-stack">{mission.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+                <div className="instrument-actions">
+                  <button onClick={() => setDetailOpen(v => !v)} className="instrument-detail mono">{detailOpen ? 'HIDE NOTES −' : 'OPEN FIELD NOTES +'}</button>
+                  <a href={projectHref} target={mission.github ? '_blank' : undefined} rel={mission.github ? 'noopener noreferrer' : undefined} className="instrument-repo">{mission.github ? 'SOURCE CODE' : 'DISCUSS PROJECT'} <ArrowUpRight size={15}/></a>
+                </div>
+                <AnimatePresence>
+                  {detailOpen && <motion.div className="instrument-notes" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
+                    <div><span className="mono">THE PROBLEM</span><p>{mission.problem}</p></div>
+                    <div><span className="mono">APPROACH</span><ol>{mission.approach.map((step, i) => <li key={step}><b>0{i + 1}</b>{step}</li>)}</ol></div>
+                    <div className="instrument-boundary"><span className="mono">SCOPE / LIMITS</span><p>{mission.boundary}</p></div>
+                  </motion.div>}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+          <div className="instrument-bottom mono"><span>SELECT A CASE STUDY TO CHANGE THE DISPLAY</span><span>AS / PROJECT ARCHIVE</span></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 function SectionIntro({ index, tag, title, subtitle }: { index: string; tag: string; title: React.ReactNode; subtitle: string }) {
   return (
@@ -610,7 +669,7 @@ export function App() {
         <Hero />
         <FocusStrip />
         <About />
-        <Missions />
+        <ProjectInstrument />
         <Skills />
         <FlightLog />
         <Contact />
