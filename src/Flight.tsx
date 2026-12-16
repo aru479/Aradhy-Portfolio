@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, MapPin, Pause, Play, RotateCcw } from 'lucide-react';
 import { GithubIcon } from './components/common/Icons';
 import { PERSONAL_INFO } from './data/portfolioData';
@@ -14,12 +14,13 @@ export function Mark() {
 }
 
 export function Postmark() {
+  const ring = useId();
   return <svg className="postmark" viewBox="0 0 198 140" aria-hidden="true" fill="none" stroke="currentColor">
-    <defs><path id="stamp-ring" d="M70 70m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+    <defs><path id={ring} d="M70 70m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
     <circle cx="70" cy="70" r="65" strokeWidth="2.5"/>
     <circle cx="70" cy="70" r="60"/><circle cx="70" cy="70" r="38" strokeWidth="2"/>
     <text fill="currentColor" stroke="none" fontSize="13" fontWeight="700" letterSpacing="2.35">
-      <textPath href="#stamp-ring" textLength="286">ARADHY SINGHAL ✳ PORTFOLIO ✳ </textPath>
+      <textPath href={'#' + ring} textLength="286">ARADHY SINGHAL ✳ PORTFOLIO ✳ </textPath>
     </text>
     <path d="m42 77 19-19 10 10 10-12 17 21Zm19-19 3-5 10 11M51 84h40" strokeWidth="2.8"/>
     {[0,1,2,3].map(i=><path key={i} transform={'translate(0 ' + (i * 10) + ')'} d="M108 50c40-22 50 27 89 3" strokeWidth="2.5"/>)}
@@ -42,15 +43,15 @@ export function Opening({ finish }: { finish: () => void }) {
   return <div className="opening" onTouchMove={finish}>
     <div className="airmail-band"/>
     <div className="stamp-wrap" aria-hidden="true">
-      <div className="stamp">
+      <div className="stamp-edge"><div className="stamp">
         <div className="stamp-art"><i/><b/><em/></div>
         <div className="stamp-title"><strong>Aradhy Singhal</strong><Mark/></div>
         <div className="label">India &nbsp; / &nbsp; Portfolio &nbsp; 2026</div>
-      </div>
+      </div></div>
       <Postmark/>
       <img className="stamp-plane" alt="" src={plane}/>
     </div>
-    <button className="skip-intro label" onClick={finish} autoFocus>Skip intro <ArrowUpRight size={16}/></button>
+    <button className="skip-intro label" onClick={finish}>Skip intro <ArrowUpRight size={16}/></button>
   </div>;
 }
 
@@ -96,14 +97,14 @@ export function Flight({ paused, toggle, replay, reduced }: FlightProps) {
       <Landscape/>
       <div className="airspace">
         <svg className="trail" viewBox="0 0 600 400" fill="none" aria-hidden="true">
-          <path d="M4 397C145 380 303 270 226 206C153 145 93 288 229 279C335 272 380 170 527 118" stroke="currentColor" strokeWidth="2.2" strokeDasharray="8 9" strokeLinecap="round"/>
+          <path d="M4 397C145 380 303 270 226 206C153 145 93 288 229 279C335 272 380 170 556 99" stroke="currentColor" strokeWidth="2.2" strokeDasharray="8 9" strokeLinecap="round"/>
         </svg>
         <div className="aircraft">
           <button className={'fly' + (launched ? ' launched' : '')} disabled={paused || reduced}
             aria-label="Fly the paper plane again" title="Fly the paper plane again"
             onClick={() => setLaunched(true)}
             onAnimationEnd={e => { if (e.animationName === 'fly-again') setLaunched(false); }}>
-            <img src={plane} alt="" fetchPriority="high" draggable="false"/>
+            <img src={plane} alt="" width="600" height="340" fetchPriority="high" draggable="false"/>
           </button>
         </div>
       </div>
