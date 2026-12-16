@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy, Menu, X } from 'lucide-react';
 import { FEATURED_PROJECTS, PERSONAL_INFO, VERIFIED_SKILLS } from './data/portfolioData';
-import { Flight, Mark, Opening, Postmark } from './Flight';
+import { Hero, Monogram, Signature, Pointer, Ribbon, MotionSwitch } from './Signature';
 import {
   GithubIcon, PythonIcon, HtmlIcon, CssIcon, MysqlIcon, GitIcon, VscodeIcon, AntigravityIcon
 } from './components/common/Icons';
 
-const links = [['Work','missions'],['About','about'],['Toolkit','skills'],['Journey','log']] as const;
+const links = [['About','about'],['Work','missions'],['Toolkit','skills'],['Journey','log']] as const;
 const { github, linkedin, email } = PERSONAL_INFO.socials;
 const asset = import.meta.env.BASE_URL + 'assets/';
 
-function Nav() {
+function Nav({paused,toggle}:{paused:boolean;toggle:()=>void}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const [compact, setCompact] = useState(false);
@@ -29,15 +29,33 @@ function Nav() {
     onKeyDown={e => { if (e.key === 'Escape' && open) { setOpen(false); trigger.current?.focus(); } }}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
     <div className="wrap nav-inner">
-      <a className="brand" href="#top" aria-label="Aradhy Singhal home" onClick={() => setOpen(false)}><Mark/>AS<span>.</span></a>
+      <a className="brand" href="#opening" aria-label="Revisit opening" title="Revisit opening" onClick={() => setOpen(false)}><Monogram/></a>
       <button ref={trigger} className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)} aria-label={open?'Close menu':'Open menu'}>{open ? <X/> : <Menu/>}</button>
       <nav id="links" aria-label="Portfolio" className={open ? 'open' : ''}>
         {links.map(([name,id]) => <a key={id} href={'#'+id} aria-current={id === active ? 'location' : undefined} onClick={() => setOpen(false)}>{name}</a>)}
       </nav>
-      <a className="nav-contact" href="#contact" onClick={() => setOpen(false)}>Get in touch <ArrowUpRight size={16}/></a>
+      <div className="nav-end"><MotionSwitch paused={paused} toggle={toggle}/><a className="nav-contact magnet" href="#contact" onClick={() => setOpen(false)}>Contact <ArrowUpRight size={16}/></a></div>
     </div>
   </header>;
 }
+
+const additional = [
+  {
+    title: 'BrandGuard', label: 'Team Odyssey · CodeZen India 2026',
+    description: 'Our team built a review tool for drafts that might conflict with brand guidelines. It compares claims with approved sources, flags rule violations and gives the final decision to a human reviewer.',
+    tools: 'Next.js / TypeScript / Gemini', repo: 'odyssey-governance', live: 'https://odyssey-governance-three.vercel.app/'
+  },
+  {
+    title: 'Social Communication Hub', label: 'Course study tool',
+    description: 'A study space for Rishihood University’s Social Communication course. Animated sequences break down topics such as the stages of an interview so students can step through them at their own pace.',
+    tools: 'React / Vite / Framer Motion', repo: 'social-communication-hub', live: 'https://aru479.github.io/social-communication-hub/'
+  },
+  {
+    title: 'SAE Study Hub', label: 'Revision tool',
+    description: 'A searchable collection of System & AI Essentials lectures and worksheets. Students can review notes, practice with instant feedback and print revision material from the browser.',
+    tools: 'HTML / CSS / JavaScript', repo: 'Aradhy-', live: 'https://aru479.github.io/Aradhy-/'
+  }
+];
 
 const prints = [
   {
@@ -72,12 +90,16 @@ function Project({ index }: { index: number }) {
                 : <circle cx="847" cy="176" r="44"/>}
             </svg>
           </span>
-        <span className="open-project">View project <ArrowUpRight size={17}/></span>
+        <span className="open-project"><ArrowUpRight size={23}/></span>
       </span>
-      <span className="project-meta label"><span>0{index+1}</span> {print.label}</span>
-      <span className="project-name">{project.title} <ArrowUpRight/></span>
-    </button>
-    <p>{print.description}</p>
+          </button>
+    <div className="project-info">
+      <span className="project-meta micro">P—0{index + 1} &nbsp; / &nbsp; {print.label}</span>
+      <h3>{project.title}</h3>
+      <p>{print.description}</p>
+      <p className="tools-line micro">{project.techStack.slice(0, 3).join('  /  ')}</p>
+      <button className="text-link" onClick={() => dialog.current?.showModal()}>Read case study <ArrowUpRight size={18}/></button>
+    </div>
     <dialog className="detail" aria-labelledby={project.id} ref={dialog}
       onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
       <div className="detail-inner">
@@ -103,22 +125,34 @@ function Project({ index }: { index: number }) {
 
 function Work() {
   return <section id="missions" className="wrap section">
-    <div className="reveal"><p className="label kicker"><span/>01 / Projects</p>
+    <div className="reveal"><p className="label kicker"><span/>02 / Projects</p>
       <h2>Selected work<span>.</span></h2></div>
     <div className="projects">{prints.map((p,i) => <Project key={p.image} index={i}/>)}</div>
+    <div className="archive reveal">
+      <h3>More projects</h3>
+      {additional.map((item,i) => <details key={item.repo}>
+        <summary><span className="micro">P—0{i+3}</span>{item.title}<span className="micro">{item.label}</span><b aria-hidden="true">+</b></summary>
+        <div className="archive-body"><p>{item.description}</p>
+          <small className="micro">{item.tools}</small>
+          <div className="actions">
+            <a href={item.live} target="_blank" rel="noreferrer" className="text-link">Live site <ArrowUpRight size={17}/></a>
+            <a href={github + '/' + item.repo} target="_blank" rel="noreferrer" className="inline-link">GitHub <ArrowUpRight size={17}/></a>
+          </div>
+        </div>
+      </details>)}
+    </div>
   </section>;
 }
 
 function About() {
   return <section id="about" className="about">
     <div className="wrap section bio">
-      <figure className="portrait reveal">
-        <img src={asset + 'aradhy-portrait.webp'} alt="Aradhy Singhal in a pinstripe suit" loading="lazy"/>
-        <figcaption className="label">Aradhy Singhal <span>India / 2026</span></figcaption>
-        <Postmark/>
-      </figure>
+      <div className="bio-title reveal">
+        <p className="label kicker"><span/>01 / About me</p>
+        <h2>Behind the<br/><em>work.</em></h2>
+        <div className="sketch" aria-hidden="true"><Ribbon/></div>
+      </div>
       <div className="bio-copy reveal">
-        <p className="label kicker"><span/>02 / About me</p><h2>Hi, I’m Aradhy<span>.</span></h2>
         <p>I’m a computer science student at Newton School of Technology, Rishihood University, in Sonipat. My focus is AI and machine learning.</p>
         <p>I like the part of a project where a prediction has to turn into a decision. If demand spikes at six, is there enough charge to make it through the evening? If a phone loses service, where should a message wait?</p>
         <p>Hackathons are where I get to put those questions in front of teammates and build a first answer together.</p>
@@ -153,12 +187,13 @@ const notes = [
   ['Education', 'B.Tech CSE (AI/ML)', 'Newton School of Technology at Rishihood University, Sonipat.'],
   ['Hackathon', 'HackSphere 3.0', 'Built MicroGrid Command to explore how energy forecasts can guide decisions about storage.'],
   ['Hackathon', 'Hackervilla, Nainital', 'Worked with Team Zero Day Cartel on ROAMNET, a messaging prototype for travelers.'],
+  ['Competition', 'CodeZen India 2026', 'Worked with Team Odyssey on BrandGuard, a tool for reviewing drafts against brand guidelines.'],
   ['Today', 'Independent projects', 'Practicing Python and exploring how machine learning models behave when the data changes.']
 ];
 
 function Journey() {
   return <section id="log" className="wrap section journey">
-    <div className="reveal"><p className="label kicker"><span/>04 / Field notes</p><h2>My journey<span>.</span></h2></div>
+    <div className="reveal"><p className="label kicker"><span/>04 / Experience</p><h2>My journey<span>.</span></h2></div>
     <ol>{notes.map(([type,title,body]) => <li key={title} className="reveal">
       <span className="label">{type}</span><h3>{title}</h3><p>{body}</p>
     </li>)}</ol>
@@ -179,7 +214,7 @@ function Contact() {
     <div className="wrap">
       <div className="mail reveal">
         <div><p className="label kicker"><span/>05 / Contact</p>
-          <h2>Drop a line<span>.</span></h2>
+          <h2>Let’s build<br/><em>together.</em></h2>
           <p>Have an internship, a hackathon team or an idea in mind? I’d love to hear about it.</p>
           <div className="address">
             <a href={'mailto:' + email}>{email}</a>
@@ -187,13 +222,13 @@ function Contact() {
             <span role="status">{message}</span>
           </div>
         </div>
-        <img className="mail-plane" src={asset + 'plane.svg'} alt="" loading="lazy"/>
+        <Ribbon/>
       </div>
       <div className="footer-bar">
         <small>© {new Date().getFullYear()} Aradhy Singhal</small>
         <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={15}/></a>
         <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15}/></a>
-        <a href="#top">Back to top <ArrowUp size={15}/></a>
+        <a href="#opening">Replay opening</a><a href="#top">Back to top <ArrowUp size={15}/></a>
       </div>
     </div>
   </footer>;
@@ -210,20 +245,25 @@ function remember(key: string, value: boolean) {
 export function App() {
   const [reduced, setReduced] = useState(motionQuery.matches);
   const [paused, setPaused] = useState(() => readFlag('flight-paused'));
-  const [intro, setIntro] = useState(() =>
-    (!location.hash || location.hash === '#top') && !motionQuery.matches && !paused && !readFlag('opened')
-  );
-  const finish = useCallback(() => { remember('opened',true); setIntro(false); }, []);
+  const [intro, setIntro] = useState(() => !location.hash || location.hash === '#opening');
+  const finish = useCallback(() => { window.location.hash = 'top'; }, []);
+  const toggle = () => { remember('flight-paused',!paused); setPaused(!paused); };
   useEffect(() => {
-    const change = () => { setReduced(motionQuery.matches); if (motionQuery.matches) finish(); };
+    const change = () => setReduced(motionQuery.matches);
+    const onRoute = () => setIntro(!location.hash || location.hash === '#opening');
     motionQuery.addEventListener('change',change);
-    return () => motionQuery.removeEventListener('change',change);
-  }, [finish]);
+    window.addEventListener('hashchange',onRoute);
+    return () => {
+      motionQuery.removeEventListener('change',change);
+      window.removeEventListener('hashchange',onRoute);
+    };
+  }, []);
   useEffect(() => {
-    if (intro) return;
     const id = location.hash.slice(1);
-    if (id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
-    else if (id) document.getElementById(id)?.scrollIntoView({behavior:'instant'});
+    if (intro || id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
+    if (intro) return;
+    if (id && id !== 'top') document.getElementById(id)?.scrollIntoView({behavior:'instant'});
+    if (id === 'top') document.getElementById('main')?.focus({preventScroll:true});
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -241,26 +281,18 @@ export function App() {
     return () => observer.disconnect();
   }, [intro]);
 
-  return <>
-    {intro && <Opening finish={finish}/>}
-    <div className={paused || reduced ? 'site still' : 'site'}
-      ref={node => { node?.toggleAttribute('inert', intro); }}>
-    <a className="skip" href="#main">Skip to content</a>
-    <Nav/>
-    <main id="main">
-      <Flight paused={paused} reduced={reduced} toggle={() => { remember('flight-paused',!paused); setPaused(!paused); }}
-        replay={() => {
-          if (location.hash) history.replaceState(null, '', '#top');
-          window.scrollTo({ top: 0, behavior:'instant' });
-          setPaused(false);
-          remember('flight-paused',false);
-          setIntro(true);
-        }}/>
-      <Work/><About/><Toolkit/><Journey/>
-    </main>
-    <Contact/>
-    </div>
-  </>;
+  const still = paused || reduced;
+  return <div className={still ? 'site still' : 'site'}>
+    <Pointer disabled={still}/>
+    {intro ? <Signature enter={finish} paused={still} toggle={toggle}/> : <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav paused={still} toggle={toggle}/>
+      <main id="main" tabIndex={-1}>
+        <Hero/><About/><Work/><Toolkit/><Journey/>
+      </main>
+      <Contact/>
+    </>}
+  </div>;
 }
 
 export default App;
