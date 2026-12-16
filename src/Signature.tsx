@@ -65,7 +65,7 @@ export function Hero() {
         <p className="lead"><strong>{'I’m exploring what happens after a prediction.'.split(' ').map((word,i)=><span style={{animationDelay:(.5+i*.06)+'s'}} key={word}>{word} </span>)}</strong> My current focus is turning demand forecasts into decisions about battery storage.</p>
         <a className="text-link" href="#missions">Explore selected work <ArrowDown size={18}/></a>
       </div>
-      <div className="hero-plate"><Sun/><Portrait/></div>
+      <div className="hero-plate"><span className="vertical micro">Apotheosis　 /　 2026</span><Sun/><Portrait/></div>
     </div>
     <div className="wrap hero-base micro"><a href="#about"><ArrowDown size={16}/> Scroll to explore</a><LocalTime/></div>
   </section>;
@@ -88,7 +88,7 @@ export function Pointer({disabled}:{disabled:boolean}) {
       if(project) cursor.firstElementChild!.textContent=project.closest('article')?.querySelector('h3')?.textContent?.includes('ROAM')?'Relay ↗':'Grid ↗';
       cursor.hidden = false;
       cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      cursor.className = project ? 'cursor view' : target.closest('button,a') ? 'cursor link' : 'cursor';
+      cursor.className = project ? 'cursor view' : target.closest('button,a,summary,input') ? 'cursor link' : target.closest('p,h1,h2') ? 'cursor text' : target.closest('img') ? 'cursor photo' : 'cursor';
       const magnet = target.closest<HTMLElement>('.magnet');
       if (magnet !== last) reset();
       if (magnet) {
