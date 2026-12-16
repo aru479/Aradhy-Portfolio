@@ -43,9 +43,9 @@ function OpeningScreen({onEnter}:{onEnter:()=>void}){
   <div className="opening-center opening-layout">
    <div className="opening-copy">
     <motion.div className="opening-symbol" initial={{scale:.72,opacity:0,rotate:-28}} animate={{scale:1,opacity:1,rotate:0}} transition={{duration:1.1,ease,delay:.1}}><span>AS</span><i/><b/><em/></motion.div>
-    <p className="opening-eyebrow mono"><span/> A STUDENT OF CODE. A BUILDER OF IDEAS.</p>
+    <p className="opening-eyebrow mono"><span/> A STUDENT OF CODE. CURIOUS ABOUT WHAT CONNECTS.</p>
     <h1 className="opening-title"><span>{letters(lines[0],.25)}</span><span className="opening-outline">{letters(lines[1],.52)}</span></h1>
-    <motion.p className="opening-subtitle" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:1.35,duration:.7}}>Curiosity, translated into things that work.</motion.p>
+    <motion.p className="opening-subtitle" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{delay:1.35,duration:.7}}>Follow a question. Make it work. See what breaks.</motion.p>
     <motion.button className="opening-enter mono" onClick={onEnter} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:1.6,duration:.6}}>ENTER PORTFOLIO <ArrowUpRight size={15}/></motion.button>
    </div>
    <motion.figure className="opening-portrait" initial={{opacity:0,y:30,scale:.96}} animate={{opacity:1,y:0,scale:1}} transition={{duration:1.05,delay:.4,ease}}>
@@ -67,15 +67,15 @@ function Hero(){
   <div className="studio-hero-layout">
    <div className="studio-copy">
     <div className="hero-mainline mono"><span>COMPUTER SCIENCE / AI·ML</span><span>29° N / 77° E</span></div>
-    <p className="studio-pretitle mono"><Sparkles size={13}/> THINKING IN SYSTEMS. BUILDING WITH PURPOSE.</p>
+    <p className="studio-pretitle mono"><Sparkles size={13}/> I BUILD TO MAKE COMPLEX SYSTEMS LEGIBLE.</p>
     <h1 className="studio-name"><span>ARADHY</span><em>SINGHAL<span>.</span></em></h1>
     <div className="studio-role mono">B.TECH / CSE · AI & MACHINE LEARNING</div>
-    <p className="studio-lede">I turn curiosity into code, ideas into experiments, and real problems into things that work.</p>
+    <p className="studio-lede">From energy dashboards to offline-first messaging, I build small systems to explore big constraints—and show clearly what they can and cannot do.</p>
     <div className="hero-actions"><a className="hero-primary" href="#missions">EXPLORE MY WORK <ArrowUpRight size={15}/></a><a className="hero-secondary" href="#about">GET TO KNOW ME <ArrowDownRight size={15}/></a></div>
-    <div className="studio-bottomline mono"><span>SOFTWARE / INTELLIGENCE / EXPERIMENTS</span><span>SCROLL TO EXPLORE ↓</span></div>
+    <div className="studio-bottomline mono"><span>ENERGY / RESILIENCE / SYSTEMS</span><span>SCROLL TO EXPLORE ↓</span></div>
    </div>
    <div className="studio-art" style={{'--px':`${pointer.x*18}px`,'--py':`${pointer.y*18}px`} as React.CSSProperties} aria-label="Abstract visual representing ideas and connected systems">
-    <div className="studio-art-label mono"><span>FIG. 01 / THOUGHT IN MOTION</span><span>AS—001</span></div>
+    <div className="studio-art-label mono"><span>FIG. 01 / SYSTEMS IN MOTION</span><span>AS—001</span></div>
     <div className="studio-art-stage">
      <div className="studio-aura aura-one"/><div className="studio-aura aura-two"/>
      <div className="studio-ring ring-outer"/><div className="studio-ring ring-mid"/><div className="studio-ring ring-inner"/>
@@ -83,9 +83,9 @@ function Hero(){
      <div className="studio-core"><span>AS</span><i>BUILD / 001</i></div>
      <div className="studio-node node-a"/><div className="studio-node node-b"/><div className="studio-node node-c"/>
      <div className="studio-cross cross-a"/><div className="studio-cross cross-b"/>
-     <div className="studio-coordinate coordinate-a mono">IDEA<br/>→ FORM</div><div className="studio-coordinate coordinate-b mono">CURIOSITY<br/>→ CREATION</div>
+     <div className="studio-coordinate coordinate-a mono">DEMAND<br/>→ DISPATCH</div><div className="studio-coordinate coordinate-b mono">QUEUE<br/>→ RELAY</div>
     </div>
-    <div className="studio-art-foot mono"><span>AN OPEN SYSTEM</span><span>ALWAYS IN PROGRESS <i/></span></div>
+    <div className="studio-art-foot mono"><span>TWO QUESTIONS, STILL OPEN</span><span>ALWAYS IN PROGRESS <i/></span></div>
     <div className="studio-sideword mono">CREATIVE ENGINEERING</div>
    </div>
   </div>
@@ -95,9 +95,9 @@ function Hero(){
 
 function About(){
   return <section id="about" className="editorial-section about-editorial"><div className="editorial-wrap">
-    <header className="editorial-section-head"><p className="eyebrow mono"><span>01</span><i/> ABOUT / THE BUILDER</p><motion.div className="section-title-row" initial={{opacity:0,y:24,filter:'blur(8px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.25}} transition={{duration:.85,ease}}><h2>Hi, I’m <em>Aradhy.</em></h2><p>A student builder, learning through code, experimentation and hands-on projects.</p></motion.div></header>
-    <div className="about-editorial-grid"><div className="about-copy"><p className="mono tiny-kicker">A SHORT INTRODUCTION</p><motion.p className="about-statement" initial={{opacity:0,y:22,filter:'blur(8px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.35}} transition={{duration:.8,ease}}>I’m a computer science student interested in the space where <em>software, data and intelligent systems</em> meet.</motion.p><motion.p className="about-body" initial={{opacity:0,y:18,filter:'blur(7px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.35}} transition={{duration:.8,delay:.08,ease}}>My current focus is strengthening programming fundamentals, exploring AI/ML, and building practical applications. Hackathons and personal projects help me learn how to take an idea from a problem statement to a working prototype.</motion.p><motion.p className="about-signature" initial={{opacity:0,y:15}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.35}} transition={{duration:.8,delay:.16,ease}}>Curious by default. Better with every build.</motion.p></div><div className="about-data"><div className="data-top mono">PROFILE / 2026 <span>INDIA</span></div><div className="data-row"><small>PROGRAM</small><b>B.Tech CSE (AI/ML)</b></div><div className="data-row"><small>INSTITUTION</small><b>Newton School of Technology</b></div><div className="data-row"><small>UNIVERSITY</small><b>Rishihood University</b></div><div className="data-row"><small>LOCATION</small><b>Sonipat, Haryana</b></div><div className="data-row"><small>MODE</small><b><i/> LEARNING / BUILDING</b></div></div></div>
-    <div className="about-principle-row"><div><small>01 / PRINCIPLE</small><b>Understand the problem.</b><p>Start with the real need before reaching for a tool.</p></div><div><small>02 / PRINCIPLE</small><b>Build, test, iterate.</b><p>Make ideas tangible, examine what works, and improve.</p></div><div><small>03 / PRINCIPLE</small><b>Learn in public.</b><p>Use projects and hackathons to collaborate and grow.</p></div></div>
+    <header className="editorial-section-head"><p className="eyebrow mono"><span>01</span><i/> ABOUT / THE BUILDER</p><motion.div className="section-title-row" initial={{opacity:0,y:24,filter:'blur(8px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.25}} transition={{duration:.85,ease}}><h2>Hi, I’m <em>Aradhy.</em></h2><p>I start with a constraint, then build small experiments that make it easier to reason about.</p></motion.div></header>
+    <div className="about-editorial-grid"><div className="about-copy"><p className="mono tiny-kicker">A SHORT INTRODUCTION</p><motion.p className="about-statement" initial={{opacity:0,y:22,filter:'blur(8px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.35}} transition={{duration:.8,ease}}>I’m interested in software that helps people reason about <em>systems they can’t see all at once.</em></motion.p><motion.p className="about-body" initial={{opacity:0,y:18,filter:'blur(7px)'}} whileInView={{opacity:1,y:0,filter:'blur(0px)'}} viewport={{once:true,amount:.35}} transition={{duration:.8,delay:.08,ease}}>One project explores how a microgrid might balance demand, storage and critical loads. Another starts with a different constraint: what if the network disappears? I’m learning by building prototypes, checking assumptions, and being clear about what is simulated and what still needs real-world testing.</motion.p><motion.p className="about-signature" initial={{opacity:0,y:15}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.35}} transition={{duration:.8,delay:.16,ease}}>Make the invisible legible.</motion.p></div><div className="about-data"><div className="data-top mono">PROFILE / 2026 <span>INDIA</span></div><div className="data-row"><small>PROGRAM</small><b>B.Tech CSE (AI/ML)</b></div><div className="data-row"><small>INSTITUTION</small><b>Newton School of Technology</b></div><div className="data-row"><small>UNIVERSITY</small><b>Rishihood University</b></div><div className="data-row"><small>LOCATION</small><b>Sonipat, Haryana</b></div><div className="data-row"><small>MODE</small><b><i/> LEARNING / BUILDING</b></div></div></div>
+    <div className="about-principle-row"><div><small>01 / PRINCIPLE</small><b>Name the constraint.</b><p>Understand what limits the system before choosing a tool.</p></div><div><small>02 / PRINCIPLE</small><b>Make a model.</b><p>Turn an idea into something that can be inspected and questioned.</p></div><div><small>03 / PRINCIPLE</small><b>Show the boundary.</b><p>Be clear about what works, what is simulated, and what remains open.</p></div></div>
   </div></section>;
 }
 
