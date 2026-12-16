@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { Sun } from './Sun';
 import { PERSONAL_INFO } from './data/portfolioData';
 
 const photo = import.meta.env.BASE_URL + 'assets/aradhy-portrait.webp';
 
 export function Monogram() {
   return <svg viewBox="0 0 68 42" width="60" height="38" fill="none" className="monogram" aria-hidden="true">
-    <path d="M3 38 21 4h4l16 34M13 26h18M60 6H44a8 8 0 0 0 0 16h8a8 8 0 0 1 0 16H36" stroke="currentColor" strokeWidth="5"/>
-    <path fill="#315CFF" d="M61 32h6v6h-6z"/>
-  </svg>;
+    <path d="M2 38 20 4l17 34M10 24h25C18 3 48 0 57 9M35 24C61 12 67 40 42 38" stroke="currentColor" strokeWidth="3.5"/><path fill="#FFC15A" d="M62 1l1.5 5L68 8l-4.5 1.5L62 15l-1.5-5.5L56 8l4.5-2Z"/></svg>;
 }
 
 // Each contour is a cross-section of the same twisted ribbon.
@@ -56,49 +55,17 @@ export function MotionSwitch({paused,toggle}:{paused:boolean;toggle:()=>void}) {
   </button>;
 }
 
-export function Signature({enter,paused,toggle}:{enter:()=>void; paused:boolean; toggle:()=>void}) {
-  const [closing, setClosing] = useState(false);
-  useEffect(() => {
-    if (!closing) return;
-    const timer = window.setTimeout(enter, paused ? 0 : 790);
-    return () => clearTimeout(timer);
-  },[closing,enter,paused]);
-  return <main aria-label="Portfolio opening" className={'signature architecture' + (closing ? ' closing' : '')}>
-    <div className="signature-head">
-      <div className="identity"><Monogram/><span className="micro">Portfolio &nbsp; / &nbsp; 2026</span></div>
-      <LocalTime/>
-    </div>
-    <div className="signature-stage">
-      <div className="registration" aria-hidden="true"/>
-      <Portrait cover/>
-      <div className="signature-copy">
-        <p className="micro index-label"><i/> The digital signature</p>
-        <h1 aria-label="Aradhy Singhal."><Word word="Aradhy"/><em><Word word="Singhal"/><b>.</b></em></h1>
-        <p className="intro">I’m a computer science student building software for energy forecasting and offline communication.</p>
-        <button className="enter magnet" onClick={() => setClosing(true)}>Enter portfolio <ArrowUpRight size={22}/></button>
-      </div>
-      <Ribbon/>
-    </div>
-    <div className="signature-foot micro">
-      <span>Computer science &nbsp; / &nbsp; AI &amp; ML</span>
-      <div className="scale" aria-hidden="true"/><span className="coordinates">29° N &nbsp; 77° E</span>
-      <MotionSwitch paused={paused} toggle={toggle}/>
-    </div>
-    <div className="shutter" aria-hidden="true"><Monogram/></div>
-  </main>;
-}
-
 export function Hero() {
   return <section id="top" className="hero architecture" aria-labelledby="hero-heading">
     <div className="wrap hero-content">
       <div className="hero-copy">
-        <p className="micro index-label"><i/> Developer &amp; student</p>
+        <p className="micro index-label"><i/> Sonipat, India　 /　 AI &amp; ML</p>
         <h1 id="hero-heading" aria-label="Aradhy Singhal"><Word word="Aradhy"/> <Word word="Singhal"/></h1>
         <p className="headline">{PERSONAL_INFO.headline}</p>
-        <p className="lead">I’m exploring what happens after a prediction. My current focus is turning demand forecasts into decisions about battery storage.</p>
+        <p className="lead"><strong>{'I’m exploring what happens after a prediction.'.split(' ').map((word,i)=><span style={{animationDelay:(.5+i*.06)+'s'}} key={word}>{word} </span>)}</strong> My current focus is turning demand forecasts into decisions about battery storage.</p>
         <a className="text-link" href="#missions">Explore selected work <ArrowDown size={18}/></a>
       </div>
-      <div className="hero-plate"><Ribbon/><Portrait/></div>
+      <div className="hero-plate"><Sun/><Portrait/></div>
     </div>
     <div className="wrap hero-base micro"><a href="#about"><ArrowDown size={16}/> Scroll to explore</a><LocalTime/></div>
   </section>;
@@ -118,6 +85,7 @@ export function Pointer({disabled}:{disabled:boolean}) {
       const {clientX:x,clientY:y} = event;
       const target = event.target as Element;
       const project = target.closest('.poster');
+      if(project) cursor.firstElementChild!.textContent=project.closest('article')?.querySelector('h3')?.textContent?.includes('ROAM')?'Relay ↗':'Grid ↗';
       cursor.hidden = false;
       cursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
       cursor.className = project ? 'cursor view' : target.closest('button,a') ? 'cursor link' : 'cursor';
