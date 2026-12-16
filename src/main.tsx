@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import './atelier.css';
+import './divine.css';
 
 const rootElement = document.getElementById('root');
 
@@ -12,4 +12,3 @@ if (rootElement) {
     </React.StrictMode>
   );
 }
-import './apotheosis.css';

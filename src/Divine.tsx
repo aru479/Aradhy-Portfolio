@@ -12,18 +12,20 @@ export function Eclipse({enter,paused,toggle}:{enter:()=>void;paused:boolean;tog
     const timer=setTimeout(enter,paused?0:740);
     return ()=>clearTimeout(timer);
   },[launch,enter,paused]);
-  return <main aria-label="Portfolio opening" className={'eclipse architecture'+(launch?' launch':'')}>
-    <header className="micro"><span><Monogram/> Apotheosis</span><div className="entry-actions"><SearchButton/><button onClick={enter}>Skip intro ↗</button></div></header>
-    <div className="embers" aria-hidden="true">{Array.from({length:65},(_,i)=><i key={i} style={{left:i*37%101+'%',top:i*i*23%103+'%',animationDelay:-i%13+'s'}}/>)}</div>
-    <div className="reticle" aria-hidden="true"><i/><i/><i/><i/></div>
-    <Sun portrait/>
-    <aside className="micro" aria-hidden="true"><span>Fig. 01　/　Eclipse</span><span>Portfolio　/　2026</span></aside>
-    <div className="credits">
-      <p className="micro"><i/>Born from the void<i/></p>
-      <h1 aria-label="Aradhy Singhal">{['Aradhy','Singhal'].map((word,j)=><span key={word} aria-hidden="true">{[...word].map((letter,i)=><b key={i} style={{'--i':i+j*6} as CSSProperties}>{letter}</b>)}</span>)}</h1>
-      <button className="portal magnet" onClick={()=>setLaunch(true)}><span>Enter experience</span><ArrowRight size={19}/></button>
+  return <main aria-label="Portfolio opening" className={'ignition architecture'+(launch?' launch':'')}>
+    <header><span><Monogram/> <span className="micro">Aradhy Singhal　 /　 Portfolio</span></span>
+       <div><SearchButton/><MotionSwitch paused={paused} toggle={toggle}/><button onClick={enter}>Skip intro ↗</button></div>
+    </header>
+    <div className="horizon" aria-hidden="true"><Sun/><i/><i/><i/></div>
+    <div className="title"><p className="micro">The moment before ignition　 /　 2026</p>
+     <h1 aria-label="Divine">{[...'DIVINE'].map((l,i)=><span aria-hidden="true" style={{'--i':i} as CSSProperties} key={i}>{l}</span>)}</h1>
+     <p className="subtitle">The art of <em>becoming.</em></p>
     </div>
-    <footer className="micro"><span>Sonipat, IN　 /　 29° N 77° E</span><MotionSwitch paused={paused} toggle={toggle}/></footer>
+    <div className="threshold">
+     <figure><img src={import.meta.env.BASE_URL+'assets/aradhy-portrait.webp'} alt="Aradhy Singhal"/><figcaption>Aradhy Singhal<small className="micro">AI / ML　·　Sonipat, IN</small></figcaption></figure>
+     <button className="enter magnet" onClick={()=>setLaunch(true)}>Enter experience <span><ArrowRight/></span></button>
+    </div>
+    <div className="curtain" aria-hidden="true"/>
   </main>
 }
 
@@ -32,9 +34,13 @@ export function Lab(){
   const peak=hour>=18&&hour<=22, battery=load>160||peak;
   return <section className="lab" id="lab"><div className="wrap section reveal">
     <p className="kicker micro"><span/>03 / Lab　·　MicroGrid Command</p>
-    <h2>Switch the <em>grid.</em></h2>
+    <h2>Dispatch <em>lab</em></h2>
     <div className="experiment">
-      <div><p>Adjust the sample inputs to see which power source the simulation selects.</p>
+      <div className="controls"><p>Adjust the sample inputs to see which power source the simulation selects.</p>
+        <div className="meter" style={{'--amount':load/250*270+'deg'} as CSSProperties}>
+          <span className="micro">Sample demand</span><output>{load} <small>kW</small></output>
+          <span className="micro">{String(hour).padStart(2,'0')}:00　 /　 {battery?'Battery':'Grid'}</span>
+        </div>
         <label>Hour <strong key={hour}>{String(hour).padStart(2,'0')}:00</strong><input type="range" min="0" max="23" value={hour} aria-valuetext={hour+':00'} onChange={e=>time(+e.target.value)}/></label>
         <label>Demand <strong key={load}>{load} kW</strong><input type="range" min="0" max="250" value={load} aria-valuetext={load+' kW'} onChange={e=>demand(+e.target.value)}/></label>
       </div>

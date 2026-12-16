@@ -8,41 +8,34 @@ import {
 
 import {Commands,SearchButton} from './Commands';
 import {Sun} from './Sun';
-import {Eclipse, Lab} from './Apotheosis';
+import {Eclipse, Lab} from './Divine';
+import {Atmosphere} from './Atmosphere';
 
 const links = [['About','about'],['Work','missions'],['Lab','lab'],['Toolkit','skills'],['Journey','log']] as const;
 const { github, linkedin, email } = PERSONAL_INFO.socials;
 const asset = import.meta.env.BASE_URL + 'assets/';
 
 function Nav({paused,toggle}:{paused:boolean;toggle:()=>void}) {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
-  const [compact, setCompact] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    const update = () => {
-      setCompact(window.scrollY > 36);
-      const ids = [...links.map(([,id]) => id), 'contact'];
-      setActive(ids.reverse().find(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight * .35) || '');
-    };
-    const close=()=>setOpen(false);
-    document.addEventListener('command-selected',close);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => {window.removeEventListener('scroll', update);document.removeEventListener('command-selected',close)};
-  }, []);
-  return <header className={'nav' + (compact || open ? ' solid' : '')}
-    onKeyDown={e => { if (e.key === 'Escape' && open) { setOpen(false); trigger.current?.focus(); } }}
-    onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-    <div className="wrap nav-inner">
-      <a className="brand" href="#opening" aria-label="Revisit opening" title="Revisit opening" onClick={() => setOpen(false)}><Monogram/></a>
-      <button ref={trigger} className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)} aria-label={open?'Close menu':'Open menu'}>{open ? <X/> : <Menu/>}</button>
-      <nav id="links" aria-label="Portfolio" className={open ? 'open' : ''}>
-        {links.map(([name,id]) => <a key={id} href={'#'+id} aria-current={id === active ? 'location' : undefined} onClick={() => setOpen(false)}>{name}</a>)}
-      </nav>
-      <div className="nav-end"><SearchButton/><MotionSwitch paused={paused} toggle={toggle}/><a className="nav-contact magnet" href="#contact" onClick={() => setOpen(false)}>Contact <ArrowUpRight size={16}/></a></div>
-    </div>
-  </header>;
+  const menu=useRef<HTMLDialogElement>(null);
+  const [current,setCurrent]=useState(0);
+  useEffect(()=>{
+    const update=()=>setCurrent(destinations.slice(0,7).reduce((a,[,id],i)=>(document.getElementById(id)?.getBoundingClientRect().top??Infinity)<innerHeight*.48?i:a,0));
+    update();window.addEventListener('scroll',update,{passive:true});
+    return ()=>window.removeEventListener('scroll',update);
+  },[]);
+  return <>
+    <header className="dock">
+      <a href="#opening" aria-label="Replay opening"><Monogram/></a>
+      <a className="chapter micro" href={'#'+destinations[current][1]}><b key={current}>0{current}</b> {destinations[current][0]}</a>
+      <SearchButton/><MotionSwitch paused={paused} toggle={toggle}/>
+      <button className="menu" aria-haspopup="dialog" onClick={()=>menu.current?.showModal()}>Index <Menu size={19}/></button>
+    </header>
+    <dialog className="directory" ref={menu} aria-label="Section index">
+      <header><Monogram/><button onClick={()=>menu.current?.close()}>Close <X/></button></header>
+      <nav>{destinations.slice(0,7).map(([name,id],i)=><a key={id} href={'#'+id} aria-current={current===i?'location':undefined} onClick={()=>menu.current?.close()}><small className="micro">0{i}</small>{name}<ArrowUpRight/></a>)}</nav>
+      <a href="#opening" onClick={()=>menu.current?.close()} className="micro">Replay opening ↗</a>
+    </dialog>
+  </>;
 }
 
 const additional = [
@@ -138,16 +131,17 @@ const destinations: [string,string][] = [
 function Work() {
   return <section id="missions" className="wrap section">
     <div className="reveal"><p className="label kicker"><span/>02 / Projects</p>
-      <h2>Selected <em>work.</em></h2></div>
+      <h2>Exhibition <em>01—05</em></h2>
+      <nav className="exhibit-nav">{destinations.slice(7,12).map(([name,id],i)=><a key={id} href={'#'+id}><small>0{i+1}</small>{name}</a>)}</nav></div>
     <div className="projects">{prints.map((p,i) => <Project key={p.image} index={i}/>)}</div>
     <div className="archive reveal">
-      <h3>More projects</h3>
+      <h3 className="micro">Collaborations &amp; learning tools</h3>
       {additional.map((item,i) => <details key={item.repo} id={'project-'+(i+2)}>
-        <summary><span className="micro">P—0{i+3}</span>{item.title}<span className="micro">{item.label}</span><b aria-hidden="true">+</b></summary>
-        <div className="archive-body">
-          <svg className="insignia" aria-hidden="true" viewBox="0 0 200 132" fill="none" stroke="currentColor">
+        <summary><svg className="insignia" aria-hidden="true" viewBox="0 0 200 132" fill="none" stroke="currentColor">
             {Array.from({length:12},(_,j)=> i===0 ? <path key={j} transform={'translate('+j*5+' 0)'} d="M30 25L72 8 114 25Q114 100 72 122Q30 100 30 25Z"/> : i===1 ? <ellipse key={j} cx={36+j*11.5} cy="66" rx="31" ry={25+32*Math.abs(Math.sin(j*.48))}/> : <path key={j} transform={'translate(0 '+j*5+')'} d="M14 8L100 34 186 8V40L100 68 14 40Z"/>)}
-          </svg><p>{item.description}</p>
+          </svg><span className="micro">P—0{i+3}</span>{item.title}<span className="micro">{item.label}</span><b aria-hidden="true">+</b></summary>
+        <div className="archive-body">
+          <p>{item.description}</p>
           <small className="micro">{item.tools}</small>
           <div className="actions">
             <a href={item.live} target="_blank" rel="noreferrer" className="text-link">Live site <ArrowUpRight size={17}/></a>
@@ -164,8 +158,8 @@ function About() {
     <div className="wrap section bio">
       <div className="bio-title reveal">
         <p className="label kicker"><span/>01 / About me</p>
-        <h2>After the<br/><em>prediction.</em></h2>
-        <div className="field-photo"><img loading="lazy" src={asset+"aradhy-portrait.webp"} alt="Aradhy Singhal"/><Ribbon/><span className="micro">Sonipat / IN</span></div>
+        <h2>What comes <em>after</em><br/> a prediction?</h2>
+        </div><div className="field-photo reveal"><img loading="lazy" src={asset+"aradhy-portrait.webp"} alt="Aradhy Singhal"/><Ribbon/><span className="micro">Sonipat / IN</span>
       </div>
       <div className="bio-copy reveal">
         <p>I’m a computer science student at Newton School of Technology, Rishihood University, in Sonipat. My focus is AI and machine learning.</p>
@@ -184,11 +178,11 @@ function Toolkit() {
   const [selected, setSelected] = useState('all');
   return <section className="wrap section toolkit" id="skills">
     <div className="reveal">
-      <p className="label kicker"><span/>04 / Skills</p><h2>Tool<em>kit.</em></h2>
+      <p className="label kicker"><span/>04 / Skills</p><h2>Working <em>tools</em></h2>
       <div className="filters" role="group" aria-label="Filter skills">
         {Object.entries(categories).map(([id,name]) => <button key={id} aria-pressed={selected === id} onClick={() => setSelected(id)}>{name}</button>)}
       </div>
-      <ul key={selected} className="tools" aria-live="polite">
+      <ul key={selected} data-group={selected} className="tools" aria-live="polite">
         {VERIFIED_SKILLS.filter(s => selected === 'all' || selected === s.category).map(s => {
           const Icon = icons[s.iconName];
           return <li key={s.id}><Icon className="tool-icon"/><div>{s.name}<small className="label">{categories[s.category]}</small></div></li>;
@@ -207,11 +201,18 @@ const notes = [
 ];
 
 function Journey() {
+  const [page,setPage]=useState(0);
+  const [type,title,description]=notes[page];
   return <section id="log" className="wrap section journey">
-    <div className="reveal"><p className="label kicker"><span/>05 / Field notes</p><h2>The <em>journey.</em></h2></div>
-    <ol>{notes.map(([type,title,body],i) => <li key={title} className="reveal">
-      <span className="label"><b>0{i+1}</b>{type}</span><h3>{title}</h3><p>{body}</p>
-    </li>)}</ol>
+    <div className="reveal"><p className="label kicker">05 / Journey</p><h2>Field <em>journal</em></h2></div>
+    <div className="journal">
+      <div className="records">{notes.map(([,name],i)=><button key={name} aria-pressed={page===i} onClick={()=>setPage(i)}><small className="micro">0{i+1}</small>{name}<ArrowUpRight/></button>)}</div>
+      <div className="paper" key={page} aria-live="polite">
+        <span className="label">{type}　 /　 0{page+1} of 05</span>
+        <h3>{title}</h3><p>{description}</p>
+        <button className="text-link" onClick={()=>setPage((page+1)%notes.length)}>Next entry ↗</button>
+      </div>
+    </div>
   </section>;
 }
 
@@ -229,7 +230,7 @@ function Contact() {
     <div className="wrap">
       <div className="mail reveal">
         <div><p className="label kicker"><span/>06 / Contact</p>
-          <h2>Let’s build<br/><em>together.</em></h2>
+          <h2>Get in <em>touch</em></h2>
           <p>Have an internship, a hackathon team or an idea in mind? I’d love to hear about it.</p>
           <div className="address"><span className="micro mail-label">Direct email</span>
             <a href={'mailto:' + email}>{email}</a>
@@ -237,7 +238,7 @@ function Contact() {
             <span role="status">{message}</span>
           </div>
         </div>
-        <Sun/><Monogram/>
+        <Sun/>
       </div>
       <div className="footer-bar">
         <small>© {new Date().getFullYear()} Aradhy Singhal</small>
@@ -261,13 +262,13 @@ export function App() {
   const [reduced, setReduced] = useState(motionQuery.matches);
   const [paused, setPaused] = useState(() => readFlag('flight-paused'));
   const [route,setRoute]=useState(0);
-  const [intro, setIntro] = useState(() => (!location.hash && !readFlag('entered-apotheosis')) || location.hash === '#opening');
-  const finish = useCallback(() => { remember('entered-apotheosis',true); window.location.hash = 'top'; }, []);
+  const [intro, setIntro] = useState(() => (!location.hash && !readFlag('entered-divine')) || location.hash === '#opening');
+  const finish = useCallback(() => { remember('entered-divine',true); window.location.hash = 'top'; }, []);
   const toggle = () => { remember('flight-paused',!paused); setPaused(!paused); };
   useEffect(() => {
     const change = () => setReduced(motionQuery.matches);
     const onRoute = () => {
-      setIntro(location.hash==='#opening'||(!location.hash&&!readFlag('entered-apotheosis')));
+      setIntro(location.hash==='#opening'||(!location.hash&&!readFlag('entered-divine')));
       setRoute(n=>n+1);
     };
     motionQuery.addEventListener('change',change);
@@ -322,7 +323,7 @@ export function App() {
 
   const still = paused || reduced;
   return <div className={still ? 'site still' : 'site'}>
-    <Pointer disabled={still}/><Commands items={destinations}/>
+    <Atmosphere still={still} intro={intro}/><Pointer disabled={still}/><Commands items={destinations}/>
     {intro ? <Eclipse enter={finish} paused={still} toggle={toggle}/> : <>
       <a className="skip" href="#main">Skip to content</a>
       <Nav paused={still} toggle={toggle}/>
