@@ -80,6 +80,7 @@ function Hero(){
      <div className="studio-aura aura-one"/><div className="studio-aura aura-two"/>
      <div className="studio-ring ring-outer"/><div className="studio-ring ring-mid"/><div className="studio-ring ring-inner"/>
      <div className="studio-orbit orbit-a"/><div className="studio-orbit orbit-b"/>
+     <div className="studio-relay-orbit" aria-hidden="true"><span className="studio-relay-object"><svg viewBox="0 0 28 18" role="presentation"><path d="M3 3.5h20a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 13V5A1.5 1.5 0 0 1 3 3.5ZM24.5 7H27v4h-2.5"/><path className="relay-charge" d="m13.5 4.7-4 5h3l-1 3.5 4.5-5.7h-3.2l.7-2.8Z"/></svg></span></div>
      <div className="studio-core"><span>AS</span><i>BUILD / 001</i></div>
      <div className="studio-node node-a"/><div className="studio-node node-b"/><div className="studio-node node-c"/>
      <div className="studio-cross cross-a"/><div className="studio-cross cross-b"/>
