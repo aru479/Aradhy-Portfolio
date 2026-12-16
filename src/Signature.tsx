@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
-import { Sun } from './Sun';
 import { PERSONAL_INFO } from './data/portfolioData';
 
 const photo = import.meta.env.BASE_URL + 'assets/aradhy-portrait.webp';
@@ -57,17 +56,12 @@ export function MotionSwitch({paused,toggle}:{paused:boolean;toggle:()=>void}) {
 
 export function Hero() {
   return <section id="top" className="hero architecture" aria-labelledby="hero-heading">
-    <div className="wrap hero-content">
-      <div className="hero-copy">
-        <p className="micro index-label"><i/> Sonipat, India　 /　 AI &amp; ML</p>
-        <h1 id="hero-heading" aria-label="Aradhy Singhal"><Word word="Aradhy"/> <Word word="Singhal"/></h1>
-        <p className="headline">{PERSONAL_INFO.headline}</p>
-        <p className="lead"><strong>{'I’m exploring what happens after a prediction.'.split(' ').map((word,i)=><span style={{animationDelay:(.5+i*.06)+'s'}} key={word}>{word} </span>)}</strong> My current focus is turning demand forecasts into decisions about battery storage.</p>
-        <a className="text-link" href="#missions">Explore selected work <ArrowDown size={18}/></a>
-      </div>
-      <div className="hero-plate"><span className="vertical micro">Apotheosis　 /　 2026</span><Sun/><Portrait/></div>
-    </div>
-    <div className="wrap hero-base micro"><a href="#about"><ArrowDown size={16}/> Scroll to explore</a><LocalTime/></div>
+    <div className="folio micro"><span>Computer science　 /　 AI &amp; ML</span><LocalTime/></div>
+    <div className="central"><Portrait/><span aria-hidden="true" className="axis"/></div>
+    <div className="hero-role"><span className="label">01　/　Profile</span><p>{PERSONAL_INFO.headline}</p></div>
+    <div className="hero-focus"><span className="label">02　/　In progress</span><p>I’m exploring what happens after a prediction. My current focus is turning demand forecasts into decisions about battery storage.</p></div>
+    <h1 id="hero-heading" aria-label="Aradhy Singhal"><Word word="Aradhy"/> <Word word="Singhal"/></h1>
+    <div className="base"><a href="#about" className="micro">About me <ArrowDown size={16}/></a><a className="text-link magnet" href="#missions">Explore work <ArrowUpRight/></a></div>
   </section>;
 }
 
