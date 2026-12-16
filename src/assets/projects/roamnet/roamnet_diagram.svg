@@ -6,15 +6,15 @@
       <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e2e8f0" stroke-width="0.75" />
     </pattern>
     <linearGradient id="violetGradient" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#8b5cf6" />
-      <stop offset="100%" stop-color="#6366f1" />
+      <stop offset="0%" stop-color="#748c5d" />
+      <stop offset="100%" stop-color="#5d744b" />
     </linearGradient>
     <linearGradient id="cobaltGradient" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3b82f6" />
-      <stop offset="100%" stop-color="#1d4ed8" />
+      <stop offset="0%" stop-color="#b84e2e" />
+      <stop offset="100%" stop-color="#963b25" />
     </linearGradient>
     <filter id="nodeGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#8b5cf6" flood-opacity="0.25" />
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#748c5d" flood-opacity="0.25" />
     </filter>
   </defs>
   <rect width="600" height="400" rx="16" fill="url(#meshGrid)" />
@@ -22,7 +22,7 @@
   <!-- Badge: Prototype Architecture -->
   <g transform="translate(24, 24)">
     <rect width="180" height="26" rx="13" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
-    <circle cx="14" cy="13" r="4" fill="#8b5cf6" />
+    <circle cx="14" cy="13" r="4" fill="#748c5d" />
     <text x="26" y="17" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569" letter-spacing="0.5">MESH TOPOLOGY (PROTOTYPE)</text>
   </g>
 
@@ -34,24 +34,24 @@
 
   <!-- Decentralized Mesh Links (P2P Mesh) -->
   <!-- Links between nodes -->
-  <line x1="140" y1="160" x2="280" y2="110" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.7" />
-  <line x1="140" y1="160" x2="200" y2="280" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.7" />
-  <line x1="280" y1="110" x2="420" y2="140" stroke="#8b5cf6" stroke-width="2.5" stroke-opacity="0.8" />
-  <line x1="280" y1="110" x2="340" y2="250" stroke="#6366f1" stroke-width="2" stroke-opacity="0.6" />
-  <line x1="200" y1="280" x2="340" y2="250" stroke="#3b82f6" stroke-width="2.5" stroke-opacity="0.8" />
-  <line x1="340" y1="250" x2="460" y2="290" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.7" />
-  <line x1="420" y1="140" x2="460" y2="290" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.6" />
+  <line x1="140" y1="160" x2="280" y2="110" stroke="#748c5d" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.7" />
+  <line x1="140" y1="160" x2="200" y2="280" stroke="#b84e2e" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.7" />
+  <line x1="280" y1="110" x2="420" y2="140" stroke="#748c5d" stroke-width="2.5" stroke-opacity="0.8" />
+  <line x1="280" y1="110" x2="340" y2="250" stroke="#5d744b" stroke-width="2" stroke-opacity="0.6" />
+  <line x1="200" y1="280" x2="340" y2="250" stroke="#b84e2e" stroke-width="2.5" stroke-opacity="0.8" />
+  <line x1="340" y1="250" x2="460" y2="290" stroke="#748c5d" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.7" />
+  <line x1="420" y1="140" x2="460" y2="290" stroke="#b84e2e" stroke-width="2" stroke-dasharray="4 4" stroke-opacity="0.6" />
 
   <!-- Signal wave pulses around central relay -->
-  <circle cx="280" cy="110" r="42" fill="none" stroke="#8b5cf6" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="3 3" />
-  <circle cx="340" cy="250" r="50" fill="none" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 4" />
+  <circle cx="280" cy="110" r="42" fill="none" stroke="#748c5d" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="3 3" />
+  <circle cx="340" cy="250" r="50" fill="none" stroke="#b84e2e" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4 4" />
 
   <!-- Node 1: Traveler Client (Node A) -->
   <g transform="translate(140, 160)" filter="url(#nodeGlow)">
-    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#8b5cf6" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#748c5d" stroke-width="2.5" />
     <circle cx="0" cy="0" r="14" fill="#ede9fe" />
     <!-- Phone / device icon symbol -->
-    <rect x="-6" y="-9" width="12" height="18" rx="2" fill="#6d28d9" />
+    <rect x="-6" y="-9" width="12" height="18" rx="2" fill="#495d3d" />
     <circle cx="0" cy="6" r="1" fill="#ffffff" />
     <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">Traveler Node A</text>
     <text x="0" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#64748b" text-anchor="middle">Local P2P Client</text>
@@ -59,7 +59,7 @@
 
   <!-- Node 2: Intermediate Mesh Relay (Node B) -->
   <g transform="translate(280, 110)" filter="url(#nodeGlow)">
-    <circle cx="0" cy="0" r="28" fill="#ffffff" stroke="#6366f1" stroke-width="3" />
+    <circle cx="0" cy="0" r="28" fill="#ffffff" stroke="#5d744b" stroke-width="3" />
     <circle cx="0" cy="0" r="16" fill="url(#violetGradient)" />
     <!-- Radio broadcast icon -->
     <circle cx="0" cy="0" r="3" fill="#ffffff" />
@@ -71,10 +71,10 @@
 
   <!-- Node 3: Traveler Node C -->
   <g transform="translate(200, 280)" filter="url(#nodeGlow)">
-    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#b84e2e" stroke-width="2.5" />
     <circle cx="0" cy="0" r="14" fill="#dbeafe" />
     <!-- Phone / device icon symbol -->
-    <rect x="-6" y="-9" width="12" height="18" rx="2" fill="#2563eb" />
+    <rect x="-6" y="-9" width="12" height="18" rx="2" fill="#b84e2e" />
     <circle cx="0" cy="6" r="1" fill="#ffffff" />
     <text x="0" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">Traveler Node C</text>
     <text x="0" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#64748b" text-anchor="middle">Ad-Hoc Participant</text>
@@ -82,11 +82,11 @@
 
   <!-- Node 4: Autonomous Core Mesh Router (Node D) -->
   <g transform="translate(340, 250)" filter="url(#nodeGlow)">
-    <circle cx="0" cy="0" r="28" fill="#ffffff" stroke="#2563eb" stroke-width="3" />
+    <circle cx="0" cy="0" r="28" fill="#ffffff" stroke="#b84e2e" stroke-width="3" />
     <circle cx="0" cy="0" r="16" fill="url(#cobaltGradient)" />
     <!-- Router / mesh packet symbol -->
     <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#ffffff" />
-    <path d="M-4 0 L4 0 M0 -4 L0 4" stroke="#1d4ed8" stroke-width="2" />
+    <path d="M-4 0 L4 0 M0 -4 L0 4" stroke="#963b25" stroke-width="2" />
     <text x="0" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">Autonomous Mesh Hub</text>
     <text x="0" y="56" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#64748b" text-anchor="middle">Multi-hop Router</text>
   </g>
@@ -103,10 +103,10 @@
 
   <!-- Data Packet in Transit (Packet dot) -->
   <g transform="translate(350, 125)">
-    <circle cx="0" cy="0" r="5" fill="#8b5cf6" />
-    <circle cx="0" cy="0" r="8" fill="none" stroke="#8b5cf6" stroke-width="1.5" opacity="0.6" />
+    <circle cx="0" cy="0" r="5" fill="#748c5d" />
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#748c5d" stroke-width="1.5" opacity="0.6" />
     <rect x="-32" y="-22" width="64" height="16" rx="4" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
-    <text x="0" y="-11" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="#6d28d9" text-anchor="middle">P2P PACKET</text>
+    <text x="0" y="-11" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="#495d3d" text-anchor="middle">P2P PACKET</text>
   </g>
 
   <!-- Bottom Legend / Caption -->

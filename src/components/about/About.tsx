@@ -33,8 +33,8 @@ export function About() {
         <div className="mb-14 md:mb-20">
           <SectionHeading
             badge="Editorial // Profile"
-            title="Building With Purpose, Learning By Doing"
-            subtitle="Studying computer science with an interest in artificial intelligence, machine learning, and practical software development."
+            title="Curiosity, with working parts."
+            subtitle="I learn by turning a question into a small system, then looking closely at what it gets right and where it falls short."
             align="center"
           />
         </div>
@@ -182,10 +182,10 @@ export function About() {
                     </span>
                     <div>
                       <h4 className="text-sm font-bold text-stone-900 dark:text-white">
-                        Real-World Problem Solving
+                        Find the real constraint
                       </h4>
                       <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-                        Learning to understand a problem clearly before choosing a practical technical approach.
+                        Start with what the system needs to handle before reaching for a tool.
                       </p>
                     </div>
                   </div>
@@ -199,10 +199,10 @@ export function About() {
                     </span>
                     <div>
                       <h4 className="text-sm font-bold text-stone-900 dark:text-white">
-                        Hackathon Collaboration & Velocity
+                        Make the idea testable
                       </h4>
                       <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-                        Using hackathon projects to practise collaboration, rapid experimentation, and turning ideas into prototypes.
+                        Use a small prototype to find out which parts of an idea hold up.
                       </p>
                     </div>
                   </div>
@@ -216,10 +216,10 @@ export function About() {
                     </span>
                     <div>
                       <h4 className="text-sm font-bold text-stone-900 dark:text-white">
-                        The "Learning By Doing" Loop
+                        Mark what is still a question
                       </h4>
                       <p className="text-xs text-stone-600 dark:text-stone-400 mt-1 leading-relaxed">
-                        Building a habit of learning fundamentals, testing ideas, and improving projects through iteration.
+                        Keep implemented behavior separate from proposed features and open problems.
                       </p>
                     </div>
                   </div>

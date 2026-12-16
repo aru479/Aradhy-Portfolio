@@ -31,7 +31,7 @@ function JourneyRail() {
 
 export function App() {
   return (
-    <div className="relative min-h-screen bg-warm-50 dark:bg-[#0B0F19] text-stone-900 dark:text-stone-100 font-sans selection:bg-cobalt-500 selection:text-white transition-colors duration-300">
+    <div className="relative min-h-screen bg-warm-50 dark:bg-[#151612] text-stone-900 dark:text-stone-100 font-sans selection:bg-cobalt-500 selection:text-white transition-colors duration-300">
       {/* Subtle Custom Cursor for Desktop */}
       <CustomCursor />
       <JourneyRail />

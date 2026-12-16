@@ -3,16 +3,16 @@ import { Project, SkillCategory, SkillItem, EducationItem, HackathonItem } from 
 export const PERSONAL_INFO = {
   name: 'Aradhy Singhal',
   role: 'B.Tech CSE (AI/ML) Student',
-  headline: 'B.Tech CSE (AI/ML) Student | Aspiring AI/ML Engineer | Python Developer | Hackathon Enthusiast | Building Real-World Solutions',
-  subHeadline: 'Specializing in Artificial Intelligence & Machine Learning, building resilient software and data-driven systems that solve high-impact real-world problems.',
+  headline: 'CSE (AI/ML) student learning through practical software and hackathon builds.',
+  subHeadline: 'Curious about the decisions inside complex systems—and what a small, working prototype can teach us.',
   location: 'India',
-  badge: 'PASSIONATE ABOUT BUILDING INTELLIGENT SOLUTIONS',
+  badge: 'CURIOUS ABOUT WHAT HAPPENS BETWEEN IDEA AND IMPLEMENTATION',
   bioParagraphs: [
-    "I'm a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning, passionate about building technology that solves real-world problems.",
-    "I enjoy exploring AI/ML, software development, and emerging technologies, while continuously strengthening my programming, problem-solving, and product-building skills.",
-    "Hackathons have given me the opportunity to turn ideas into practical solutions, collaborate under pressure, and learn by building.",
-    "I believe in learning by doing, experimenting with new ideas, and improving with every project.",
-    "My goal is to grow into a versatile software engineer who combines technical knowledge, creativity, and an entrepreneurial mindset to build impactful products."
+    "I'm Aradhy, a CSE student at Newton School of Technology, Rishihood University. I'm drawn to problems where software has to make a useful decision: how much energy to store, or how a message might move when a network disappears.",
+    "I learn best by building, checking my assumptions, and seeing what breaks. My current work spans Python, early AI/ML, and practical web software.",
+    "Hackathons give me a reason to turn questions into prototypes with other builders, quickly and honestly.",
+    "A prototype is a question you can run.",
+    "I want to keep making tools that make complex systems easier to understand and use—one small, testable idea at a time."
   ],
   socials: {
     github: 'https://github.com/aru479',

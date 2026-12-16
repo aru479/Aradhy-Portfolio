@@ -3,7 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Float, MeshDistortMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Interactive Geometric Neural Core
+// Interactive geometric signal core
 function NeuralCore({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
   const meshRef = useRef<THREE.Mesh>(null!);
   const wireframeRef = useRef<THREE.Mesh>(null!);
@@ -34,8 +34,8 @@ function NeuralCore({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: n
         <mesh rotation={[Math.PI / 3, 0, 0]}>
           <torusGeometry args={[2.5, 0.02, 16, 100]} />
           <meshStandardMaterial
-            color="#3B82F6"
-            emissive="#1D4ED8"
+            color="#D97D58"
+            emissive="#963B25"
             emissiveIntensity={0.6}
             roughness={0.2}
             metalness={0.8}
@@ -46,8 +46,8 @@ function NeuralCore({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: n
         <mesh rotation={[-Math.PI / 4, Math.PI / 6, 0]}>
           <torusGeometry args={[2.9, 0.015, 16, 100]} />
           <meshStandardMaterial
-            color="#8B5CF6"
-            emissive="#6D28D9"
+            color="#748C5D"
+            emissive="#495D3D"
             emissiveIntensity={0.5}
             roughness={0.3}
             metalness={0.7}
@@ -59,24 +59,24 @@ function NeuralCore({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: n
 
       {/* Main Icosahedron Core */}
       <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
-        <mesh ref={meshRef} scale={1.4}>
+        <mesh ref={meshRef} scale={1.05}>
           <icosahedronGeometry args={[1, 1]} />
           <MeshDistortMaterial
-            color="#2563EB"
-            emissive="#1E3A8A"
-            emissiveIntensity={0.3}
-            roughness={0.2}
-            metalness={0.9}
+            color="#D97D58"
+            emissive="#B84E2E"
+            emissiveIntensity={0.38}
+            roughness={0.32}
+            metalness={0.35}
             distort={0.25}
             speed={2}
           />
         </mesh>
 
         {/* Outer subtle wireframe overlay */}
-        <mesh ref={wireframeRef} scale={1.75}>
+        <mesh ref={wireframeRef} scale={1.32}>
           <icosahedronGeometry args={[1, 2]} />
           <meshStandardMaterial
-            color="#93C5FD"
+            color="#E9A585"
             wireframe
             transparent
             opacity={0.35}
@@ -96,9 +96,9 @@ function ParticleField({ count = 180 }: { count?: number }) {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
 
-    const color1 = new THREE.Color('#3B82F6');
-    const color2 = new THREE.Color('#8B5CF6');
-    const color3 = new THREE.Color('#60A5FA');
+    const color1 = new THREE.Color('#D97D58');
+    const color2 = new THREE.Color('#748C5D');
+    const color3 = new THREE.Color('#E9A585');
 
     for (let i = 0; i < count; i++) {
       // Sphere distribution
@@ -163,7 +163,7 @@ export function Scene3D() {
     <div 
       onPointerMove={handlePointerMove}
       className="w-full h-full min-h-[380px] lg:min-h-[500px] relative cursor-grab active:cursor-grabbing"
-      aria-label="Interactive 3D Neural Geometric Core"
+      aria-label="Interactive 3D signal model"
     >
       <Canvas
         camera={{ position: [0, 0, 7], fov: 45 }}
@@ -172,9 +172,9 @@ export function Scene3D() {
       >
         <ambientLight intensity={0.8} />
         <directionalLight position={[10, 10, 5]} intensity={1.5} color="#FFFFFF" />
-        <pointLight position={[-10, -5, -5]} intensity={2} color="#3B82F6" />
-        <pointLight position={[5, -5, 5]} intensity={2.5} color="#8B5CF6" />
-        <pointLight position={[0, 8, 2]} intensity={1.8} color="#60A5FA" />
+        <pointLight position={[-10, -5, -5]} intensity={2} color="#D97D58" />
+        <pointLight position={[5, -5, 5]} intensity={2.5} color="#748C5D" />
+        <pointLight position={[0, 8, 2]} intensity={1.8} color="#E9A585" />
 
         <NeuralCore mouse={mouse} />
         <ParticleField count={140} />
@@ -184,7 +184,7 @@ export function Scene3D() {
       <div className="absolute bottom-4 right-4 pointer-events-none">
         <div className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-white/70 dark:bg-stone-900/70 backdrop-blur-md border border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 flex items-center gap-1.5 shadow-sm">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Interactive 3D Neural Core</span>
+          <span>Interactive signal model</span>
         </div>
       </div>
     </div>

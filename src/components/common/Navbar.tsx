@@ -63,7 +63,7 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${isScrolled
-        ? 'bg-warm-50/90 dark:bg-[#0B0F19]/90 backdrop-blur-xl shadow-sm border-b border-stone-200/80 dark:border-stone-800/80 py-3'
+        ? 'bg-warm-50/90 dark:bg-[#151612]/90 backdrop-blur-xl shadow-sm border-b border-stone-200/80 dark:border-stone-800/80 py-3'
         : 'bg-transparent py-5'}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -125,7 +125,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-x-0 top-full border-b border-stone-200 bg-warm-50/98 px-4 py-5 shadow-lg backdrop-blur-xl dark:border-stone-800 dark:bg-[#0B0F19]/98 xl:hidden"
+            className="absolute inset-x-0 top-full border-b border-stone-200 bg-warm-50/98 px-4 py-5 shadow-lg backdrop-blur-xl dark:border-stone-800 dark:bg-[#151612]/98 xl:hidden"
           >
             <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-1">
               {NAV_LINKS.map((link) => {

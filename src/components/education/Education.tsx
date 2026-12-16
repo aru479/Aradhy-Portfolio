@@ -23,7 +23,7 @@ export function Education() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="relative pl-12 sm:pl-16"
           >
-            <span className="absolute left-[11px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-4 border-white bg-cobalt-600 shadow-[0_0_0_5px_rgba(37,99,235,.12)] dark:border-[#0B0F19] sm:left-[19px]" aria-hidden="true" />
+            <span className="absolute left-[11px] top-7 flex h-4 w-4 items-center justify-center rounded-full border-4 border-white bg-cobalt-600 shadow-[0_0_0_5px_rgba(184,78,46,.12)] dark:border-[#151612] sm:left-[19px]" aria-hidden="true" />
             <div className="rounded-3xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-stone-900/5 dark:border-stone-800 dark:bg-stone-900 sm:p-9">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex items-start gap-4">
