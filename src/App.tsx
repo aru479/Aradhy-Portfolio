@@ -6,7 +6,9 @@ import {
   GithubIcon, PythonIcon, HtmlIcon, CssIcon, MysqlIcon, GitIcon, VscodeIcon, AntigravityIcon
 } from './components/common/Icons';
 
-const links = [['About','about'],['Work','missions'],['Toolkit','skills'],['Journey','log']] as const;
+import {Eclipse, Lab} from './Nocturne';
+
+const links = [['About','about'],['Work','missions'],['Lab','lab'],['Toolkit','skills'],['Journey','log']] as const;
 const { github, linkedin, email } = PERSONAL_INFO.socials;
 const asset = import.meta.env.BASE_URL + 'assets/';
 
@@ -63,7 +65,7 @@ const prints = [
     label: 'Energy · Working dashboard', event: 'HackSphere 3.0',
     question: 'When should a microgrid switch to battery power?',
     description: 'An hourly demand forecast helps a simulated microgrid decide when to draw from the grid and when to use storage.',
-    approach: 'I used weather and time data to forecast demand. The dashboard applies switching rules to each hour, flags critical loads and shows how much charge remains in a simulated 800 kWh battery.',
+    approach: 'The Flask dashboard takes weather and time data and forecasts hourly demand, with a local Ridge regression fallback. The dashboard applies switching rules to each hour, flags critical loads and shows how much charge remains in a simulated 800 kWh battery.',
     result: 'The local Ridge regression model had a root mean square error of 8.43 kW on held-out data. A 24-hour simulation shows how the switching decisions affect battery reserves. Physical meters and batteries are outside the simulation.'
   },
   {
@@ -245,8 +247,8 @@ function remember(key: string, value: boolean) {
 export function App() {
   const [reduced, setReduced] = useState(motionQuery.matches);
   const [paused, setPaused] = useState(() => readFlag('flight-paused'));
-  const [intro, setIntro] = useState(() => !location.hash || location.hash === '#opening');
-  const finish = useCallback(() => { window.location.hash = 'top'; }, []);
+  const [intro, setIntro] = useState(() => (!location.hash && !readFlag('entered-nocturne')) || location.hash === '#opening');
+  const finish = useCallback(() => { remember('entered-nocturne',true); window.location.hash = 'top'; }, []);
   const toggle = () => { remember('flight-paused',!paused); setPaused(!paused); };
   useEffect(() => {
     const change = () => setReduced(motionQuery.matches);
@@ -284,11 +286,11 @@ export function App() {
   const still = paused || reduced;
   return <div className={still ? 'site still' : 'site'}>
     <Pointer disabled={still}/>
-    {intro ? <Signature enter={finish} paused={still} toggle={toggle}/> : <>
+    {intro ? <Eclipse enter={finish} paused={still} toggle={toggle}/> : <>
       <a className="skip" href="#main">Skip to content</a>
       <Nav paused={still} toggle={toggle}/>
       <main id="main" tabIndex={-1}>
-        <Hero/><About/><Work/><Toolkit/><Journey/>
+        <Hero/><About/><Work/><Lab/><Toolkit/><Journey/>
       </main>
       <Contact/>
     </>}
