@@ -71,7 +71,7 @@ h1 { font-size:clamp(86px,min(11.4vw,17.8svh),215px); letter-spacing:-.055em; fo
 .portrait { position:relative; aspect-ratio:.776; isolation:isolate }
 .cover-photo { position:absolute; width:min(34vw,49svh,555px); right:6%; top:48%; transform:translateY(-50%); max-height:calc(100% - 52px) }
 .photo-mask { position:absolute; inset:0; overflow:hidden; background:#141314; animation:reveal 1.05s .36s var(--ease) both; isolation:isolate }
-.photo-mask img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:grayscale(1) brightness(.86) contrast(1.12); mix-blend-mode:luminosity; animation:develop 1.75s .3s var(--ease) both }
+.photo-mask img { width:100%; height:100%; object-fit:cover; object-position:50% 30%;  animation:develop 1.75s .3s var(--ease) both }
 .photo-mask::after { content:''; position:absolute; inset:0; background:linear-gradient(90deg,#06060760,transparent 35%,transparent 80%,#ff5a2452),linear-gradient(0deg,#060607aa,transparent 38%); pointer-events:none }
 .cover-photo::before,.cover-photo::after { content:''; position:absolute; background:var(--flame); z-index:-1; animation:reveal 1.2s .55s var(--ease) both }
 .cover-photo::before { top:7%; bottom:14%; width:13%; right:-6% }
@@ -124,7 +124,7 @@ h1 { font-size:clamp(86px,min(11.4vw,17.8svh),215px); letter-spacing:-.055em; fo
 .hero-plate::before,.hero-plate::after { content:''; position:absolute; width:94%; aspect-ratio:1; border:1px solid #ff5a2488; border-radius:50% }
 .hero-plate::after { width:73%; border:1px dashed #ffc15a66 }
 .main-photo { width:65%; aspect-ratio:.88; translate:var(--pan,0) var(--tilt,0); transition:translate .85s var(--ease); z-index:1 }
-.main-photo .photo-mask img { object-position:50% 18%; filter:saturate(.64); mix-blend-mode:normal }
+.main-photo .photo-mask img { object-position:50% 18%;  mix-blend-mode:normal }
 .main-photo .photo-mask::after { opacity:.6 }
 .hero-plate .ribbon { width:158%; rotate:-32deg; top:19% }
 .hero-base { justify-content:space-between; color:var(--muted); border-top:1px solid var(--line); padding:24px 0; margin-block:0 }
