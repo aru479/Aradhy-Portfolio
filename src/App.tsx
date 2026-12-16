@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight, Check, Copy, Menu, X } from 'lucide-react';
 import { FEATURED_PROJECTS, PERSONAL_INFO, VERIFIED_SKILLS } from './data/portfolioData';
-import { Hero, Monogram, Signature, Pointer, Ribbon, MotionSwitch } from './Signature';
+import { Hero, Monogram, Pointer, Ribbon, MotionSwitch } from './Signature';
 import {
   GithubIcon, PythonIcon, HtmlIcon, CssIcon, MysqlIcon, GitIcon, VscodeIcon, AntigravityIcon
 } from './components/common/Icons';
 
-import {Eclipse, Lab} from './Nocturne';
+import {Sun} from './Sun';
+import {Eclipse, Lab} from './Apotheosis';
 
 const links = [['About','about'],['Work','missions'],['Lab','lab'],['Toolkit','skills'],['Journey','log']] as const;
 const { github, linkedin, email } = PERSONAL_INFO.socials;
@@ -29,7 +30,7 @@ function Nav({paused,toggle}:{paused:boolean;toggle:()=>void}) {
   }, []);
   return <header className={'nav' + (compact || open ? ' solid' : '')}
     onKeyDown={e => { if (e.key === 'Escape' && open) { setOpen(false); trigger.current?.focus(); } }}
-    onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+    onBlur={e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
     <div className="wrap nav-inner">
       <a className="brand" href="#opening" aria-label="Revisit opening" title="Revisit opening" onClick={() => setOpen(false)}><Monogram/></a>
       <button ref={trigger} className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)} aria-label={open?'Close menu':'Open menu'}>{open ? <X/> : <Menu/>}</button>
@@ -128,13 +129,16 @@ function Project({ index }: { index: number }) {
 function Work() {
   return <section id="missions" className="wrap section">
     <div className="reveal"><p className="label kicker"><span/>02 / Projects</p>
-      <h2>Selected work<span>.</span></h2></div>
+      <h2>Selected <em>work.</em></h2></div>
     <div className="projects">{prints.map((p,i) => <Project key={p.image} index={i}/>)}</div>
     <div className="archive reveal">
       <h3>More projects</h3>
       {additional.map((item,i) => <details key={item.repo}>
         <summary><span className="micro">P—0{i+3}</span>{item.title}<span className="micro">{item.label}</span><b aria-hidden="true">+</b></summary>
-        <div className="archive-body"><p>{item.description}</p>
+        <div className="archive-body">
+          <svg className="insignia" aria-hidden="true" viewBox="0 0 200 132" fill="none" stroke="currentColor">
+            {Array.from({length:12},(_,j)=> i===0 ? <path key={j} transform={'translate('+j*5+' 0)'} d="M30 25L72 8 114 25Q114 100 72 122Q30 100 30 25Z"/> : i===1 ? <ellipse key={j} cx={36+j*11.5} cy="66" rx="31" ry={25+32*Math.abs(Math.sin(j*.48))}/> : <path key={j} transform={'translate(0 '+j*5+')'} d="M14 8L100 34 186 8V40L100 68 14 40Z"/>)}
+          </svg><p>{item.description}</p>
           <small className="micro">{item.tools}</small>
           <div className="actions">
             <a href={item.live} target="_blank" rel="noreferrer" className="text-link">Live site <ArrowUpRight size={17}/></a>
@@ -151,8 +155,8 @@ function About() {
     <div className="wrap section bio">
       <div className="bio-title reveal">
         <p className="label kicker"><span/>01 / About me</p>
-        <h2>Behind the<br/><em>work.</em></h2>
-        <div className="sketch" aria-hidden="true"><Ribbon/></div>
+        <h2>After the<br/><em>prediction.</em></h2>
+        <div className="field-photo"><img loading="lazy" src={asset+"aradhy-portrait.webp"} alt="Aradhy Singhal"/><Ribbon/><span className="micro">Sonipat / IN</span></div>
       </div>
       <div className="bio-copy reveal">
         <p>I’m a computer science student at Newton School of Technology, Rishihood University, in Sonipat. My focus is AI and machine learning.</p>
@@ -171,7 +175,7 @@ function Toolkit() {
   const [selected, setSelected] = useState('all');
   return <section className="wrap section toolkit" id="skills">
     <div className="reveal">
-      <p className="label kicker"><span/>03 / Skills</p><h2>My toolkit<span>.</span></h2>
+      <p className="label kicker"><span/>04 / Skills</p><h2>Tool<em>kit.</em></h2>
       <div className="filters" role="group" aria-label="Filter skills">
         {Object.entries(categories).map(([id,name]) => <button key={id} aria-pressed={selected === id} onClick={() => setSelected(id)}>{name}</button>)}
       </div>
@@ -195,9 +199,9 @@ const notes = [
 
 function Journey() {
   return <section id="log" className="wrap section journey">
-    <div className="reveal"><p className="label kicker"><span/>04 / Experience</p><h2>My journey<span>.</span></h2></div>
-    <ol>{notes.map(([type,title,body]) => <li key={title} className="reveal">
-      <span className="label">{type}</span><h3>{title}</h3><p>{body}</p>
+    <div className="reveal"><p className="label kicker"><span/>05 / Field notes</p><h2>The <em>journey.</em></h2></div>
+    <ol>{notes.map(([type,title,body],i) => <li key={title} className="reveal">
+      <span className="label">0{i+1}　 /　 {type}</span><h3>{title}</h3><p>{body}</p>
     </li>)}</ol>
   </section>;
 }
@@ -215,7 +219,7 @@ function Contact() {
   return <footer id="contact">
     <div className="wrap">
       <div className="mail reveal">
-        <div><p className="label kicker"><span/>05 / Contact</p>
+        <div><p className="label kicker"><span/>06 / Contact</p>
           <h2>Let’s build<br/><em>together.</em></h2>
           <p>Have an internship, a hackathon team or an idea in mind? I’d love to hear about it.</p>
           <div className="address">
@@ -224,7 +228,7 @@ function Contact() {
             <span role="status">{message}</span>
           </div>
         </div>
-        <Ribbon/>
+        <Sun/><Monogram/>
       </div>
       <div className="footer-bar">
         <small>© {new Date().getFullYear()} Aradhy Singhal</small>
@@ -247,8 +251,8 @@ function remember(key: string, value: boolean) {
 export function App() {
   const [reduced, setReduced] = useState(motionQuery.matches);
   const [paused, setPaused] = useState(() => readFlag('flight-paused'));
-  const [intro, setIntro] = useState(() => (!location.hash && !readFlag('entered-nocturne')) || location.hash === '#opening');
-  const finish = useCallback(() => { remember('entered-nocturne',true); window.location.hash = 'top'; }, []);
+  const [intro, setIntro] = useState(() => (!location.hash && !readFlag('entered-apotheosis')) || location.hash === '#opening');
+  const finish = useCallback(() => { remember('entered-apotheosis',true); window.location.hash = 'top'; }, []);
   const toggle = () => { remember('flight-paused',!paused); setPaused(!paused); };
   useEffect(() => {
     const change = () => setReduced(motionQuery.matches);
