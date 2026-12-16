@@ -1,39 +1,9 @@
-import {useState, useEffect, type CSSProperties} from 'react';
-import {ArrowRight} from 'lucide-react';
-import {Monogram,MotionSwitch} from './Signature';
-
-import {SearchButton} from './Commands';
-import {Sun} from './Sun';
-
-export function Eclipse({enter,paused,toggle}:{enter:()=>void;paused:boolean;toggle:()=>void}){
-  const [launch,setLaunch]=useState(false);
-  useEffect(()=>{
-    if(!launch)return;
-    const timer=setTimeout(enter,paused?0:740);
-    return ()=>clearTimeout(timer);
-  },[launch,enter,paused]);
-  return <main aria-label="Portfolio opening" className={'ignition architecture'+(launch?' launch':'')}>
-    <header><span><Monogram/> <span className="micro">Aradhy Singhal　 /　 Portfolio</span></span>
-       <div><SearchButton/><MotionSwitch paused={paused} toggle={toggle}/><button onClick={enter}>Skip intro ↗</button></div>
-    </header>
-    <div className="horizon" aria-hidden="true"><Sun/><i/><i/><i/></div>
-    <div className="title"><p className="micro">The moment before ignition　 /　 2026</p>
-     <h1 aria-label="Divine">{[...'DIVINE'].map((l,i)=><span aria-hidden="true" style={{'--i':i} as CSSProperties} key={i}>{l}</span>)}</h1>
-     <p className="subtitle">The art of <em>becoming.</em></p>
-    </div>
-    <div className="threshold">
-     <figure><img src={import.meta.env.BASE_URL+'assets/aradhy-portrait.webp'} alt="Aradhy Singhal"/><figcaption>Aradhy Singhal<small className="micro">AI / ML　·　Sonipat, IN</small></figcaption></figure>
-     <button className="enter magnet" onClick={()=>setLaunch(true)}>Enter experience <span><ArrowRight/></span></button>
-    </div>
-    <div className="curtain" aria-hidden="true"/>
-  </main>
-}
-
+import {useState,type CSSProperties} from 'react';
 export function Lab(){
   const [hour,time]=useState(17),[load,demand]=useState(145);
   const peak=hour>=18&&hour<=22, battery=load>160||peak;
   return <section className="lab" id="lab"><div className="wrap section reveal">
-    <p className="kicker micro"><span/>03 / Lab　·　MicroGrid Command</p>
+    <p className="kicker micro"><span/>Forge　·　MicroGrid Command</p>
     <h2>Dispatch <em>lab</em></h2>
     <div className="experiment">
       <div className="controls"><p>Adjust the sample inputs to see which power source the simulation selects.</p>
@@ -41,7 +11,7 @@ export function Lab(){
           <span className="micro">Sample demand</span><output>{load} <small>kW</small></output>
           <span className="micro">{String(hour).padStart(2,'0')}:00　 /　 {battery?'Battery':'Grid'}</span>
         </div>
-        <label>Hour <strong key={hour}>{String(hour).padStart(2,'0')}:00</strong><input type="range" min="0" max="23" value={hour} aria-valuetext={hour+':00'} onChange={e=>time(+e.target.value)}/></label>
+        <button className="lever" aria-pressed={peak} onClick={()=>time(peak?12:19)}>{peak?'Switch to noon':'Switch to evening'}</button><label>Hour <strong key={hour}>{String(hour).padStart(2,'0')}:00</strong><input type="range" min="0" max="23" value={hour} aria-valuetext={hour+':00'} onChange={e=>time(+e.target.value)}/></label>
         <label>Demand <strong key={load}>{load} kW</strong><input type="range" min="0" max="250" value={load} aria-valuetext={load+' kW'} onChange={e=>demand(+e.target.value)}/></label>
       </div>
       <div className={'dispatch'+(battery?' battery':'')} aria-live="polite">
