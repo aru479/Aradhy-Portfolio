@@ -1,0 +1,66 @@
+/* FIELDNOTES — midnight / obsidian theme override */
+:root{--paper:#0a0e17;--ink:#edf1fa;--muted:#99a5bd;--line:#202b40;--acid:#c7ee68;--blue:#7896ff}
+html,body{background:#0a0e17;color:#edf1fa}
+.folio-shell{background:#0a0e17;color:#edf1fa}
+.folio-nav{background:rgba(10,14,23,.9);border-bottom-color:#202b40}
+.folio-mark{color:#edf1fa}.folio-mark span{background:#c7ee68;color:#111827}
+.folio-mark i{color:#66738d}
+.folio-nav nav a,.folio-nav-cta{color:#aab6cf}.folio-nav nav a:hover,.folio-nav-cta:hover{color:#9bb0ff}
+.folio-nav-cta{border-color:#36445e;color:#edf1fa}
+.folio-hero{background:#0a0e17}
+.folio-hero-grid{background-image:linear-gradient(rgba(170,190,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(170,190,235,.055) 1px,transparent 1px)}
+.folio-hero-meta,.folio-hero-foot{color:#8492ae}
+.live-dot{background:#c7ee68;box-shadow:0 0 0 4px rgba(199,238,104,.12)}
+.folio-overline,.folio-eyebrow{color:#9aa8c2}
+.folio-hero h1{color:#edf1fa}
+.folio-hero h1 em,.folio-section h2 em,.folio-contact h2 em{color:#91a8ff}
+.folio-hero h1 span{color:#75829b}
+.folio-hero-bottom p{color:#aab5ca}.folio-hero-bottom strong{color:#f2f5fb}
+.folio-round-link{background:#c7ee68;color:#101723}
+.art-coordinate,.art-vertical,.art-index{color:#8d9bb7}
+.art-orbit{border-color:rgba(120,150,255,.38)}
+.art-core{background:#c7ee68;border-color:#8ca13f;color:#101723;box-shadow:15px 15px 0 rgba(0,0,0,.25)}
+.axis-x,.axis-y{background:#43536e}
+.folio-hero-foot{border-top-color:#202b40}
+.folio-ticker{background:#111a2b;color:#dce5ff}.folio-ticker b{color:#c7ee68}
+.folio-section{color:#edf1fa}
+.folio-eyebrow span,.folio-eyebrow i{color:#91a8ff;background:#91a8ff}
+.side-note{color:#71809b}
+.folio-intro-copy p,.folio-work-heading>p,.toolkit-heading>p,.contact-bottom p{color:#aab5ca}
+.folio-text-link{color:#9bb0ff;border-bottom-color:#435b9b}
+.folio-principles{border-top-color:#202b40}
+.folio-principles>div{border-right-color:#202b40}
+.folio-principles span{color:#91a8ff}.folio-principles strong{color:#e7ecf8}.folio-principles p{color:#8e9ab1}
+.folio-work,.folio-journey{background:#0f1726;border-color:#202b40}
+.folio-work-heading h2,.toolkit-heading h2,.journey-heading h2{color:#edf1fa}
+.folio-project{background:#111a2a;border-color:#283650}
+.folio-project-visual{background:#17243a}
+.folio-project:nth-child(2) .folio-project-visual{background:#172235}
+.project-visual-top{color:#a0aec6}
+.folio-project-visual img{mix-blend-mode:normal}
+.project-visual-caption{color:#8594b1}
+.project-visual-fallback{color:rgba(120,150,255,.28)}
+.project-meta{color:#8795ae}.project-meta i{background:#c7ee68}.project-meta .status-prototype i{background:#e3aa61}
+.folio-project-info h3{color:#f0f3fa}
+.project-tagline{color:#94aaff}.project-summary{color:#a8b4ca}
+.project-metrics{border-color:#283650}.project-metrics span{color:#8c9ab3}
+.project-tech span{border-color:#35435c;color:#aab8d3}
+.project-actions button,.project-actions a{color:#e5ebfa}
+.toolkit-grid{border-top-color:#202b40}
+.toolkit-item{border-color:#202b40}.toolkit-item strong{color:#e7ecf8}.toolkit-item small{color:#8290aa}
+.toolkit-item svg{color:#8190ac}.toolkit-item:hover{background:#121d30}
+.toolkit-foot{color:#7887a2}
+.journey-education{border-bottom-color:#2a3851}
+.journey-label{color:#9bb0ff}
+.journey-education h3,.journey-education strong,.journey-event h3{color:#edf1fa}
+.journey-education p,.journey-event p{color:#aab6cb}
+.journey-location{color:#8e9cb5}
+.journey-event{border-bottom-color:#2a3851}.event-number{color:#9bb0ff}.event-project{color:#c0df70}.journey-event>svg{color:#8796b2}
+.folio-contact{background:#06090f;color:#f2f5fb}
+.contact-top .folio-eyebrow{color:#a9b7d2}.contact-top>span{color:#8391aa}
+.contact-bottom{border-top-color:#28344a}.contact-bottom p{color:#aab6ca}
+.contact-email{color:#c7ee68;border-bottom-color:#789448}
+.folio-footer{background:#04070c;color:#96a4bd}
+.footer-signature{color:#edf2ff}.footer-socials a{color:#9aa8c0}.folio-footer>span{color:#687792}
+.folio-hero-art{filter:drop-shadow(0 25px 55px rgba(0,0,0,.25))}
+@media(max-width:620px){.folio-nav{background:rgba(10,14,23,.94)}}

@@ -1,6 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import './folio.css';
 import './folio-lab.css';
+import './folio-dark.css';
 import './intro.css';
 import PortfolioIntro from './components/PortfolioIntro';
 import { motion } from 'framer-motion';
