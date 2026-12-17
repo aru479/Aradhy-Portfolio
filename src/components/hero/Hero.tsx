@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
 const portrait = `${import.meta.env.BASE_URL}assets/aradhy-portrait.webp`;
@@ -30,8 +31,8 @@ export function Hero() {
               <a href="#contact" className="editorial-secondary">Start a conversation <ArrowDownRight size={16} /></a>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-stone-500 dark:text-stone-400">
-              <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-700 dark:hover:text-cobalt-300"><Github size={15} /> GitHub <ArrowUpRight size={12} /></a>
-              <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-700 dark:hover:text-cobalt-300"><Linkedin size={15} /> LinkedIn <ArrowUpRight size={12} /></a>
+              <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-700 dark:hover:text-cobalt-300"><GithubIcon className="h-[15px] w-[15px]" /> GitHub <ArrowUpRight size={12} /></a>
+              <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-cobalt-700 dark:hover:text-cobalt-300"><LinkedinIcon className="h-[15px] w-[15px]" /> LinkedIn <ArrowUpRight size={12} /></a>
               <span className="h-1 w-1 rounded-full bg-stone-300 dark:bg-stone-700" />
               <span className="inline-flex items-center gap-2"><Sparkles size={14} className="text-cobalt-600" /> Always learning by building</span>
             </div>
