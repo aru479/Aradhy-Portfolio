@@ -99,21 +99,31 @@ export default function PortfolioIntro({ onComplete }: IntroProps) {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(media.matches);
     const start = performance.now();
-    const duration = media.matches ? 850 : 3300;
+    const duration = media.matches ? 650 : 2850;
     let frame = 0;
+    let finishTimer = 0;
+    const finish = () => {
+      if (done.current) return;
+      done.current = true;
+      setProgress(100);
+      setLeaving(true);
+      finishTimer = window.setTimeout(onComplete, 820);
+    };
     const tick = (now: number) => {
       const raw = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - raw, 3);
       setProgress(Math.round(eased * 100));
       if (raw < 1) frame = requestAnimationFrame(tick);
-      else if (!done.current) {
-        done.current = true;
-        window.setTimeout(() => setLeaving(true), 260);
-        window.setTimeout(onComplete, 1120);
-      }
+      else finish();
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    // A broken or stalled WebGL context must never block the portfolio.
+    const failsafe = window.setTimeout(finish, 5200);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(failsafe);
+      window.clearTimeout(finishTimer);
+    };
   }, [onComplete]);
 
   const enter = () => {
