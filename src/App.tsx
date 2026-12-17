@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './folio.css';
+import './folio-lab.css';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, Sparkles, MapPin, GraduationCap, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './components/common/Icons';
@@ -15,14 +16,18 @@ function Eyebrow({ children, number }: { children: React.ReactNode; number: stri
 
 function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [demoHour, setDemoHour] = useState(19);
+  const [demoDemand, setDemoDemand] = useState(172);
   const projects = FEATURED_PROJECTS;
+  const storageMode = demoDemand > 160 || (demoHour >= 18 && demoHour <= 22);
+  const overload = demoDemand >= 200;
 
   return (
     <div className="folio-shell">
       <header className="folio-nav">
         <a className="folio-mark" href="#top" aria-label="Aradhy home"><span>AS</span><i> / </i><small>PORTFOLIO</small></a>
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
+          <a href="#work">Work</a><a href="#lab">Lab</a><a href="#approach">Approach</a><a href="#toolkit">Toolkit</a><a href="#journey">Journey</a>
         </nav>
         <a className="folio-nav-cta" href="#contact">Let's talk <ArrowUpRight size={14}/></a>
       </header>
@@ -89,14 +94,39 @@ function App() {
           </div>
         </section>
 
+        <section id="lab" className="folio-lab">
+          <div className="lab-inner">
+            <div className="lab-heading">
+              <Eyebrow number="03">INTERACTIVE EXPERIMENT</Eyebrow>
+              <h2>Give the grid<br/><em>a decision.</em></h2>
+              <p>A small, explorable slice of MicroGrid Command. Change the hour and demand to see how its current dispatch rules respond. This is a demonstration of the software logic, not a live power system.</p>
+              <div className="lab-note"><span>MODEL NOTE</span><p>Storage mode is selected above 160 kW or during the 18:00–22:00 evening window. A separate alert is raised at 200 kW.</p></div>
+            </div>
+            <div className="lab-console">
+              <div className="lab-console-top"><span><i/> MICROGRID COMMAND / SIMULATION</span><span>LOCAL DEMO · 01</span></div>
+              <div className="lab-controls">
+                <label className="lab-control"><span>TIME OF DAY <strong>{String(demoHour).padStart(2,'0')}:00</strong></span><input type="range" min="0" max="23" value={demoHour} onChange={e => setDemoHour(Number(e.target.value))}/><small><span>00:00</span><span>23:00</span></small></label>
+                <label className="lab-control"><span>DEMAND LOAD <strong>{demoDemand} kW</strong></span><input type="range" min="0" max="250" step="1" value={demoDemand} onChange={e => setDemoDemand(Number(e.target.value))}/><small><span>0 kW</span><span>250 kW</span></small></label>
+              </div>
+              <div className="lab-result" aria-live="polite">
+                <div className="lab-result-symbol"><span>{storageMode ? '↗' : '↘'}</span></div>
+                <div className="lab-result-copy"><span className="lab-result-label">RECOMMENDED SOURCE</span><h3>{storageMode ? 'Renewable storage' : 'Main grid'}</h3><p>{storageMode ? 'Route demand to the battery storage simulation.' : 'Keep the main grid as the selected source.'}</p></div>
+                <div className="lab-result-status"><span className={overload ? 'alert-on' : 'alert-off'}><i/>{overload ? 'CRITICAL LOAD ALERT' : 'LOAD WITHIN ALERT LIMIT'}</span><strong>{demoDemand} <small>kW</small></strong></div>
+              </div>
+              <div className="lab-meter"><span style={{width: `${(demoDemand / 250) * 100}%`}}/></div>
+              <div className="lab-console-foot"><span>DISPATCH THRESHOLD / 160 kW</span><span>ALERT THRESHOLD / 200 kW</span></div>
+            </div>
+          </div>
+        </section>
+
         <section id="toolkit" className="folio-section folio-toolkit">
-          <div className="toolkit-heading"><Eyebrow number="03">CURRENT TOOLKIT</Eyebrow><h2>Tools in the<br/><em>workshop.</em></h2><p>Technologies I've worked with in coursework, experiments and projects. No inflated skill bars — just an honest snapshot of what I'm using and learning.</p></div>
+          <div className="toolkit-heading"><Eyebrow number="04">CURRENT TOOLKIT</Eyebrow><h2>Tools in the<br/><em>workshop.</em></h2><p>Technologies I've worked with in coursework, experiments and projects. No inflated skill bars — just an honest snapshot of what I'm using and learning.</p></div>
           <div className="toolkit-grid">{VERIFIED_SKILLS.map((skill, i) => <div className="toolkit-item" key={skill.id}><span>0{i + 1}</span><strong>{skill.name}</strong><small>{skill.categoryLabel}</small><ArrowUpRight size={15}/></div>)}</div>
           <div className="toolkit-foot"><span>ALWAYS IN PROGRESS</span><span>FOUNDATIONS FIRST. CURIOSITY ALWAYS.</span></div>
         </section>
 
         <section id="journey" className="folio-section folio-journey">
-          <div className="journey-heading"><Eyebrow number="04">THE JOURNEY</Eyebrow><h2>Learning by<br/><em>showing up.</em></h2></div>
+          <div className="journey-heading"><Eyebrow number="05">THE JOURNEY</Eyebrow><h2>Learning by<br/><em>showing up.</em></h2></div>
           <div className="journey-content">
             <div className="journey-education"><span className="journey-label"><GraduationCap size={15}/> EDUCATION / 2026—2030</span><h3>{EDUCATION_DATA.degree}</h3><p>{EDUCATION_DATA.field}</p><strong>{EDUCATION_DATA.institution}</strong><span className="journey-location"><MapPin size={13}/>{EDUCATION_DATA.location}</span></div>
             <div className="journey-events"><span className="journey-label"><Sparkles size={15}/> HACKATHONS & BUILDS</span>{HACKATHONS_DATA.map((event, i) => <div className="journey-event" key={event.id}><span className="event-number">0{i + 1}</span><div><h3>{event.name}</h3><p>{event.summary}</p><span className="event-project">PROJECT / {event.projectBuilt}</span></div><ArrowUpRight size={16}/></div>)}</div>
@@ -104,7 +134,7 @@ function App() {
         </section>
 
         <section id="contact" className="folio-contact">
-          <div className="contact-top"><Eyebrow number="05">OPEN CHANNEL</Eyebrow><span>GOOD WORK STARTS WITH A CONVERSATION.</span></div>
+          <div className="contact-top"><Eyebrow number="06">OPEN CHANNEL</Eyebrow><span>GOOD WORK STARTS WITH A CONVERSATION.</span></div>
           <h2>Have a problem<br/>worth <em>solving?</em></h2>
           <div className="contact-bottom"><p>I'm always up for thoughtful conversations, learning opportunities and building useful things with curious people.</p><a href={`mailto:${PERSONAL_INFO.socials.email}`} className="contact-email">Say hello <ArrowUpRight size={18}/></a></div>
         </section>
