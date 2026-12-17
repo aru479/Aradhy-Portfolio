@@ -63,15 +63,15 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${isScrolled
-        ? 'bg-warm-50/90 dark:bg-[#0B0F19]/90 backdrop-blur-xl shadow-sm border-b border-stone-200/80 dark:border-stone-800/80 py-3'
+        ? 'bg-[#F7F8FA]/90 dark:bg-[#0C1018]/90 backdrop-blur-xl shadow-sm border-b border-slate-200/80 dark:border-slate-800/80 py-3'
         : 'bg-transparent py-5'}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           <a href="#hero" onClick={closeMenu} className="group flex items-center gap-2.5 text-stone-900 dark:text-white">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cobalt-600 to-violetAccent-600 font-mono text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">AS</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#315BDC] to-[#5278E8] font-mono text-sm font-bold text-white shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">AS</span>
             <span className="flex flex-col">
-              <span className="font-extrabold tracking-tight group-hover:text-cobalt-600 dark:group-hover:text-cobalt-400">{PERSONAL_INFO.name}</span>
+              <span className="font-extrabold tracking-tight group-hover:text-[#315BDC] dark:group-hover:text-cobalt-400">{PERSONAL_INFO.name}</span>
               <span className="text-[10px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">CSE · AI/ML</span>
             </span>
           </a>
@@ -85,7 +85,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={active ? 'location' : undefined}
                   className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 ${active
-                    ? 'bg-cobalt-600 text-white shadow-sm'
+                    ? 'bg-[#315BDC] text-white shadow-sm'
                     : 'text-stone-600 hover:bg-stone-100 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white'}`}
                 >
                   {link.name}
@@ -96,9 +96,9 @@ export function Navbar() {
 
           <div className="hidden xl:flex items-center gap-2">
             <a href={PERSONAL_INFO.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="rounded-full p-2 text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white"><GithubIcon className="h-4 w-4" /></a>
-            <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-full p-2 text-stone-600 transition-colors hover:bg-stone-100 hover:text-cobalt-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-cobalt-300"><LinkedinIcon className="h-4 w-4" /></a>
+            <a href={PERSONAL_INFO.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="rounded-full p-2 text-stone-600 transition-colors hover:bg-stone-100 hover:text-[#315BDC] dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-cobalt-300"><LinkedinIcon className="h-4 w-4" /></a>
             <ThemeToggle />
-            <a href="#contact" className="ml-1 inline-flex items-center gap-2 rounded-full bg-cobalt-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-cobalt-700"><Send className="h-3.5 w-3.5" /> Let’s Connect</a>
+            <a href="#contact" className="ml-1 inline-flex items-center gap-2 rounded-full bg-[#315BDC] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#2449BE]"><Send className="h-3.5 w-3.5" /> Let’s Connect</a>
           </div>
 
           <div className="flex items-center gap-2 xl:hidden">
@@ -125,7 +125,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute inset-x-0 top-full border-b border-stone-200 bg-warm-50/98 px-4 py-5 shadow-lg backdrop-blur-xl dark:border-stone-800 dark:bg-[#0B0F19]/98 xl:hidden"
+            className="absolute inset-x-0 top-full border-b border-stone-200 bg-warm-50/98 px-4 py-5 shadow-lg backdrop-blur-xl dark:border-stone-800 dark:bg-[#0C1018]/98 xl:hidden"
           >
             <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-1">
               {NAV_LINKS.map((link) => {
