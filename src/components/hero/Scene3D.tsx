@@ -1,194 +1,103 @@
-import React, { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, MeshDistortMaterial } from '@react-three/drei';
+import React, { useMemo, useRef } from 'react';
+import { Canvas, ThreeEvent, useFrame } from '@react-three/fiber';
+import { Float, Stars } from '@react-three/drei';
 import * as THREE from 'three';
 
-// Interactive Geometric Neural Core
-function NeuralCore({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
-  const meshRef = useRef<THREE.Mesh>(null!);
-  const wireframeRef = useRef<THREE.Mesh>(null!);
-  const outerRingRef = useRef<THREE.Group>(null!);
+const blockColors = ['#6FAE77', '#78B87F', '#4E9468', '#A2C989', '#C4A77B'];
 
-  useFrame((state, delta) => {
-    if (meshRef.current) {
-      meshRef.current.rotation.x += delta * 0.3;
-      meshRef.current.rotation.y += delta * 0.4;
-      // Gentle mouse tracking
-      meshRef.current.position.x = THREE.MathUtils.lerp(meshRef.current.position.x, mouse.current.x * 0.5, 0.05);
-      meshRef.current.position.y = THREE.MathUtils.lerp(meshRef.current.position.y, mouse.current.y * 0.5, 0.05);
+function Block({ position, color, size = 1 }: { position: [number, number, number]; color: string; size?: number }) {
+  return <mesh position={position} castShadow receiveShadow><boxGeometry args={[size, size, size]} /><meshStandardMaterial color={color} roughness={0.9} /></mesh>;
+}
+
+function Tree({ position }: { position: [number, number, number] }) {
+  return <group position={position}>
+    <Block position={[0, .45, 0]} color="#79543B" size={.4} />
+    <Block position={[0, 1.1, 0]} color="#37865E" size={1.25} />
+    <Block position={[-.3, 1.45, .1]} color="#4A9B6E" size={.75} />
+    <Block position={[.28, 1.48, -.08]} color="#2F7955" size={.7} />
+  </group>;
+}
+
+function BlockWorld({ active, onSelect }: { active: string | null; onSelect: (id: string) => void }) {
+  const island = useRef<THREE.Group>(null!);
+  const avatar = useRef<THREE.Group>(null!);
+  const tiles = useMemo(() => Array.from({ length: 45 }, (_, i) => {
+    const x = (i % 9) - 4;
+    const z = Math.floor(i / 9) - 2;
+    return { x, z, color: blockColors[(i * 7 + 3) % blockColors.length] };
+  }), []);
+
+  useFrame((state) => {
+    if (island.current) {
+      island.current.rotation.y = Math.sin(state.clock.elapsedTime * .12) * .035;
+      island.current.position.y = Math.sin(state.clock.elapsedTime * .5) * .06;
     }
-    if (wireframeRef.current) {
-      wireframeRef.current.rotation.x -= delta * 0.2;
-      wireframeRef.current.rotation.y += delta * 0.25;
-    }
-    if (outerRingRef.current) {
-      outerRingRef.current.rotation.z += delta * 0.15;
-      outerRingRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.2;
+    if (avatar.current) {
+      avatar.current.position.y = .15 + Math.sin(state.clock.elapsedTime * 2.1) * .045;
+      avatar.current.rotation.y = Math.sin(state.clock.elapsedTime * .6) * .12;
     }
   });
 
-  return (
-    <group>
-      {/* Outer floating orbital ring */}
-      <group ref={outerRingRef}>
-        <mesh rotation={[Math.PI / 3, 0, 0]}>
-          <torusGeometry args={[2.5, 0.02, 16, 100]} />
-          <meshStandardMaterial
-            color="#3B82F6"
-            emissive="#1D4ED8"
-            emissiveIntensity={0.6}
-            roughness={0.2}
-            metalness={0.8}
-            transparent
-            opacity={0.7}
-          />
-        </mesh>
-        <mesh rotation={[-Math.PI / 4, Math.PI / 6, 0]}>
-          <torusGeometry args={[2.9, 0.015, 16, 100]} />
-          <meshStandardMaterial
-            color="#8B5CF6"
-            emissive="#6D28D9"
-            emissiveIntensity={0.5}
-            roughness={0.3}
-            metalness={0.7}
-            transparent
-            opacity={0.5}
-          />
-        </mesh>
+  const choose = (id: string) => (event: ThreeEvent<MouseEvent>) => { event.stopPropagation(); onSelect(id); };
+
+  return <>
+    <color attach="background" args={['#A8C9E8']} />
+    <fog attach="fog" args={['#B9D4ED', 12, 27]} />
+    <ambientLight intensity={1.35} />
+    <hemisphereLight args={['#DDEEFF', '#667F67', .85]} />
+    <directionalLight position={[7, 12, 8]} intensity={2.2} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
+    <Stars radius={32} depth={20} count={280} factor={2} saturation={0} fade speed={.2} />
+    <Float speed={.6} rotationIntensity={.025} floatIntensity={.1}>
+      <group ref={island}>
+        <Block position={[0, -.35, 0]} size={9.2} color="#6FAD73" />
+        <Block position={[0, -1.05, 0]} size={8.7} color="#987052" />
+        <Block position={[0, -1.65, 0]} size={7.6} color="#6F513B" />
+        {tiles.map((tile, i) => <Block key={i} position={[tile.x, .12, tile.z]} size={1.01} color={tile.color} />)}
+        {[-3.35, 3.35].map((x) => [-3.1, 3.1].map((z) => <Tree key={x + ':' + z} position={[x, .1, z]} />))}
+        <group position={[-3.05, .25, -.2]} onClick={choose('microgrid')} onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; }} onPointerOut={() => { document.body.style.cursor = ''; }}>
+          <Block position={[0, .35, 0]} color="#314C70" size={1.28} />
+          <Block position={[0, 1.08, 0]} color="#78B9F2" size={.78} />
+          <Block position={[0, 1.62, 0]} color="#3D6798" size={.36} />
+          <Block position={[-.55, .8, 0]} color="#B5E1FF" size={.22} />
+          <Block position={[.55, .8, 0]} color="#B5E1FF" size={.22} />
+        </group>
+        <group position={[3.05, .25, -.2]} onClick={choose('roamnet')} onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; }} onPointerOut={() => { document.body.style.cursor = ''; }}>
+          <Block position={[0, .38, 0]} color="#8B6445" size={1.3} />
+          <Block position={[0, 1.1, 0]} color="#E6A45F" size={.85} />
+          <Block position={[0, 1.67, 0]} color="#B87843" size={.36} />
+          <Block position={[-.55, .82, 0]} color="#FFE0A6" size={.22} />
+          <Block position={[.55, .82, 0]} color="#FFE0A6" size={.22} />
+        </group>
+        <group position={[0, .2, -3.25]} onClick={choose('lab')} onPointerOver={(e) => { e.stopPropagation(); document.body.style.cursor = 'pointer'; }} onPointerOut={() => { document.body.style.cursor = ''; }}>
+          <Block position={[0, .42, 0]} color="#615689" size={1.3} />
+          <Block position={[0, 1.14, 0]} color="#B49CEB" size={.82} />
+          <Block position={[0, 1.68, 0]} color="#7B69B4" size={.35} />
+        </group>
+        <Tree position={[-3.25, .1, 2.6]} /><Tree position={[3.25, .1, 2.6]} />
+        {[-2.3, 2.3].map((x) => <group key={x} position={[x, .2, 1.4]}><Block position={[0, .45, 0]} color="#6D6251" size={.15} /><Block position={[0, .85, 0]} color="#FFDB88" size={.28} /></group>)}
+        {Array.from({ length: 5 }, (_, i) => <Block key={i} position={[-2 + i, -2.15, 0]} size={1.1} color="#76543E" />)}
       </group>
-
-      {/* Main Icosahedron Core */}
-      <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
-        <mesh ref={meshRef} scale={1.4}>
-          <icosahedronGeometry args={[1, 1]} />
-          <MeshDistortMaterial
-            color="#2563EB"
-            emissive="#1E3A8A"
-            emissiveIntensity={0.3}
-            roughness={0.2}
-            metalness={0.9}
-            distort={0.25}
-            speed={2}
-          />
-        </mesh>
-
-        {/* Outer subtle wireframe overlay */}
-        <mesh ref={wireframeRef} scale={1.75}>
-          <icosahedronGeometry args={[1, 2]} />
-          <meshStandardMaterial
-            color="#93C5FD"
-            wireframe
-            transparent
-            opacity={0.35}
-            roughness={0.1}
-          />
-        </mesh>
-      </Float>
+    </Float>
+    <group ref={avatar} position={[0, .15, 1.55]}>
+      <Block position={[0, .42, 0]} color="#263B5A" size={.38} />
+      <Block position={[0, .82, 0]} color="#D6A47E" size={.3} />
+      <Block position={[0, 1.07, 0]} color="#263246" size={.3} />
+      <Block position={[-.11, .08, 0]} color="#4F6EA1" size={.17} />
+      <Block position={[.11, .08, 0]} color="#4F6EA1" size={.17} />
     </group>
-  );
+    {active && <mesh position={[active === 'microgrid' ? -3.05 : active === 'roamnet' ? 3.05 : 0, 2.5, active === 'lab' ? -3.25 : -.2]}>
+      <ringGeometry args={[.34, .42, 4]} /><meshBasicMaterial color="#FFFFFF" transparent opacity={.85} />
+    </mesh>}
+  </>;
 }
 
-// Particle Constellation Cloud
-function ParticleField({ count = 180 }: { count?: number }) {
-  const pointsRef = useRef<THREE.Points>(null!);
-
-  const [positions, colors] = useMemo(() => {
-    const pos = new Float32Array(count * 3);
-    const col = new Float32Array(count * 3);
-
-    const color1 = new THREE.Color('#3B82F6');
-    const color2 = new THREE.Color('#8B5CF6');
-    const color3 = new THREE.Color('#60A5FA');
-
-    for (let i = 0; i < count; i++) {
-      // Sphere distribution
-      const r = 3.5 + Math.random() * 4.5;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-
-      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      pos[i * 3 + 2] = r * Math.cos(phi);
-
-      const mixed = Math.random() > 0.5 ? (Math.random() > 0.5 ? color1 : color2) : color3;
-      col[i * 3] = mixed.r;
-      col[i * 3 + 1] = mixed.g;
-      col[i * 3 + 2] = mixed.b;
-    }
-    return [pos, col];
-  }, [count]);
-
-  useFrame((_, delta) => {
-    if (pointsRef.current) {
-      pointsRef.current.rotation.y += delta * 0.05;
-      pointsRef.current.rotation.x += delta * 0.02;
-    }
-  });
-
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
-        <bufferAttribute
-          attach="attributes-color"
-          args={[colors, 3]}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.06}
-        vertexColors
-        transparent
-        opacity={0.7}
-        blending={THREE.AdditiveBlending}
-        sizeAttenuation
-      />
-    </points>
-  );
-}
-
-export function Scene3D() {
-  const mouse = useRef({ x: 0, y: 0 });
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-    mouse.current = { x, y };
-  };
-
-  return (
-    <div 
-      onPointerMove={handlePointerMove}
-      className="w-full h-full min-h-[380px] lg:min-h-[500px] relative cursor-grab active:cursor-grabbing"
-      aria-label="Interactive 3D Neural Geometric Core"
-    >
-      <Canvas
-        camera={{ position: [0, 0, 7], fov: 45 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: false, alpha: true, powerPreference: 'low-power' }}
-      >
-        <ambientLight intensity={0.8} />
-        <directionalLight position={[10, 10, 5]} intensity={1.5} color="#FFFFFF" />
-        <pointLight position={[-10, -5, -5]} intensity={2} color="#3B82F6" />
-        <pointLight position={[5, -5, 5]} intensity={2.5} color="#8B5CF6" />
-        <pointLight position={[0, 8, 2]} intensity={1.8} color="#60A5FA" />
-
-        <NeuralCore mouse={mouse} />
-        <ParticleField count={140} />
-      </Canvas>
-
-      {/* Floating 3D Badge / Hint */}
-      <div className="absolute bottom-4 right-4 pointer-events-none">
-        <div className="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-white/70 dark:bg-stone-900/70 backdrop-blur-md border border-stone-200 dark:border-stone-800 text-stone-500 dark:text-stone-400 flex items-center gap-1.5 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Interactive 3D Neural Core</span>
-        </div>
-      </div>
-    </div>
-  );
+export function Scene3D({ active, onSelect }: { active: string | null; onSelect: (id: string) => void }) {
+  return <div className="block-world-canvas" aria-label="Interactive block world. Select a landmark to explore.">
+    <Canvas camera={{ position: [9, 8.2, 10], fov: 38 }} dpr={[1, 1.5]} shadows gl={{ antialias: true, alpha: false, powerPreference: 'low-power' }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+      <BlockWorld active={active} onSelect={onSelect} />
+    </Canvas>
+    <div className="block-world-hud"><span>WORLD 01 / BUILD MODE</span><span>SELECT A LANDMARK ↗</span></div>
+  </div>;
 }
 
 export default Scene3D;
