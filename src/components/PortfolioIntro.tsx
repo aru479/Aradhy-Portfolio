@@ -84,9 +84,11 @@ export default function PortfolioIntro({ onComplete }: IntroProps) {
       {!leaving && (
         <motion.div className="intro-stage" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.018, filter: 'blur(10px)' }} transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }} aria-label="Portfolio introduction" role="region">
           <div className="intro-scene" aria-hidden="true">
-            <Suspense fallback={<div className="intro-scene-fallback" />}>
-              <RevolvingScene />
-            </Suspense>
+            {!leaving && (
+              <Suspense fallback={<div className="intro-scene-fallback" />}>
+                <RevolvingScene />
+              </Suspense>
+            )}
           </div>
           <div className="intro-object-halo" aria-hidden="true" />
           <div className="intro-object-shadow" aria-hidden="true" />
