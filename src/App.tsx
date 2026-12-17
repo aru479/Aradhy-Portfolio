@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import './folio.css';
 import './folio-lab.css';
+import './intro.css';
+import PortfolioIntro from './components/PortfolioIntro';
 import { motion } from 'framer-motion';
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, Sparkles, MapPin, GraduationCap, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './components/common/Icons';
@@ -15,6 +17,8 @@ function Eyebrow({ children, number }: { children: React.ReactNode; number: stri
 }
 
 function App() {
+  const [introComplete, setIntroComplete] = useState(false);
+  const finishIntro = useCallback(() => setIntroComplete(true), []);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [demoHour, setDemoHour] = useState(19);
   const [demoDemand, setDemoDemand] = useState(172);
@@ -24,6 +28,7 @@ function App() {
 
   return (
     <div className="folio-shell">
+      {!introComplete && <PortfolioIntro onComplete={finishIntro} />}
       <header className="folio-nav">
         <a className="folio-mark" href="#top" aria-label="Aradhy home"><span>AS</span><i> / </i><small>PORTFOLIO</small></a>
         <nav aria-label="Main navigation">
