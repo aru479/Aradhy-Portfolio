@@ -79,9 +79,21 @@
 .dark .portrait-frame{border-color:#35445d;background:#151f30}
 .portrait-frame-top{position:relative;z-index:2;display:flex;justify-content:space-between;padding:15px 17px;color:#6c7890;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.15em;background:rgba(255,255,255,.65);border-bottom:1px solid rgba(171,183,205,.35)}
 .dark .portrait-frame-top{color:#a5b3cb;background:rgba(17,25,39,.7);border-color:#35445d}
-.portrait-image-wrap{height:440px;overflow:hidden;background:linear-gradient(145deg,#d6dce6,#b7c5d9)}
-.portrait-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:saturate(.88);transition:transform .8s cubic-bezier(.22,1,.36,1),filter .5s}
-.portrait-frame:hover .portrait-image{transform:scale(1.035);filter:saturate(1)}
+.portrait-art{height:440px;position:relative;overflow:hidden;background:linear-gradient(145deg,#101d38 0%,#1b3670 52%,#315bdc 100%);isolation:isolate}
+.portrait-art-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(135deg,black,transparent 90%)}
+.portrait-art-ring{position:absolute;left:50%;top:49%;aspect-ratio:1;border:1px solid rgba(255,255,255,.28);border-radius:50%;transform:translate(-50%,-50%)}
+.portrait-art-ring-one{width:76%;box-shadow:0 0 70px rgba(135,169,255,.18),inset 0 0 45px rgba(135,169,255,.08);animation:artOrbit 22s linear infinite}
+.portrait-art-ring-two{width:55%;border-style:dashed;border-color:rgba(255,255,255,.4);animation:artOrbit 34s linear infinite reverse}
+.portrait-art-core{position:absolute;left:50%;top:49%;display:grid;place-items:center;width:37%;aspect-ratio:1;border:1px solid rgba(255,255,255,.62);background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.05));box-shadow:0 22px 70px rgba(5,12,31,.28),inset 0 1px rgba(255,255,255,.3);backdrop-filter:blur(12px);transform:translate(-50%,-50%) rotate(-9deg)}
+.portrait-art-core span{color:white;font-size:clamp(2rem,5vw,4rem);font-weight:800;letter-spacing:-.1em;text-shadow:0 5px 25px rgba(0,0,0,.22)}
+.portrait-art-cross{position:absolute;width:42px;height:42px;opacity:.7}
+.portrait-art-cross:before,.portrait-art-cross:after{content:"";position:absolute;background:rgba(255,255,255,.65)}
+.portrait-art-cross:before{width:1px;height:100%;left:50%}.portrait-art-cross:after{height:1px;width:100%;top:50%}
+.portrait-art-cross-one{left:13%;top:20%}.portrait-art-cross-two{right:12%;bottom:20%}
+.portrait-art-coord{position:absolute;color:rgba(255,255,255,.7);font:700 8px 'JetBrains Mono',monospace;letter-spacing:.15em}
+.portrait-art-coord-a{left:6%;top:7%}.portrait-art-coord-b{right:6%;top:7%}
+.portrait-art-label{position:absolute;bottom:7%;left:0;right:0;text-align:center;color:rgba(255,255,255,.76);font:700 8px 'JetBrains Mono',monospace;letter-spacing:.22em}
+@keyframes artOrbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .portrait-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:rgba(255,255,255,.82);border-top:1px solid rgba(171,183,205,.35)}
 .dark .portrait-caption{background:rgba(17,25,39,.82);border-color:#35445d}
 .portrait-caption div{display:grid;gap:5px}
@@ -96,7 +108,7 @@
 .hero-bottomline{font:700 9px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#8a94a6}
 .dark .hero-bottomline{color:#8794a9}
 @media(max-width:1023px){.portrait-side-note{left:0;top:auto;bottom:83px;writing-mode:horizontal-tb;transform:none;background:rgba(255,255,255,.78);padding:7px 10px;border-radius:3px}.portrait-index{right:-5px}}
-@media(max-width:640px){.portrait-image-wrap{height:340px}.editorial-title{font-size:clamp(3rem,13vw,4.5rem)}.hero-kicker{font-size:8px;letter-spacing:.1em}.portrait-frame{max-width:370px}.hero-bottomline{font-size:8px;letter-spacing:.06em}}
+@media(max-width:640px){.portrait-art{height:340px}.editorial-title{font-size:clamp(3rem,13vw,4.5rem)}.hero-kicker{font-size:8px;letter-spacing:.1em}.portrait-frame{max-width:370px}.hero-bottomline{font-size:8px;letter-spacing:.06em}}
 .footer-link{display:inline-flex;align-items:center;gap:.55rem;border:1px solid #dfe3eb;border-radius:999px;background:rgba(255,255,255,.75);padding:.7rem .9rem;color:#444d5e;font-size:12px;font-weight:700;transition:transform .18s ease,color .18s ease,border-color .18s ease}
 .footer-link:hover{transform:translateY(-2px);border-color:#9fb2f2;color:#2449be}
 .dark .footer-link{border-color:#344157;background:rgba(15,23,42,.55);color:#cbd5e1}

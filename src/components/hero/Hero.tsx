@@ -3,8 +3,6 @@ import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
-const portrait = `${import.meta.env.BASE_URL}assets/aradhy-portrait.webp`;
-
 export function Hero() {
   return (
     <section id="hero" className="editorial-hero relative overflow-hidden">
@@ -19,10 +17,7 @@ export function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-[1.25fr_.75fr] lg:gap-12">
           <div className="relative z-10">
             <p className="mb-5 text-xs font-bold uppercase tracking-[.2em] text-cobalt-700 dark:text-cobalt-300">Hello, I'm Aradhy Singhal</p>
-            <h1 className="editorial-title">
-              I build things<br />
-              <span>that make sense.</span>
-            </h1>
+            <h1 className="editorial-title">I build things<br /><span>that make sense.</span></h1>
             <p className="mt-8 max-w-2xl text-base leading-8 text-stone-600 dark:text-stone-300 sm:text-lg">
               A B.Tech CSE student exploring AI/ML, software engineering and the space where thoughtful ideas become useful products.
             </p>
@@ -40,8 +35,16 @@ export function Hero() {
           <div className="relative mx-auto w-full max-w-[440px]">
             <div className="portrait-frame">
               <div className="portrait-frame-top"><span>FIG. 01</span><span>THE BUILDER</span></div>
-              <div className="portrait-image-wrap">
-                <img src={portrait} alt="Portrait of Aradhy Singhal" className="portrait-image" />
+              <div className="portrait-art" role="img" aria-label="Abstract cobalt editorial artwork representing a digital engineering blueprint">
+                <div className="portrait-art-grid" />
+                <div className="portrait-art-ring portrait-art-ring-one" />
+                <div className="portrait-art-ring portrait-art-ring-two" />
+                <div className="portrait-art-cross portrait-art-cross-one" />
+                <div className="portrait-art-cross portrait-art-cross-two" />
+                <div className="portrait-art-core"><span>AS</span></div>
+                <span className="portrait-art-coord portrait-art-coord-a">28° 59' N</span>
+                <span className="portrait-art-coord portrait-art-coord-b">77° 01' E</span>
+                <span className="portrait-art-label">THOUGHT / FORM / FUNCTION</span>
               </div>
               <div className="portrait-caption">
                 <div><span>ARADHY SINGHAL</span><strong>Student · Developer · Builder</strong></div>
@@ -60,5 +63,4 @@ export function Hero() {
     </section>
   );
 }
-
 export default Hero;
