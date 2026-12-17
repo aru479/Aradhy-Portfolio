@@ -154,3 +154,37 @@
  .intro-name-sub{font-size:5px}
  .intro-orbit-label{font-size:4.8px}
 }
+
+/* Particle wordmark entrance choreography */
+.intro-title-anchor.is-forming .intro-title-outline,
+.intro-title-anchor.is-forming .intro-title-ghost{opacity:0!important}
+.intro-title-outline{opacity:0}
+.intro-title-ghost{opacity:0}
+.intro-title-kicker{position:absolute;top:calc(100% + 3px);left:0;right:0;text-align:center;color:#91a5da;font:600 6px 'JetBrains Mono',monospace;letter-spacing:.32em;text-shadow:0 0 20px rgba(66,103,219,.35)}
+.intro-object-index,.intro-orbit-label{transition:opacity .5s ease,transform .6s ease}
+.intro-stage:not(.particle-formed) .intro-object-index{opacity:.55}
+.intro-progress-block>small{transition:color .35s ease}
+@media(max-width:700px){
+ .intro-title-kicker{font-size:5px;letter-spacing:.2em}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-title-anchor.is-forming .intro-title-outline{opacity:1!important}
+ .intro-title-anchor.is-forming .intro-title-ghost{opacity:.12!important}
+}
+.intro-scene{isolation:isolate}
+.intro-scene>canvas:first-child{position:absolute!important;inset:0;z-index:0}
+.intro-particle-canvas{position:absolute!important;inset:0;z-index:5;pointer-events:none;mix-blend-mode:screen}
+.intro-particle-canvas canvas{width:100%!important;height:100%!important;display:block}
+.intro-particle-canvas canvas{filter:drop-shadow(0 0 4px rgba(100,145,255,.35))}
+.intro-title-anchor{position:relative;z-index:6}
+.intro-title-outline{z-index:7}
+@media(max-width:700px){.intro-particle-canvas{opacity:1}}
+.intro-particle-layer{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.intro-particle-canvas{position:absolute!important;inset:0;width:100vw!important;height:100vh!important;pointer-events:none}
+.intro-particle-canvas canvas{width:100vw!important;height:100vh!important;display:block}
+.intro-title-anchor{overflow:visible}
+.particle-word-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;display:block;pointer-events:none;filter:drop-shadow(0 0 6px rgba(82,129,255,.3))}
+.intro-title-anchor.is-forming .intro-title-outline,.intro-title-anchor.is-forming .intro-title-ghost{opacity:0!important}
+.intro-title-ghost{z-index:2}
+.intro-title-outline{z-index:6}
+@media(max-width:700px){.particle-word-canvas{filter:drop-shadow(0 0 5px rgba(82,129,255,.3))}}

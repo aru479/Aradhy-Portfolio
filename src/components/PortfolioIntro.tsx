@@ -3,22 +3,25 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, Float, MeshDistortMaterial, Sparkles, Stars, TorusKnot } from '@react-three/drei';
 import * as THREE from 'three';
 import { AnimatePresence, motion } from 'framer-motion';
+import ParticleWordCanvas from './ParticleWordCanvas';
 
 type IntroProps = { onComplete: () => void };
 
 const TITLE = 'ARADHY SINGHAL';
 const TITLE_FONT = '900 176px "DM Sans", Arial, sans-serif';
 
-function ParticleWord({ active }: { active: boolean }) {
+function ParticleWord({ active, onFormed }: { active: boolean; onFormed: () => void }) {
   const points = useRef<THREE.Points>(null);
   const material = useRef<THREE.PointsMaterial>(null);
   const { camera, size } = useThree();
+  const formed = useRef(false);
+
   const data = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 1400;
     canvas.height = 300;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return { positions: new Float32Array(0), starts: new Float32Array(0), colors: new Float32Array(0) };
+    if (!ctx) return { positions: new Float32Array(0), starts: new Float32Array(0), colors: new Float32Array(0), scatter: new Float32Array(0), count: 0 };
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#fff';
@@ -29,86 +32,112 @@ function ParticleWord({ active }: { active: boolean }) {
 
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     const targets: number[] = [];
-    for (let y = 24; y < 276; y += 3.1) {
-      for (let x = 16; x < 1384; x += 3.1) {
+    const step = size.width < 700 ? 4.0 : 3.15;
+    const worldWidth = size.width < 700 ? 7.55 : 11.35;
+    const worldHeight = worldWidth * (300 / 1400);
+    for (let y = 20; y < 280; y += step) {
+      for (let x = 12; x < 1388; x += step) {
         const idx = (y * canvas.width + x) * 4;
-        if (pixels[idx + 3] > 110 && Math.random() > 0.055) {
-          targets.push(((x - 700) / 1400) * 8.55, -((y - 150) / 300) * 1.68, 0);
+        if (pixels[idx + 3] > 100 && Math.random() > 0.025) {
+          targets.push(((x - 700) / 1400) * worldWidth, -((y - 150) / 300) * worldHeight, 0);
         }
       }
     }
 
-    const count = Math.min(targets.length / 3, 9800);
+    const count = Math.min(targets.length / 3, size.width < 700 ? 5200 : 10800);
     const positions = new Float32Array(count * 3);
     const starts = new Float32Array(count * 3);
+    const scatter = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
-    const ice = new THREE.Color('#e7edff');
-    const blue = new THREE.Color('#6489ff');
-    const lime = new THREE.Color('#c7ee68');
+    const ice = new THREE.Color('#edf2ff');
+    const blue = new THREE.Color('#6288ff');
+    const cyan = new THREE.Color('#8ddcff');
+    const lime = new THREE.Color('#b2d75b');
 
     for (let i = 0; i < count; i++) {
       const j = i * 3;
       positions[j] = targets[j];
       positions[j + 1] = targets[j + 1];
-      positions[j + 2] = (Math.random() - 0.5) * 0.035;
+      positions[j + 2] = (Math.random() - 0.5) * 0.04;
 
       const angle = Math.random() * Math.PI * 2;
-      const radius = 5.0 + Math.random() * 5.6;
-      starts[j] = Math.cos(angle) * radius + (Math.random() - 0.5) * 3.7;
-      starts[j + 1] = Math.sin(angle) * radius * 0.6 + (Math.random() - 0.5) * 2.5;
-      starts[j + 2] = (Math.random() - 0.5) * 6.2;
+      const radius = 5.2 + Math.random() * 5.4;
+      starts[j] = Math.cos(angle) * radius + (Math.random() - 0.5) * 4.0;
+      starts[j + 1] = Math.sin(angle) * radius * 0.62 + (Math.random() - 0.5) * 3.0;
+      starts[j + 2] = (Math.random() - 0.5) * 7.2;
 
-      const color = i % 23 === 0 ? lime : ice.clone().lerp(blue, Math.random() * 0.62);
+      scatter[j] = starts[j] * 0.42 + (Math.random() - 0.5) * 1.8;
+      scatter[j + 1] = starts[j + 1] * 0.42 + (Math.random() - 0.5) * 1.6;
+      scatter[j + 2] = starts[j + 2] * 0.55;
+
+      const mix = Math.random();
+      const color = mix > 0.965 ? lime : mix > 0.76 ? cyan : ice.clone().lerp(blue, Math.random() * 0.52);
       colors[j] = color.r;
       colors[j + 1] = color.g;
       colors[j + 2] = color.b;
     }
-    return { positions, starts, colors };
-  }, []);
+    return { positions, starts, colors, scatter, count };
+  }, [size.width]);
 
-  const progress = useRef(0);
   const elapsed = useRef(0);
+  const progress = useRef(0);
+  const completeAt = useRef(0);
+  const phaseJitter = useMemo(() => Float32Array.from({ length: data.count }, () => Math.random()), [data.count]);
 
   useEffect(() => {
     camera.position.set(0, 0, 10.2);
   }, [camera]);
 
   useFrame(({ pointer }, delta) => {
-    progress.current = THREE.MathUtils.damp(progress.current, active ? 1 : 0, active ? 1.55 : 0.9, delta);
     elapsed.current += delta;
-    const p = progress.current;
-    const attr = points.current?.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
+    const t = elapsed.current;
+    const p = active ? THREE.MathUtils.clamp((t - 0.72) / 3.55, 0, 1) : 1;
+    progress.current = p;
 
+    const attr = points.current?.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
     if (attr) {
       const arr = attr.array as Float32Array;
-      for (let i = 0; i < arr.length; i += 3) {
-        const phase = (i / 3) * 0.012;
-        const gather = THREE.MathUtils.smoothstep(p, 0.025 + (Math.sin(phase) * 0.5 + 0.5) * 0.19, 0.84);
-        const release = Math.max(0, p - 0.9);
-        arr[i] = THREE.MathUtils.lerp(data.starts[i], data.positions[i], gather) + Math.sin(elapsed.current * 0.38 + phase) * (0.012 + release * 0.06);
-        arr[i + 1] = THREE.MathUtils.lerp(data.starts[i + 1], data.positions[i + 1], gather) + Math.cos(elapsed.current * 0.31 + phase * 1.6) * (0.012 + release * 0.055);
-        arr[i + 2] = THREE.MathUtils.lerp(data.starts[i + 2], data.positions[i + 2], gather) + Math.sin(elapsed.current * 0.5 + phase) * 0.018;
+      for (let i = 0; i < data.count; i++) {
+        const j = i * 3;
+        const local = THREE.MathUtils.clamp((p - phaseJitter[i] * 0.12) / 0.88, 0, 1);
+        const eased = local * local * (3 - 2 * local);
+        const flight = 1 - eased;
+        const swirl = flight * flight;
+        const pulse = Math.sin(t * 2.2 + phaseJitter[i] * 12) * 0.045 * flight;
+
+        arr[j] = THREE.MathUtils.lerp(data.starts[j], data.positions[j], eased) + Math.sin(t * 0.9 + phaseJitter[i] * 10) * 0.18 * swirl;
+        arr[j + 1] = THREE.MathUtils.lerp(data.starts[j + 1], data.positions[j + 1], eased) + Math.cos(t * 0.82 + phaseJitter[i] * 9) * 0.14 * swirl;
+        arr[j + 2] = THREE.MathUtils.lerp(data.starts[j + 2], data.positions[j + 2], eased) + pulse;
       }
       attr.needsUpdate = true;
     }
 
     if (points.current) {
-      points.current.rotation.y = THREE.MathUtils.damp(points.current.rotation.y, pointer.x * 0.028, 2, delta);
-      points.current.rotation.x = THREE.MathUtils.damp(points.current.rotation.x, -pointer.y * 0.02, 2, delta);
+      const tilt = 1 - THREE.MathUtils.smoothstep(p, 0.78, 1);
+      points.current.rotation.y = THREE.MathUtils.damp(points.current.rotation.y, pointer.x * 0.025 * tilt, 3, delta);
+      points.current.rotation.x = THREE.MathUtils.damp(points.current.rotation.x, -pointer.y * 0.018 * tilt, 3, delta);
     }
+
     if (material.current) {
-      material.current.opacity = 0.04 + THREE.MathUtils.smoothstep(p, 0.08, 0.68) * 0.96;
-      material.current.size = size.width < 700 ? 0.017 : 0.021;
+      const appear = THREE.MathUtils.smoothstep(t, 0.15, 0.95);
+      material.current.opacity = appear * (0.78 + THREE.MathUtils.smoothstep(p, 0.7, 1) * 0.22);
+      material.current.size = size.width < 700 ? 0.021 : 0.026;
+    }
+
+    if (p >= 1 && !formed.current) {
+      formed.current = true;
+      completeAt.current = t;
+      onFormed();
     }
   });
 
   return (
-    <points ref={points}>
+    <points ref={points} frustumCulled={false}>
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[data.starts.slice(), 3]} />
         <bufferAttribute attach="attributes-color" args={[data.colors, 3]} />
       </bufferGeometry>
-      <pointsMaterial ref={material} vertexColors size={0.021} sizeAttenuation transparent opacity={0.05} depthWrite={false} blending={THREE.AdditiveBlending} />
+      <pointsMaterial ref={material} vertexColors size={0.026} sizeAttenuation transparent opacity={0} depthWrite={false} depthTest={false} blending={THREE.AdditiveBlending} toneMapped={false} />
     </points>
   );
 }
@@ -221,19 +250,21 @@ function DeepSpace() {
   );
 }
 
-function Scene({ active }: { active: boolean }) {
+function Scene({ active, onFormed }: { active: boolean; onFormed: () => void }) {
   return (
-    <Canvas camera={{ position: [0, 0, 10], fov: 45 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}>
-      <ambientLight intensity={0.18} />
-      <directionalLight position={[4, 6, 6]} intensity={1.35} color="#9db5ff" />
-      <pointLight position={[-4, -2, 4]} intensity={2.7} color="#173aaf" />
-      <pointLight position={[3, 3, -4]} intensity={1.1} color="#788d35" />
-      <Suspense fallback={null}>
-        <DeepSpace />
-        <ParticleWord active={active} />
-        <Environment preset="night" />
-      </Suspense>
-    </Canvas>
+    <>
+      <Canvas camera={{ position: [0, 0, 10], fov: 45 }} dpr={[1, 1.35]} gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}>
+        <ambientLight intensity={0.18} />
+        <directionalLight position={[4, 6, 6]} intensity={1.35} color="#9db5ff" />
+        <pointLight position={[-4, -2, 4]} intensity={2.7} color="#173aaf" />
+        <pointLight position={[3, 3, -4]} intensity={1.1} color="#788d35" />
+        <Suspense fallback={null}>
+          <DeepSpace />
+          <Environment preset="night" />
+        </Suspense>
+      </Canvas>
+
+    </>
   );
 }
 
@@ -241,12 +272,25 @@ export default function PortfolioIntro({ onComplete }: IntroProps) {
   const [progress, setProgress] = useState(0);
   const [leaving, setLeaving] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [wordFormed, setWordFormed] = useState(false);
   const done = useRef(false);
+  const formedAt = useRef<number | null>(null);
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReduced(media.matches);
-    const duration = media.matches ? 650 : 7600;
+    if (media.matches) {
+      setProgress(100);
+      setWordFormed(true);
+      const immediateFinish = window.setTimeout(() => {
+        if (done.current) return;
+        done.current = true;
+        setLeaving(true);
+        window.setTimeout(onComplete, 450);
+      }, 950);
+      return () => window.clearTimeout(immediateFinish);
+    }
+
     const start = performance.now();
     let frame = 0;
     let finishTimer = 0;
@@ -256,25 +300,38 @@ export default function PortfolioIntro({ onComplete }: IntroProps) {
       done.current = true;
       setProgress(100);
       setLeaving(true);
-      finishTimer = window.setTimeout(onComplete, 850);
+      finishTimer = window.setTimeout(onComplete, 820);
     };
 
     const tick = (now: number) => {
-      const raw = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - raw, 1.75);
-      setProgress(Math.round(eased * 100));
-      if (raw < 1) frame = requestAnimationFrame(tick);
-      else finish();
+      const elapsed = now - start;
+      const assemble = Math.min(1, Math.max(0, (elapsed - 350) / 3550));
+      const hold = wordFormed && formedAt.current !== null
+        ? Math.min(1, Math.max(0, (now - formedAt.current - 650) / 1450))
+        : 0;
+      const total = Math.max(assemble * 76, hold * 24 + 76 * (wordFormed ? 1 : 0));
+      setProgress(Math.round(Math.min(100, total)));
+
+      if (wordFormed && formedAt.current !== null && now - formedAt.current > 2350) {
+        finish();
+        return;
+      }
+      frame = requestAnimationFrame(tick);
     };
 
     frame = requestAnimationFrame(tick);
-    const failsafe = window.setTimeout(finish, 9800);
+    const failsafe = window.setTimeout(finish, 9000);
     return () => {
       cancelAnimationFrame(frame);
       window.clearTimeout(failsafe);
       window.clearTimeout(finishTimer);
     };
-  }, [onComplete]);
+  }, [onComplete, wordFormed]);
+
+  const handleWordFormed = () => {
+    formedAt.current = performance.now();
+    setWordFormed(true);
+  };
 
   const enter = () => {
     if (done.current) return;
@@ -288,7 +345,7 @@ export default function PortfolioIntro({ onComplete }: IntroProps) {
     <AnimatePresence>
       {!leaving && (
         <motion.div className="intro-stage" initial={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.018, filter: 'blur(10px)' }} transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }} aria-label="Portfolio introduction" role="region">
-          <div className="intro-scene"><Scene active={!reduced} /></div>
+          <div className="intro-scene"><Scene active={!reduced} onFormed={handleWordFormed} /></div>
           <div className="intro-object-halo" aria-hidden="true" />
           <div className="intro-object-shadow" aria-hidden="true" />
           <div className="intro-atmosphere" />
@@ -309,15 +366,40 @@ export default function PortfolioIntro({ onComplete }: IntroProps) {
               <span>COMPUTER SCIENCE</span><i /><span>AI / ML EXPLORATION</span>
             </motion.div>
 
-            <div className="intro-title-anchor" aria-label="Aradhy Singhal">
-              <span className="intro-title-ghost" aria-hidden="true">ARADHY SINGHAL</span>
-              <span className="intro-title-outline" aria-hidden="true">ARADHY SINGHAL</span>
-            </div>
+            <motion.div
+              className={`intro-title-anchor ${reduced || wordFormed ? 'is-formed' : 'is-forming'}`}
+              aria-label="Aradhy Singhal"
+              initial={{ opacity: 1 }}
+            >
+              <ParticleWordCanvas active={!reduced} onFormed={handleWordFormed} />
+              <motion.span
+                className="intro-title-ghost"
+                aria-hidden="true"
+                animate={{ opacity: reduced ? 0.12 : wordFormed ? 0.18 : 0, filter: wordFormed || reduced ? 'blur(0px)' : 'blur(8px)', scale: wordFormed || reduced ? 1 : 0.985 }}
+                transition={{ duration: 0.9, ease: 'easeOut' }}
+              >ARADHY SINGHAL</motion.span>
+              <motion.span
+                className="intro-title-outline"
+                aria-hidden="true"
+                initial={false}
+                animate={{
+                  opacity: reduced ? 1 : (wordFormed && formedAt.current !== null ? 1 : 0),
+                  y: reduced || wordFormed ? 0 : 9,
+                  filter: reduced || wordFormed ? 'blur(0px)' : 'blur(12px)'
+                }}
+                transition={{ delay: reduced ? 0 : 0.72, duration: reduced ? 0 : 0.9, ease: [0.16, 1, 0.3, 1] }}
+              >ARADHY SINGHAL</motion.span>
+              <motion.span className="intro-title-kicker" aria-hidden="true"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: wordFormed ? 1 : 0, y: wordFormed ? 0 : 8 }}
+                transition={{ delay: 0.18, duration: 0.65 }}
+              >ARADHY SINGHAL / 2026</motion.span>
+            </motion.div>
 
-            <motion.div className="intro-name-sub" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.35, duration: 0.8 }}>
+            <motion.div className="intro-name-sub" initial={{ opacity: 0, y: 12 }} animate={{ opacity: wordFormed ? 1 : 0, y: wordFormed ? 0 : 12 }} transition={{ delay: 0.2, duration: 0.7 }}>
               <span>COMPUTER SCIENCE / AI &amp; ML</span><i /><span>DESIGNING THROUGH DOING</span>
             </motion.div>
-            <motion.p className="intro-statement" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.8, duration: 0.9 }}>
+            <motion.p className="intro-statement" initial={{ opacity: 0 }} animate={{ opacity: wordFormed ? 1 : 0 }} transition={{ delay: 0.42, duration: 0.75 }}>
               A student of code. A builder of ideas.
             </motion.p>
           </main>
